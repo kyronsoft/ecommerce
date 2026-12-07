@@ -1,15 +1,34 @@
 <?php
 
 return [
-    'default' => env('QUEUE_CONNECTION', 'sync'),
+    // "database" en desarrollo, demo y producción (requiere `php artisan queue:work`).
+    // "sync" envía en la misma petición, sin reintentos.
+    'default' => env('QUEUE_CONNECTION', 'database'),
+
     'connections' => [
         'sync' => [
             'driver' => 'sync',
         ],
+
+        'database' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => env('DB_QUEUE', 'default'),
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 120),
+            // Encola solo cuando la transacción de base de datos se confirma.
+            'after_commit' => true,
+        ],
     ],
+
+    'batching' => [
+        'database' => env('DB_CONNECTION', 'mysql'),
+        'table' => 'job_batches',
+    ],
+
     'failed' => [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
-        'database' => env('DB_CONNECTION', 'sqlite'),
+        'database' => env('DB_CONNECTION', 'mysql'),
         'table' => 'failed_jobs',
     ],
 ];

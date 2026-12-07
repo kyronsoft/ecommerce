@@ -40,7 +40,16 @@ Reglas de seguridad del pago:
 - El estado de un pedido solo cambia con datos firmados con la llave privada o consultados directamente a ePayco. Los parámetros que llegan en la URL de respuesta no se aceptan por sí solos.
 - El inventario se descuenta una sola vez cuando el pago se aprueba y se devuelve si el pedido se cancela.
 
-## Correos
+## Correos y cola
+
+Todos los correos se encolan (`QUEUE_CONNECTION=database`) y se envían con reintentos: 5 intentos, espaciados hasta 1 hora. Deja un worker corriendo junto al servidor:
+
+```bash
+php artisan queue:work --tries=5
+```
+
+- Si un correo agota sus reintentos queda en `failed_jobs`: revísalo con `php artisan queue:failed` y reintenta con `php artisan queue:retry all`.
+- Con `QUEUE_CONNECTION=sync` los correos se envían en la misma petición, sin worker y sin reintentos.
 
 Con `MAIL_MAILER=log` los correos se escriben en `storage/logs/laravel.log` (útil para demos). Ahí aparece el enlace para que el emprendedor defina su contraseña.
 
@@ -50,9 +59,24 @@ Si un emprendedor perdió o no recibió el enlace, genera uno nuevo:
 php artisan backoffice:enlace-acceso correo@emprendedor.com
 ```
 
+## Pruebas automatizadas
+
+```bash
+composer test
+```
+
+Usan SQLite en memoria (no tocan tu base MySQL) y recorren los flujos críticos con el emulador de pagos:
+
+- compra aprobada o rechazada;
+- pagos falsificados y notificaciones repetidas;
+- stock y productos inactivos;
+- alta de emprendedores y enlace de contraseña;
+- permisos del backoffice, despacho por tienda y cancelaciones;
+- "Mis pedidos" y seeder repetible.
+
 ## URLs
 
 - Tienda: `/`, `/shop`, `/stores`, `/cart`, `/checkout`
 - Planes para emprendedores: `/quiero-ser-emprendedor`
-- Clientes: `/ingresar`, `/registro`
+- Clientes: `/ingresar`, `/registro`, `/mis-pedidos`
 - Backoffice: `/admin`
