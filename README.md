@@ -22,6 +22,10 @@ php artisan migrate --seed    # el seeder se puede correr varias veces sin dupli
 php artisan serve
 ```
 
+`vendor/` no se versiona: las dependencias salen de `composer.lock` con `composer install`.
+
+> **Copias anteriores al cambio:** si ya tenías el repositorio clonado cuando `vendor/` se versionaba, al hacer `git pull` git borrará esos archivos. Ejecuta `composer install` justo después (también en cualquier servidor que se despliegue con `git pull`).
+
 Si `ADMIN_DEFAULT_PASSWORD` está vacío, el seeder genera una contraseña aleatoria para el superadmin y la muestra en la consola.
 
 Para empezar de cero: `php artisan demo:reset` (borra la base y la vuelve a sembrar, con el cliente `cliente.demo@example.com`; su contraseña sale de `DEMO_CUSTOMER_PASSWORD` o se genera).
