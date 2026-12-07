@@ -33,7 +33,7 @@
                                             </tr>
                                         </table>
                                         <h1 style="margin:4px 0 12px 0;font-size:34px;line-height:1.1;color:#F5F9FD;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;">
-                                            Bienvenido a La Tienda de Mi Abue
+                                            Bienvenido a PlacitaMarket
                                         </h1>
                                         <p style="margin:0;max-width:520px;font-size:16px;line-height:1.7;color:#E6F1FC;">
                                             Hola {{ $firstName }}, tu cuenta ya fue creada correctamente y desde este momento puedes ingresar y comprar dentro del marketplace.
@@ -115,7 +115,7 @@
                     <tr>
                         <td style="padding:0 32px 32px 32px;">
                             <p style="margin:0;font-size:13px;line-height:1.8;text-align:center;color:#0E1A2B;">
-                                Este correo confirma tu registro como cliente en La Tienda de Mi Abue.
+                                Este correo confirma tu registro como cliente en PlacitaMarket.
                             </p>
                         </td>
                     </tr>

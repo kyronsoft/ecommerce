@@ -15,15 +15,15 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Seeder repetible: usa updateOrCreate/firstOrCreate para poder correrlo varias veces sin duplicar.
-        $defaultStore = Store::query()->updateOrCreate(['slug' => 'la-tienda-de-mi-abue'], [
-            'name' => 'La Tienda de Mi Abue',
+        $defaultStore = Store::query()->updateOrCreate(['slug' => 'placitamarket'], [
+            'name' => 'PlacitaMarket',
             'owner_name' => 'Administrador',
             'email' => env('ADMIN_DEFAULT_EMAIL', 'admin@example.com'),
             'phone' => '3000000000',
             'location' => 'Bogotá, Colombia',
             'short_description' => 'Marketplace cálido para negocios y emprendimientos que quieren vender con una identidad cercana.',
             'description' => 'Tienda principal de referencia dentro de la aplicación. Sirve como ejemplo del perfil público que verá el cliente final en el marketplace.',
-            'logo' => 'wolmart/assets/images/la-tienda-de-mi-abue-logo.png',
+            'logo' => 'brand/mark-512.png',
             'banner' => 'wolmart/assets/images/vendor/dokan/1.jpg',
             'website' => env('APP_URL'),
             'business_hours' => "Lunes a viernes: 8:00 - 18:00\nSábado: 8:00 - 13:00\nDomingo: atención digital",

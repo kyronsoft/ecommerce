@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <title>{{ $title ?? $pageTitle.' | Backoffice Emprendedores | La Tienda de Mi Abue' }}</title>
+    <title>{{ $title ?? $pageTitle.' | Backoffice Emprendedores | PlacitaMarket' }}</title>
     @include('partials.favicons')
     <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -1233,7 +1233,7 @@
             @include('partials.brand-logo', ['variant' => 'header'])
             <span class="admin-brand-copy">
                 <strong>Backoffice emprendedores</strong>
-                <span>La Tienda de Mi Abue</span>
+                <span>PlacitaMarket</span>
                 <small>Operación, catálogo y seguimiento diario</small>
             </span>
         </a>

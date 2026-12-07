@@ -83,7 +83,7 @@ class EpaycoController extends Controller
 
         $orderData = [
             'id' => $transaction->order_ref,
-            'description' => 'Pago del pedido '.$order->number.' - La Tienda de Mi Abue',
+            'description' => 'Pago del pedido '.$order->number.' - PlacitaMarket',
             'amount' => $amount,
             'tax' => $tax,
             'tax_base' => $taxBase,

@@ -28,7 +28,7 @@ class CustomerWelcomeMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Tu registro en La Tienda de Mi Abue fue confirmado',
+            subject: 'Tu registro en PlacitaMarket fue confirmado',
         );
     }
 

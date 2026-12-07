@@ -2,7 +2,7 @@
 @section('content')
 @php
     $wishlistUrl = route('store.wishlist.index');
-    $shareText = urlencode('Mira mis productos favoritos en La Tienda de Mi Abue');
+    $shareText = urlencode('Mira mis productos favoritos en PlacitaMarket');
     $shareUrl = urlencode($wishlistUrl);
 @endphp
 <main class="main wishlist-page">

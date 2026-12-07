@@ -434,7 +434,7 @@
                     <strong>Quieres empezar a exhibir tus productos</strong>
                     <p>Escribenos y te ayudamos a elegir el plan que mejor encaja con tu marca, tu presupuesto y tu momento comercial.</p>
                 </div>
-                <a href="mailto:soporte@latiendademiabue.com?subject=Quiero%20ser%20emprendedor" class="entrepreneur-btn entrepreneur-btn--soft">
+                <a href="mailto:soporte@placitamarket.com?subject=Quiero%20ser%20emprendedor" class="entrepreneur-btn entrepreneur-btn--soft">
                     Hablar con el equipo
                 </a>
             </div>

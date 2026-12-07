@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <title>{{ $title ?? 'La Tienda de Mi Abue' }}</title>
+    <title>{{ $title ?? 'PlacitaMarket' }}</title>
     @include('partials.favicons')
     <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -974,7 +974,7 @@
         <div class="store-topbar">
             <div class="container">
                 <div class="store-topbar__inner">
-                    <div class="store-topbar__message">Bienvenido a La Tienda de Mi Abue</div>
+                    <div class="store-topbar__message">Bienvenido a PlacitaMarket</div>
                     <div class="store-topbar__nav">
                         <nav class="store-topbar__links" aria-label="Accesos rápidos">
                             <a href="{{ route('store.home') }}">Inicio</a>
@@ -1119,7 +1119,7 @@
                     ['label' => 'Crear cuenta', 'url' => route('store.register')],
                     ['label' => 'Seguir comprando', 'url' => route('store.shop')],
                     ['label' => 'Llamar soporte', 'url' => 'tel:0000000000'],
-                    ['label' => 'Escribir por correo', 'url' => 'mailto:soporte@latiendademiabue.com'],
+                    ['label' => 'Escribir por correo', 'url' => 'mailto:soporte@placitamarket.com'],
                 ],
             ],
             [
@@ -1128,7 +1128,7 @@
                     ['label' => 'Métodos de pago', 'url' => route('store.checkout.index')],
                     ['label' => 'Envíos', 'url' => route('store.shop')],
                     ['label' => 'Cambios y devoluciones', 'url' => route('store.shop')],
-                    ['label' => 'Centro de ayuda', 'url' => 'mailto:soporte@latiendademiabue.com'],
+                    ['label' => 'Centro de ayuda', 'url' => 'mailto:soporte@placitamarket.com'],
                     ['label' => 'Soporte 24/7', 'url' => 'tel:0000000000'],
                     ['label' => 'Términos de compra', 'url' => route('store.shop')],
                 ],
@@ -1158,7 +1158,7 @@
                 'title' => 'Atención y ayuda',
                 'links' => [
                     ['label' => 'Soporte telefónico', 'url' => 'tel:0000000000'],
-                    ['label' => 'Correo de soporte', 'url' => 'mailto:soporte@latiendademiabue.com'],
+                    ['label' => 'Correo de soporte', 'url' => 'mailto:soporte@placitamarket.com'],
                     ['label' => 'Métodos de pago', 'url' => route('store.checkout.index')],
                     ['label' => 'Envíos y entregas', 'url' => route('store.shop')],
                     ['label' => 'Cambios y devoluciones', 'url' => route('store.shop')],
@@ -1217,7 +1217,7 @@
             </div>
 
             <div class="store-footer__bottom">
-                <p class="copyright mb-0">© {{ now()->year }} La Tienda de Mi Abue. Una experiencia de compra inspirada en cercanía, orden y confianza.</p>
+                <p class="copyright mb-0">© {{ now()->year }} PlacitaMarket. Una experiencia de compra inspirada en cercanía, orden y confianza.</p>
                 <div class="store-footer__bottom-links">
                     <a href="{{ route('store.shop') }}">Catálogo</a>
                     <a href="{{ route('store.wishlist.index') }}">Favoritos</a>
