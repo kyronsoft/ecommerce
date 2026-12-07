@@ -90,28 +90,14 @@ class RegisteredUserController extends Controller
             'store_user_email' => $user->email,
         ]);
 
-        app()->terminating(function () use ($user): void {
-            $freshUser = User::query()->find($user->id);
-
-            if (! $freshUser) {
-                return;
-            }
-
-            try {
-                Mail::to($freshUser->email)->send(new CustomerWelcomeMail($freshUser));
-
-                Log::info('Customer welcome email sent.', [
-                    'user_id' => $freshUser->id,
-                    'email' => $freshUser->email,
-                ]);
-            } catch (\Throwable $exception) {
-                Log::error('Customer welcome email could not be sent.', [
-                    'user_id' => $freshUser->id,
-                    'email' => $freshUser->email,
-                    'message' => $exception->getMessage(),
-                ]);
-            }
-        });
+        try {
+            Mail::to($user->email)->send(new CustomerWelcomeMail($user));
+        } catch (\Throwable $exception) {
+            Log::error('Customer welcome email could not be queued.', [
+                'user_id' => $user->id,
+                'message' => $exception->getMessage(),
+            ]);
+        }
 
         return redirect()->route('store.home')->with('status', 'Tu cuenta fue creada correctamente. Ya puedes comprar con tu perfil.');
     }

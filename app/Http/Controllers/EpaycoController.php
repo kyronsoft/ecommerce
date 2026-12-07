@@ -12,7 +12,6 @@ use App\Services\InventoryService;
 use App\Services\SaleCommissionService;
 use App\Support\PasswordSetupLink;
 use App\Support\PaymentSession;
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -545,65 +544,41 @@ class EpaycoController extends Controller
             return;
         }
 
-        $this->runAfterResponse(function () use ($transaction, $customerEmail, $previousStatus): void {
-            $freshTransaction = PaymentTransaction::query()
-                ->with(['order.customer', 'order.items'])
-                ->find($transaction->id);
+        // Los correos implementan ShouldQueue: aquí solo se encolan y el worker los envía con reintentos.
+        try {
+            if ($transaction->status === 'approved' && $this->provisioning->isEntrepreneurPlan($transaction)) {
+                [$entrepreneurUser, $entrepreneurStore] = $this->provisioning->provision($transaction);
 
-            if (! $freshTransaction) {
-                return;
+                Mail::to($customerEmail)->send(new EntrepreneurWelcomeMail(
+                    $transaction,
+                    $entrepreneurUser,
+                    $entrepreneurStore,
+                    PasswordSetupLink::for($entrepreneurUser),
+                ));
+            } else {
+                Mail::to($customerEmail)->send(new PaymentTransactionStatusMail($transaction));
             }
 
-            $alreadyNotifiedForCurrentStatus = $freshTransaction->customer_notified_at !== null
-                && $freshTransaction->customer_notification_status === $freshTransaction->status;
+            $transaction->forceFill([
+                'customer_notification_status' => $transaction->status,
+                'customer_notified_at' => now(),
+            ])->save();
 
-            if ($alreadyNotifiedForCurrentStatus) {
-                return;
-            }
-
-            try {
-                if ($freshTransaction->status === 'approved' && $this->provisioning->isEntrepreneurPlan($freshTransaction)) {
-                    [$entrepreneurUser, $entrepreneurStore] = $this->provisioning->provision($freshTransaction);
-
-                    Mail::to($customerEmail)->send(new EntrepreneurWelcomeMail(
-                        $freshTransaction,
-                        $entrepreneurUser,
-                        $entrepreneurStore,
-                        PasswordSetupLink::for($entrepreneurUser),
-                    ));
-                } else {
-                    Mail::to($customerEmail)->send(new PaymentTransactionStatusMail($freshTransaction));
-                }
-
-                $freshTransaction->forceFill([
-                    'customer_notification_status' => $freshTransaction->status,
-                    'customer_notified_at' => now(),
-                ])->save();
-
-                Log::info('Payment status email sent to customer.', [
-                    'transaction_id' => $freshTransaction->id,
-                    'order_ref' => $freshTransaction->order_ref,
-                    'status' => $freshTransaction->status,
-                    'previous_status' => $previousStatus,
-                    'customer_email' => $customerEmail,
-                    'flow' => $freshTransaction->request_payload['flow'] ?? 'store_order',
-                ]);
-            } catch (\Throwable $exception) {
-                Log::error('Payment status email could not be sent.', [
-                    'transaction_id' => $freshTransaction->id,
-                    'order_ref' => $freshTransaction->order_ref,
-                    'status' => $freshTransaction->status,
-                    'previous_status' => $previousStatus,
-                    'customer_email' => $customerEmail,
-                    'message' => $exception->getMessage(),
-                ]);
-            }
-        });
-    }
-
-    protected function runAfterResponse(Closure $callback): void
-    {
-        app()->terminating($callback);
+            Log::info('Payment status email queued for customer.', [
+                'transaction_id' => $transaction->id,
+                'order_ref' => $transaction->order_ref,
+                'status' => $transaction->status,
+                'previous_status' => $previousStatus,
+                'flow' => $transaction->request_payload['flow'] ?? 'store_order',
+            ]);
+        } catch (\Throwable $exception) {
+            Log::error('Payment status email could not be queued.', [
+                'transaction_id' => $transaction->id,
+                'order_ref' => $transaction->order_ref,
+                'status' => $transaction->status,
+                'message' => $exception->getMessage(),
+            ]);
+        }
     }
 
     protected function removeApprovedOrderProductsFromCart(?PaymentTransaction $transaction): void

@@ -7,11 +7,15 @@ use Illuminate\Support\Facades\Http;
 
 class EpaycoService
 {
-    protected Epayco $client;
+    protected ?Epayco $client = null;
 
-    public function __construct()
+    /**
+     * El SDK se crea solo cuando se usa: sin llaves (modo emulador) lanzaría una excepción
+     * y rompería cualquier página que dependa de este servicio.
+     */
+    public function client(): Epayco
     {
-        $this->client = new Epayco([
+        return $this->client ??= new Epayco([
             'apiKey' => config('epayco.public_key'),
             'privateKey' => config('epayco.private_key'),
             'lenguage' => config('epayco.lang'),
@@ -19,24 +23,19 @@ class EpaycoService
         ]);
     }
 
-    public function client(): Epayco
-    {
-        return $this->client;
-    }
-
     public function createToken(array $data)
     {
-        return $this->client->token->create($data);
+        return $this->client()->token->create($data);
     }
 
     public function createCustomer(array $data)
     {
-        return $this->client->customer->create($data);
+        return $this->client()->customer->create($data);
     }
 
     public function createPlan(array $data)
     {
-        return $this->client->plan->create($data);
+        return $this->client()->plan->create($data);
     }
 
     public function getTransactionByReference(string $reference): array
