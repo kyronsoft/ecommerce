@@ -1,4 +1,4 @@
-# La Tienda de Mi Abue — Marketplace Laravel 12
+# PlacitaMarket — Marketplace Laravel 12
 
 Marketplace para emprendedores con:
 

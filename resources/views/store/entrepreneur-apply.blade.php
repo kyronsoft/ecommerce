@@ -276,7 +276,7 @@
                         <li><i class="fas fa-check-circle"></i><span>El material grafico y la informacion comercial deben ser entregados por el emprendedor en tiempos acordados con el equipo.</span></li>
                         <li><i class="fas fa-check-circle"></i><span>La ubicacion de banners, historias o espacios destacados depende de disponibilidad y calendario comercial.</span></li>
                         <li><i class="fas fa-check-circle"></i><span>El pago corresponde a una activacion comercial del plan seleccionado y no garantiza ventas minimas.</span></li>
-                        <li><i class="fas fa-check-circle"></i><span>Al continuar aceptas que el equipo de La Tienda de Mi Abue te contacte para coordinar materiales y fechas de publicacion.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Al continuar aceptas que el equipo de PlacitaMarket te contacte para coordinar materiales y fechas de publicacion.</span></li>
                     </ul>
 
                     <label class="entrepreneur-acceptance">

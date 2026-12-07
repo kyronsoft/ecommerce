@@ -250,7 +250,7 @@
                     <tr>
                         <td style="padding:0 32px 32px 32px;">
                             <p style="margin:0;font-size:13px;line-height:1.8;text-align:center;color:#0E1A2B;">
-                                Este correo fue enviado por La Tienda de Mi Abue para informarte el estado de tu compra.
+                                Este correo fue enviado por PlacitaMarket para informarte el estado de tu compra.
                             </p>
                         </td>
                     </tr>

@@ -25,11 +25,13 @@ La tienda, el backoffice, las pantallas de acceso y los correos siguen el lengua
 
 ## Logo
 
+PlacitaMarket: puesto de mercado («la placita») con toldo a rayas, un corazón en el mostrador (hecho en casa) y las líneas de velocidad de Accelera. El nombre va en una sola palabra: «Placita» en tinta y «Market» en azul.
+
 Archivos en `public/brand/`:
 
 - `logo-header.svg`: cabecera y pantallas de acceso (fondo claro).
 - `logo-footer.svg`: pie (fondo oscuro), con la línea «Emprendedores locales · Hecho en casa».
-- `logo-email.png` (603 × 192, se muestra a 201 × 64) y `logo-email.svg`: correos.
+- `logo-email.png` (867 × 192, se muestra a 289 × 64) y `logo-email.svg`: correos.
 - `mark.svg`, `mark-32.png`, `mark-180.png`, `mark-512.png`: favicon e ícono.
 
 El texto de los SVG está convertido a trazos, así que no depende de fuentes instaladas. Se cambian con `BRAND_LOGO_URL`, `BRAND_LOGO_FOOTER_URL` y `BRAND_LOGO_EMAIL_URL` (ver `.env.example`).

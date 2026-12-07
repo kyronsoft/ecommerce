@@ -1,4 +1,4 @@
-@extends('layouts.store', ['title' => 'Tiendas registradas | La Tienda de Mi Abue'])
+@extends('layouts.store', ['title' => 'Tiendas registradas | PlacitaMarket'])
 
 @section('content')
 <style>

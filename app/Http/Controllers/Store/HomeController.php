@@ -209,7 +209,7 @@ class HomeController extends Controller
             'short_description' => $store->short_description,
             'description' => $store->description,
             'banner' => $this->resolveStoreMedia($store, 'banner', 'wolmart/assets/images/vendor/dokan/1.jpg'),
-            'logo' => $this->resolveStoreMedia($store, 'logo', 'wolmart/assets/images/la-tienda-de-mi-abue-logo.png'),
+            'logo' => $this->resolveStoreMedia($store, 'logo', 'brand/mark-512.png'),
             'label' => $store->is_featured ? 'Destacada' : 'Registrada',
             'products_count' => $productsCount,
             'featured_products_count' => $featuredProductsCount,
