@@ -16,8 +16,10 @@
 @endphp
 
 @section('page_actions')
-    <a href="{{ route('admin.customers.create') }}" class="admin-btn">Nuevo cliente</a>
-    <a href="{{ route('admin.orders.create') }}" class="admin-btn admin-btn--primary">Nuevo pedido</a>
+    @if($currentAdminIsSuperAdmin ?? false)
+        <a href="{{ route('admin.customers.create') }}" class="admin-btn">Nuevo cliente</a>
+        <a href="{{ route('admin.orders.create') }}" class="admin-btn admin-btn--primary">Nuevo pedido</a>
+    @endif
 @endsection
 
 @section('content')
@@ -100,12 +102,14 @@
                             <td>
                                 <div class="admin-actions">
                                     <a href="{{ route('admin.orders.show', $order) }}" class="admin-link">Ver</a>
-                                    <a href="{{ route('admin.orders.edit', $order) }}" class="admin-link">Editar</a>
-                                    <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm('¿Eliminar este pedido?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="admin-link" style="border: 0; background: transparent; padding: 0;">Eliminar</button>
-                                    </form>
+                                    @if(($currentAdminIsSuperAdmin ?? false) && $order->stock_deducted_at === null && $order->paymentTransactions->where('status', 'approved')->isEmpty())
+                                        <a href="{{ route('admin.orders.edit', $order) }}" class="admin-link">Editar</a>
+                                        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm('¿Eliminar este pedido?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="admin-link" style="border: 0; background: transparent; padding: 0;">Eliminar</button>
+                                        </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

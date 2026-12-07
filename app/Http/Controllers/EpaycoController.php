@@ -253,8 +253,10 @@ class EpaycoController extends Controller
             'total_label' => 'Total',
             'name' => $transaction->order?->number ?? $transaction->order_ref,
             'retry_url' => route('store.checkout.index'),
-            'primary_approved_url' => route('store.shop'),
-            'primary_approved_label' => 'Seguir comprando',
+            'primary_approved_url' => $transaction->order?->user_id
+                ? route('store.account.orders.show', $transaction->order->number)
+                : route('store.shop'),
+            'primary_approved_label' => $transaction->order?->user_id ? 'Ver mi pedido' : 'Seguir comprando',
             'secondary_url' => route('store.home'),
             'secondary_label' => 'Regresar a la tienda',
         ];

@@ -35,11 +35,13 @@ class CustomerController extends Controller
 
     public function create(): View
     {
+        abort_unless((bool) request()->attributes->get('adminIsSuperAdmin'), 403);
         return view('admin.customers.form', $this->formData(new Customer()));
     }
 
     public function store(Request $request): RedirectResponse
     {
+        abort_unless((bool) request()->attributes->get('adminIsSuperAdmin'), 403);
         $data = $this->validated($request);
         Customer::query()->create($data);
 
@@ -57,6 +59,7 @@ class CustomerController extends Controller
 
     public function edit(Customer $customer): View
     {
+        abort_unless((bool) request()->attributes->get('adminIsSuperAdmin'), 403);
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
         AdminPanelScope::ensureCustomerAccess($customer, $adminStore, $isSuperAdmin);
         return view('admin.customers.form', $this->formData($customer));
@@ -64,6 +67,7 @@ class CustomerController extends Controller
 
     public function update(Request $request, Customer $customer): RedirectResponse
     {
+        abort_unless((bool) request()->attributes->get('adminIsSuperAdmin'), 403);
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest($request);
         AdminPanelScope::ensureCustomerAccess($customer, $adminStore, $isSuperAdmin);
         $data = $this->validated($request, $customer);
@@ -74,6 +78,7 @@ class CustomerController extends Controller
 
     public function destroy(Customer $customer): RedirectResponse
     {
+        abort_unless((bool) request()->attributes->get('adminIsSuperAdmin'), 403);
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
         AdminPanelScope::ensureCustomerAccess($customer, $adminStore, $isSuperAdmin);
         if ($customer->orders()->exists()) {

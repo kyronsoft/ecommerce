@@ -5,7 +5,9 @@
 ])
 
 @section('page_actions')
-    <a href="{{ route('admin.customers.create') }}" class="admin-btn admin-btn--primary">Nuevo cliente</a>
+    @if($currentAdminIsSuperAdmin ?? false)
+        <a href="{{ route('admin.customers.create') }}" class="admin-btn admin-btn--primary">Nuevo cliente</a>
+    @endif
 @endsection
 
 @section('content')
@@ -63,12 +65,14 @@
                             <td>
                                 <div class="admin-actions">
                                     <a href="{{ route('admin.customers.show', $customer) }}" class="admin-link">Ver</a>
-                                    <a href="{{ route('admin.customers.edit', $customer) }}" class="admin-link">Editar</a>
-                                    <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" onsubmit="return confirm('¿Eliminar este cliente?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="admin-link" style="border: 0; background: transparent; padding: 0;">Eliminar</button>
-                                    </form>
+                                    @if($currentAdminIsSuperAdmin ?? false)
+                                        <a href="{{ route('admin.customers.edit', $customer) }}" class="admin-link">Editar</a>
+                                        <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" onsubmit="return confirm('¿Eliminar este cliente?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="admin-link" style="border: 0; background: transparent; padding: 0;">Eliminar</button>
+                                        </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

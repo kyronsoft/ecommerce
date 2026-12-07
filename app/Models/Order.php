@@ -12,7 +12,7 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'customer_id', 'number', 'status', 'subtotal', 'shipping', 'tax', 'total',
+        'customer_id', 'user_id', 'number', 'status', 'subtotal', 'shipping', 'tax', 'total',
         'payment_method', 'shipping_address', 'notes'
     ];
 
@@ -24,9 +24,38 @@ class Order extends Model
         'stock_deducted_at' => 'datetime',
     ];
 
+    /** Etiquetas de estado del pedido que ve el cliente y el backoffice. */
+    public const STATUS_LABELS = [
+        'pending' => 'Pendiente de pago',
+        'paid' => 'Pagado',
+        'processing' => 'En preparación',
+        'shipped' => 'Enviado',
+        'completed' => 'Entregado',
+        'cancelled' => 'Cancelado',
+    ];
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUS_LABELS[$this->status] ?? ucfirst((string) $this->status);
+    }
+
+    /**
+     * Un pedido con pago aprobado o inventario descontado ya no admite cambios de productos ni montos.
+     */
+    public function isFinanciallyLocked(): bool
+    {
+        return $this->stock_deducted_at !== null
+            || $this->paymentTransactions()->where('status', 'approved')->exists();
     }
 
     public function items(): HasMany

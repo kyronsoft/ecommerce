@@ -18,7 +18,9 @@ class SaleCommissionService
             ->sortByDesc('created_at')
             ->first();
 
-        $isApprovedSale = ($transaction?->status === 'approved') || $order->status === 'paid';
+        // Un pedido cancelado no genera comisiones aunque su pago se haya aprobado (devolución).
+        $isApprovedSale = $order->status !== 'cancelled'
+            && (($transaction?->status === 'approved') || $order->status === 'paid');
 
         if (! $isApprovedSale) {
             SaleCommission::query()->where('order_id', $order->id)->delete();
