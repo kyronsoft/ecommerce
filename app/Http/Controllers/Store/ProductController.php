@@ -17,9 +17,12 @@ class ProductController extends Controller
 
     public function show(Product $product): View
     {
+        abort_unless($product->isPurchasable(), 404);
+
         return view('store.product', [
             'product' => $product->load('category'),
             'relatedProducts' => Product::query()
+                ->purchasable()
                 ->where('category_id', $product->category_id)
                 ->whereKeyNot($product->id)
                 ->take(4)

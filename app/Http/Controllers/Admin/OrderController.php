@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
+use App\Services\InventoryService;
 use App\Support\AdminPanelScope;
 use App\Support\OrderNumber;
 use Illuminate\Contracts\View\View;
@@ -20,6 +21,10 @@ use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
+    public function __construct(private readonly InventoryService $inventory)
+    {
+    }
+
     public function index(): View
     {
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
@@ -84,6 +89,8 @@ class OrderController extends Controller
             return $order;
         });
 
+        $this->inventory->syncForOrder($order->fresh());
+
         return redirect()
             ->route('admin.orders.show', $order)
             ->with('status', 'Pedido creado correctamente.');
@@ -135,6 +142,9 @@ class OrderController extends Controller
                 'amount' => $order->total,
             ]);
         });
+
+        // Descuenta el stock si el pedido pasa a un estado pagado y lo devuelve si se cancela.
+        $this->inventory->syncForOrder($order->fresh());
 
         return redirect()
             ->route('admin.orders.show', $order)

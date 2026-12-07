@@ -24,8 +24,8 @@ class HomeController extends Controller
     {
         return view('store.home', [
             'categories' => Category::query()->withCount('products')->take(6)->get(),
-            'featuredProducts' => Product::query()->where('is_featured', true)->take(8)->get(),
-            'latestProducts' => Product::query()->latest()->take(8)->get(),
+            'featuredProducts' => Product::query()->purchasable()->where('is_featured', true)->take(8)->get(),
+            'latestProducts' => Product::query()->purchasable()->latest()->take(8)->get(),
             'cartCount' => $this->cart->count(),
         ]);
     }
@@ -45,7 +45,7 @@ class HomeController extends Controller
             ->when($request->filled('category'), fn ($query) => $query->whereHas('category', fn ($q) => $q->where('slug', $request->string('category'))))
             ->when($request->filled('store'), fn ($query) => $query->whereHas('store', fn ($q) => $q->where('slug', $request->string('store'))))
             ->when($request->filled('search'), fn ($query) => $query->where('name', 'like', '%'.$request->string('search').'%'))
-            ->where('is_active', true)
+            ->purchasable()
             ->paginate(12)
             ->withQueryString();
 
@@ -118,8 +118,8 @@ class HomeController extends Controller
             'locations' => $locations,
             'storeStats' => [
                 'stores' => MarketplaceStore::query()->where('is_active', true)->count(),
-                'products' => Product::query()->where('is_active', true)->count(),
-                'featured_products' => Product::query()->where('is_active', true)->where('is_featured', true)->count(),
+                'products' => Product::query()->purchasable()->count(),
+                'featured_products' => Product::query()->purchasable()->where('is_featured', true)->count(),
                 'categories' => Category::query()->count(),
             ],
         ]);
@@ -127,6 +127,8 @@ class HomeController extends Controller
 
     public function storeShow(MarketplaceStore $store): View
     {
+        abort_unless($store->is_active, 404);
+
         $products = Product::query()
             ->with('category')
             ->whereBelongsTo($store)

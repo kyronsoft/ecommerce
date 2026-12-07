@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EntrepreneurSubscriptionController;
 use App\Http\Controllers\Admin\SaleCommissionController as AdminSaleCommissionController;
 use App\Http\Controllers\Admin\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\Auth\SetupPasswordController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StoreController as AdminStoreController;
@@ -64,6 +65,13 @@ Route::match(['get', 'post'], '/payments/epayco/response', [EpaycoController::cl
 Route::match(['get', 'post'], '/payments/epayco/confirmation', [EpaycoController::class, 'confirmation'])->name('epayco.confirmation');
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/definir-contrasena/{user}', [SetupPasswordController::class, 'create'])
+        ->middleware('signed')
+        ->name('password.setup');
+    Route::post('/definir-contrasena/{user}', [SetupPasswordController::class, 'store'])
+        ->middleware(['signed', 'throttle:10,1'])
+        ->name('password.setup.store');
+
     Route::middleware('admin.guest')->group(function () {
         Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
         Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');

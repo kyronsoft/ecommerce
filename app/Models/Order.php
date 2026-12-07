@@ -21,6 +21,7 @@ class Order extends Model
         'shipping' => 'decimal:2',
         'tax' => 'decimal:2',
         'total' => 'decimal:2',
+        'stock_deducted_at' => 'datetime',
     ];
 
     public function customer(): BelongsTo

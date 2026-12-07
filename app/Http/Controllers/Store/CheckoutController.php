@@ -7,8 +7,10 @@ use App\Models\Customer;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\PaymentTransaction;
+use App\Models\Product;
 use App\Support\ColombiaDivipola;
 use App\Support\OrderNumber;
+use App\Support\PaymentSession;
 use App\Services\CartService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -27,6 +29,10 @@ class CheckoutController extends Controller
     {
         if ($this->cart->count() === 0) {
             return redirect()->route('store.shop')->with('status', 'Agrega productos antes de ir al checkout.');
+        }
+
+        if ($redirect = $this->redirectIfStockIsInsufficient()) {
+            return $redirect;
         }
 
         return view('store.checkout', [
@@ -71,9 +77,21 @@ class CheckoutController extends Controller
         }
 
         $items = $this->cart->items();
-        abort_if($items->isEmpty(), 422, 'El carrito está vacío.');
+
+        if ($items->isEmpty()) {
+            return redirect()->route('store.shop')->with('status', 'Agrega productos antes de ir al checkout.');
+        }
 
         $order = DB::transaction(function () use ($validated, $items, $department, $city) {
+            // Revalida stock con bloqueo para que dos compras simultáneas no se lleven las mismas unidades.
+            $stock = Product::query()->whereIn('id', $items->pluck('product_id'))->lockForUpdate()->pluck('stock', 'id');
+
+            foreach ($items as $item) {
+                if ($item['quantity'] > (int) ($stock[$item['product_id']] ?? 0)) {
+                    return null;
+                }
+            }
+
             $customer = Customer::query()->updateOrCreate(
                 ['email' => $validated['email']],
                 [
@@ -140,8 +158,32 @@ class CheckoutController extends Controller
             return $order;
         });
 
+        if (! $order) {
+            return $this->redirectIfStockIsInsufficient()
+                ?? redirect()->route('store.cart.index')->with('error', 'El stock de algún producto cambió. Revisa tu carrito.');
+        }
+
+        PaymentSession::remember($order->number);
+
         return redirect()
             ->route('epayco.checkout', ['order_ref' => $order->number])
             ->with('status', 'Tu pedido fue creado. Continúa con el pago en ePayco.');
+    }
+
+    private function redirectIfStockIsInsufficient(): ?RedirectResponse
+    {
+        $exceeding = $this->cart->itemsExceedingStock();
+
+        if ($exceeding->isEmpty()) {
+            return null;
+        }
+
+        $detail = $exceeding
+            ->map(fn (array $item) => $item['name'].' (disponibles: '.$item['stock'].')')
+            ->implode(', ');
+
+        return redirect()
+            ->route('store.cart.index')
+            ->with('error', 'No hay stock suficiente para: '.$detail.'. Ajusta las cantidades para continuar.');
     }
 }

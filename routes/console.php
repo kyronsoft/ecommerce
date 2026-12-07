@@ -2,7 +2,6 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Hash;
 
 Artisan::command('demo:reset', function () {
     $this->call('migrate:fresh', ['--seed' => true]);
@@ -10,18 +9,21 @@ Artisan::command('demo:reset', function () {
 });
 
 Artisan::command('admin:ensure-default', function () {
-    $email = env('ADMIN_DEFAULT_EMAIL', 'jaruizr74@gmail.com');
-    $password = env('ADMIN_DEFAULT_PASSWORD', 'KyronAdmin2026!');
-    $name = env('ADMIN_DEFAULT_NAME', 'Administrador');
-
-    $user = User::query()->updateOrCreate(
-        ['email' => $email],
-        [
-            'name' => $name,
-            'password' => Hash::make($password),
-            'is_admin' => true,
-        ]
-    );
-
-    $this->info('Administrador listo: '.$user->email);
+    $this->call('db:seed', ['--class' => \Database\Seeders\AdminUserSeeder::class, '--force' => true]);
+    $this->info('Administrador listo: '.env('ADMIN_DEFAULT_EMAIL', 'admin@example.com'));
 });
+
+Artisan::command('backoffice:enlace-acceso {email}', function (string $email) {
+    $user = User::query()->where('email', $email)->where('is_admin', true)->first();
+
+    if (! $user) {
+        $this->error('No existe un usuario de backoffice con el correo '.$email.'.');
+
+        return 1;
+    }
+
+    $this->info('Enlace para definir la contraseña de '.$user->email.' (vence en '.\App\Support\PasswordSetupLink::EXPIRATION_HOURS.' horas):');
+    $this->line(\App\Support\PasswordSetupLink::for($user));
+
+    return 0;
+})->purpose('Genera un enlace nuevo para que un usuario del backoffice defina su contraseña');

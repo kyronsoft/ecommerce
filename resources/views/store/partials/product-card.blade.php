@@ -38,10 +38,12 @@
                         <del class="old-price">${{ number_format($product->compare_price, 0, ',', '.') }}</del>
                     @endif
                 </div>
-                <form method="POST" action="{{ route('store.cart.add', $product) }}" class="product-card__cart-form">
-                    @csrf
-                    <button class="btn-product-icon btn-cart w-icon-cart" title="Agregar al carrito"></button>
-                </form>
+                @if($product->stock > 0)
+                    <form method="POST" action="{{ route('store.cart.add', $product) }}" class="product-card__cart-form">
+                        @csrf
+                        <button class="btn-product-icon btn-cart w-icon-cart" title="Agregar al carrito" aria-label="Agregar {{ $product->name }} al carrito"></button>
+                    </form>
+                @endif
             </div>
             <div class="product-card__meta">
                 <span>{{ $product->store->name ?? 'Marketplace' }}</span>

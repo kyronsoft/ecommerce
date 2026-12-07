@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers\Store;
 
+use App\Models\Store;
+use App\Models\User;
+use App\Support\AdminPanelScope;
+use App\Support\PaymentSession;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Customer;
@@ -53,6 +57,8 @@ class EntrepreneurController extends Controller
         ], [
             'accept_terms.accepted' => 'Debes aceptar los terminos y condiciones para continuar.',
         ]);
+
+        $this->ensureEmailCanOwnAStore($validated['email']);
 
         $department = ColombiaDivipola::findDepartment($validated['department']);
         $city = ColombiaDivipola::findCity($validated['department'], $validated['city']);
@@ -133,8 +139,31 @@ class EntrepreneurController extends Controller
             return $order;
         });
 
+        PaymentSession::remember($order->number);
+
         return redirect()
             ->route('epayco.checkout', ['order_ref' => $order->number])
             ->with('status', 'Tu solicitud emprendedora fue registrada. Continua con el pago en ePayco.');
+    }
+
+    /**
+     * El correo del plan será el usuario del backoffice. No puede ser el de un cliente ni el de un
+     * administrador sin tienda; sí puede ser el de un emprendedor que ya tiene tienda (renovación).
+     */
+    private function ensureEmailCanOwnAStore(string $email): void
+    {
+        $user = User::query()->where('email', $email)->first();
+
+        if (! $user) {
+            return;
+        }
+
+        $ownsStore = $user->is_admin && Store::query()->where('email', $email)->exists();
+
+        if (! $ownsStore || AdminPanelScope::isSuperAdmin($user)) {
+            throw ValidationException::withMessages([
+                'email' => 'Este correo ya está registrado en el marketplace. Usa otro correo para tu tienda.',
+            ]);
+        }
     }
 }
