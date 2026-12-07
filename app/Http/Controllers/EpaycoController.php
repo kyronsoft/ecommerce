@@ -198,6 +198,12 @@ class EpaycoController extends Controller
             }
         }
 
+        // Sin datos en la URL (p. ej. al volver del emulador) mostramos lo que ya quedó guardado y verificado.
+        if ($gatewayData === [] && $transaction) {
+            $stored = $transaction->confirmation_payload ?: $transaction->response_payload;
+            $gatewayData = is_array($stored) ? $this->normalizeGatewayPayload($stored) : [];
+        }
+
         $statusView = $this->resolveResponseViewData($transaction);
 
         if ($statusView['key'] === 'approved') {

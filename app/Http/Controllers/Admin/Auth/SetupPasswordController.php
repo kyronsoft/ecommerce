@@ -39,6 +39,11 @@ class SetupPasswordController extends Controller
 
         $user->forceFill(['password' => $validated['password']])->save();
 
+        // Si en este navegador había otra sesión del backoffice abierta, la cerramos para que el
+        // dueño del enlace ingrese con su propia cuenta en vez de caer en el panel de otro usuario.
+        $request->session()->forget(['admin_user_id', 'admin_user_name', 'admin_user_email']);
+        $request->session()->migrate(true);
+
         return redirect()
             ->route('admin.login')
             ->with('status', 'Tu contraseña quedó guardada. Ya puedes ingresar al backoffice.');

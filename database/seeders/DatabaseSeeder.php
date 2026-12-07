@@ -112,6 +112,6 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $this->call(AdminUserSeeder::class);
+        $this->call([AdminUserSeeder::class, DemoCustomerSeeder::class]);
     }
 }

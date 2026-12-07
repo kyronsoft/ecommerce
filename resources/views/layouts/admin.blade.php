@@ -1135,7 +1135,7 @@
         $navigation[] = ['label' => 'Suscripciones', 'route' => 'admin.entrepreneur-subscriptions.index', 'icon' => 'fas fa-file-signature'];
     }
 @endphp
-<div class="admin-shell">
+<div class="admin-shell page-wrapper">{{-- page-wrapper: main.js de Wolmart cuelga aquí sus avisos emergentes --}}
     <header class="admin-topbar">
         <a href="{{ route('admin.dashboard') }}" class="admin-brand">
             @include('partials.brand-logo', ['variant' => 'header'])
@@ -1212,6 +1212,8 @@
     </div>
 </div>
 <script src="{{ asset('wolmart/assets/vendor/jquery/jquery.min.js') }}"></script>
+{{-- main.js de Wolmart necesita este botón; sin él su inicialización se detiene con un error. --}}
+<a id="scroll-top" class="scroll-top" href="#top" title="Volver arriba" aria-label="Volver arriba" role="button"><i class="w-icon-angle-up" aria-hidden="true"></i></a>
 <script src="{{ asset('wolmart/assets/js/main.min.js') }}"></script>
 @stack('scripts')
 </body>

@@ -71,6 +71,34 @@ class EntrepreneurPlanTest extends TestCase
             ->assertRedirect(route('admin.dashboard'));
     }
 
+    public function test_setting_the_password_closes_another_backoffice_session_open_in_the_same_browser(): void
+    {
+        $superAdmin = User::factory()->superAdmin()->create();
+        $owner = User::factory()->create(['is_admin' => true]);
+        $url = \App\Support\PasswordSetupLink::for($owner);
+
+        $this->actingAsBackoffice($superAdmin)
+            ->post($url, ['password' => 'Clave-Nueva-1', 'password_confirmation' => 'Clave-Nueva-1'])
+            ->assertRedirect(route('admin.login'))
+            ->assertSessionMissing('admin_user_id');
+
+        // El dueño del enlace ve el formulario de ingreso, no el panel del superadmin.
+        $this->get(route('admin.login'))->assertOk()->assertSee('Tu contraseña quedó guardada');
+    }
+
+    public function test_new_entrepreneur_without_products_can_pick_any_category_when_creating_a_product(): void
+    {
+        Category::factory()->create(['name' => 'Repostería artesanal']);
+        $store = Store::factory()->create();
+        $owner = User::factory()->ownerOf($store)->create();
+
+        $this->actingAsBackoffice($owner)
+            ->get(route('admin.products.create'))
+            ->assertOk()
+            ->assertSee('Repostería artesanal')
+            ->assertDontSee('Crear pedido');
+    }
+
     public function test_a_tampered_setup_link_is_rejected(): void
     {
         $user = User::factory()->create(['is_admin' => true]);

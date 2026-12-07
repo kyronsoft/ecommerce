@@ -24,7 +24,9 @@ php artisan serve
 
 Si `ADMIN_DEFAULT_PASSWORD` está vacío, el seeder genera una contraseña aleatoria para el superadmin y la muestra en la consola.
 
-Para empezar de cero: `php artisan demo:reset` (borra la base y la vuelve a sembrar).
+Para empezar de cero: `php artisan demo:reset` (borra la base y la vuelve a sembrar, con el cliente `cliente.demo@example.com`; su contraseña sale de `DEMO_CUSTOMER_PASSWORD` o se genera).
+
+**Demo de extremo a extremo**: sigue [docs/GUION_DEMO.md](docs/GUION_DEMO.md) (plan de emprendedor → producto → compra → despacho → "Mis pedidos" → comisión).
 
 ## Pagos: emulador y ePayco
 

@@ -1,6 +1,6 @@
 @php
     $firstName = $user->first_name ?: $user->name;
-    $logoSrc = 'https://latiendademiabue.atl1.cdn.digitaloceanspaces.com/images/la-tienda-de-mi-abue-logo.png';
+    $logoSrc = config('marketplace.logo_url') ?: asset('wolmart/assets/images/la-tienda-de-mi-abue-logo.png');
 @endphp
 <!DOCTYPE html>
 <html lang="es">
