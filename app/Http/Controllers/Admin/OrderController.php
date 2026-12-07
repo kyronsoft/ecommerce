@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\OrderItem;
 use App\Services\InventoryService;
+use App\Services\OrderFulfillmentService;
+use App\Services\SaleCommissionService;
 use App\Support\AdminPanelScope;
 use App\Support\OrderNumber;
 use Illuminate\Contracts\View\View;
@@ -21,8 +24,20 @@ use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
-    public function __construct(private readonly InventoryService $inventory)
+    public function __construct(
+        private readonly InventoryService $inventory,
+        private readonly OrderFulfillmentService $fulfillment,
+        private readonly SaleCommissionService $saleCommissions,
+    ) {
+    }
+
+    /**
+     * Crear, editar y eliminar pedidos es solo del superadmin. El emprendedor gestiona el despacho
+     * de sus propios productos desde el detalle del pedido.
+     */
+    private function ensureSuperAdmin(): void
     {
+        abort_unless((bool) request()->attributes->get('adminIsSuperAdmin'), 403);
     }
 
     public function index(): View
@@ -49,6 +64,7 @@ class OrderController extends Controller
 
     public function create(): View
     {
+        $this->ensureSuperAdmin();
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
         return view('admin.orders.form', $this->formData(
             new Order([
@@ -65,6 +81,7 @@ class OrderController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $this->ensureSuperAdmin();
         $data = $this->validated($request);
 
         $order = DB::transaction(function () use ($data) {
@@ -100,24 +117,77 @@ class OrderController extends Controller
     {
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
         AdminPanelScope::ensureOrderAccess($order, $adminStore, $isSuperAdmin);
+        $order->load(['customer', 'items.product.store', 'paymentTransactions']);
+
+        // El emprendedor solo ve los productos de su tienda dentro del pedido.
+        $visibleItems = $isSuperAdmin
+            ? $order->items
+            : $order->items->filter(fn (OrderItem $item) => (int) $item->product?->store_id === (int) $adminStore?->id)->values();
+
         return view('admin.orders.show', [
-            'order' => $order->load(['customer', 'items.product', 'paymentTransactions']),
+            'order' => $order,
+            'visibleItems' => $visibleItems,
+            'isSuperAdmin' => $isSuperAdmin,
+            'isLocked' => $order->isFinanciallyLocked(),
+            'canFulfill' => in_array($order->status, OrderFulfillmentService::FULFILLABLE_ORDER_STATUSES, true),
+            'fulfillmentOptions' => OrderItem::FULFILLMENT_STATUSES,
             'statusLabels' => $this->statusOptions(),
             'paymentLabels' => $this->paymentMethodOptions(),
         ]);
     }
 
-    public function edit(Order $order): View
+    public function edit(Order $order): View|RedirectResponse
     {
+        $this->ensureSuperAdmin();
+
+        if ($order->isFinanciallyLocked()) {
+            return redirect()
+                ->route('admin.orders.show', $order)
+                ->with('status', 'Este pedido ya fue pagado: sus productos y montos no se pueden editar. Puedes cambiar su estado desde aquí.');
+        }
+
         [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
-        AdminPanelScope::ensureOrderAccess($order, $adminStore, $isSuperAdmin);
+
         return view('admin.orders.form', $this->formData($order->load('items'), $adminStore, $isSuperAdmin));
+    }
+
+    /**
+     * El emprendedor (o el superadmin) actualiza el estado de despacho de los productos del pedido.
+     */
+    public function updateFulfillment(Request $request, Order $order): RedirectResponse
+    {
+        [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest($request);
+        AdminPanelScope::ensureOrderAccess($order, $adminStore, $isSuperAdmin);
+
+        $validated = $request->validate([
+            'items' => ['required', 'array'],
+            'items.*' => ['required', Rule::in(array_keys(OrderItem::FULFILLMENT_STATUSES))],
+            'tracking_note' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $changed = $this->fulfillment->updateItems(
+            $order,
+            $validated['items'],
+            $isSuperAdmin ? null : $adminStore,
+            $validated['tracking_note'] ?? null,
+        );
+
+        return redirect()
+            ->route('admin.orders.show', $order)
+            ->with('status', $changed->isEmpty()
+                ? 'No hubo cambios en el despacho.'
+                : 'Despacho actualizado. Le avisamos al cliente por correo.');
     }
 
     public function update(Request $request, Order $order): RedirectResponse
     {
-        [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest($request);
-        AdminPanelScope::ensureOrderAccess($order, $adminStore, $isSuperAdmin);
+        $this->ensureSuperAdmin();
+
+        if ($order->isFinanciallyLocked() || $request->boolean('status_only')) {
+            return $this->updateStatusOnly($request, $order);
+        }
+
+        $previousStatus = (string) $order->status;
         $data = $this->validated($request);
 
         DB::transaction(function () use ($data, $order) {
@@ -143,22 +213,74 @@ class OrderController extends Controller
             ]);
         });
 
-        // Descuenta el stock si el pedido pasa a un estado pagado y lo devuelve si se cancela.
-        $this->inventory->syncForOrder($order->fresh());
+        $this->afterStatusChange($order->fresh(), $previousStatus);
 
         return redirect()
             ->route('admin.orders.show', $order)
             ->with('status', 'Pedido actualizado correctamente.');
     }
 
+    /**
+     * Cambio de estado sin tocar productos ni montos (obligatorio para pedidos ya pagados).
+     */
+    protected function updateStatusOnly(Request $request, Order $order): RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(array_keys($this->statusOptions()))],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $previousStatus = (string) $order->status;
+
+        DB::transaction(function () use ($order, $validated): void {
+            $order->update(array_filter([
+                'status' => $validated['status'],
+                'notes' => $validated['notes'] ?? null,
+            ], fn ($value) => $value !== null));
+
+            // Mantiene el despacho de los ítems coherente con el estado general.
+            $itemStatus = match ($validated['status']) {
+                'shipped' => 'shipped',
+                'completed' => 'delivered',
+                default => null,
+            };
+
+            if ($itemStatus) {
+                $order->items()
+                    ->where('fulfillment_status', '!=', $itemStatus)
+                    ->when($itemStatus === 'shipped', fn ($query) => $query->whereIn('fulfillment_status', ['pending', 'preparing']))
+                    ->update(['fulfillment_status' => $itemStatus, 'fulfillment_updated_at' => now()]);
+            }
+        });
+
+        $this->afterStatusChange($order->fresh(), $previousStatus);
+
+        return redirect()
+            ->route('admin.orders.show', $order)
+            ->with('status', 'Estado del pedido actualizado.');
+    }
+
+    /**
+     * Efectos de un cambio de estado: inventario (descontar/devolver), comisiones y aviso al cliente.
+     */
+    protected function afterStatusChange(Order $order, string $previousStatus): void
+    {
+        $this->inventory->syncForOrder($order);
+        $this->saleCommissions->syncForOrder($order);
+
+        if ($order->status !== $previousStatus) {
+            $this->fulfillment->notifyCustomer($order->fresh(['customer', 'items']));
+        }
+    }
+
     public function destroy(Order $order): RedirectResponse
     {
-        [, $adminStore, $isSuperAdmin] = AdminPanelScope::fromRequest(request());
-        AdminPanelScope::ensureOrderAccess($order, $adminStore, $isSuperAdmin);
-        if ($order->paymentTransactions()->where('status', 'approved')->exists()) {
+        $this->ensureSuperAdmin();
+
+        if ($order->isFinanciallyLocked()) {
             return redirect()
                 ->route('admin.orders.show', $order)
-                ->with('status', 'No puedes eliminar un pedido con una transacción aprobada.');
+                ->with('status', 'No puedes eliminar un pedido pagado. Si no se va a entregar, cámbialo a "Cancelado".');
         }
 
         DB::transaction(function () use ($order) {

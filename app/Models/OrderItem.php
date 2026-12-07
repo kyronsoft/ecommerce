@@ -11,12 +11,29 @@ class OrderItem extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['order_id', 'product_id', 'name', 'sku', 'quantity', 'unit_price', 'total'];
+    /** Estados de despacho de un ítem, en orden de avance. */
+    public const FULFILLMENT_STATUSES = [
+        'pending' => 'Pendiente',
+        'preparing' => 'En preparación',
+        'shipped' => 'Enviado',
+        'delivered' => 'Entregado',
+    ];
+
+    protected $fillable = [
+        'order_id', 'product_id', 'name', 'sku', 'quantity', 'unit_price', 'total',
+        'fulfillment_status', 'tracking_note', 'fulfillment_updated_at',
+    ];
 
     protected $casts = [
         'unit_price' => 'decimal:2',
         'total' => 'decimal:2',
+        'fulfillment_updated_at' => 'datetime',
     ];
+
+    public function getFulfillmentLabelAttribute(): string
+    {
+        return self::FULFILLMENT_STATUSES[$this->fulfillment_status] ?? ucfirst((string) $this->fulfillment_status);
+    }
 
     public function order(): BelongsTo
     {

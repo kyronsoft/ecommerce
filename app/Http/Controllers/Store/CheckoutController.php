@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\PaymentTransaction;
 use App\Models\Product;
+use App\Models\User;
 use App\Support\ColombiaDivipola;
 use App\Support\OrderNumber;
 use App\Support\PaymentSession;
@@ -44,6 +45,7 @@ class CheckoutController extends Controller
             'total' => $this->cart->total(),
             'departments' => ColombiaDivipola::departments(),
             'citiesByDepartment' => ColombiaDivipola::citiesByDepartment(),
+            'customerDefaults' => $this->customerDefaults(),
         ]);
     }
 
@@ -82,7 +84,9 @@ class CheckoutController extends Controller
             return redirect()->route('store.shop')->with('status', 'Agrega productos antes de ir al checkout.');
         }
 
-        $order = DB::transaction(function () use ($validated, $items, $department, $city) {
+        $accountUser = $this->currentCustomerUser();
+
+        $order = DB::transaction(function () use ($validated, $items, $department, $city, $accountUser) {
             // Revalida stock con bloqueo para que dos compras simultáneas no se lleven las mismas unidades.
             $stock = Product::query()->whereIn('id', $items->pluck('product_id'))->lockForUpdate()->pluck('stock', 'id');
 
@@ -106,6 +110,7 @@ class CheckoutController extends Controller
 
             $order = Order::query()->create([
                 'customer_id' => $customer->id,
+                'user_id' => $accountUser?->id,
                 'number' => 'TMP-'.Str::upper((string) Str::uuid()),
                 'status' => 'pending',
                 'subtotal' => $this->cart->subtotal(),
@@ -185,5 +190,37 @@ class CheckoutController extends Controller
         return redirect()
             ->route('store.cart.index')
             ->with('error', 'No hay stock suficiente para: '.$detail.'. Ajusta las cantidades para continuar.');
+    }
+
+    /**
+     * Cliente con sesión iniciada en la tienda (no aplica a usuarios del backoffice).
+     */
+    private function currentCustomerUser(): ?User
+    {
+        $userId = session('store_user_id');
+
+        return $userId ? User::query()->whereKey($userId)->where('is_admin', false)->first() : null;
+    }
+
+    /**
+     * Datos para prellenar el checkout con la cuenta del cliente.
+     */
+    private function customerDefaults(): array
+    {
+        $user = $this->currentCustomerUser();
+
+        if (! $user) {
+            return [];
+        }
+
+        $lastCustomer = Customer::query()->where('email', $user->email)->first();
+
+        return array_filter([
+            'first_name' => $user->first_name ?: $lastCustomer?->first_name,
+            'last_name' => $user->last_name ?: $lastCustomer?->last_name,
+            'email' => $user->email,
+            'phone' => $user->phone ?: $lastCustomer?->phone,
+            'address' => $lastCustomer?->address,
+        ]);
     }
 }

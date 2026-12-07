@@ -168,8 +168,10 @@
                         <a href="{{ route('admin.stores.create') }}" class="admin-btn">Nueva tienda</a>
                     @endif
                     <a href="{{ route('admin.products.create') }}" class="admin-btn">Nuevo producto</a>
-                    <a href="{{ route('admin.customers.create') }}" class="admin-btn">Nuevo cliente</a>
-                    <a href="{{ route('admin.orders.create') }}" class="admin-btn admin-btn--primary">Nuevo pedido</a>
+                    @if($currentAdminIsSuperAdmin ?? false)
+                        <a href="{{ route('admin.customers.create') }}" class="admin-btn">Nuevo cliente</a>
+                        <a href="{{ route('admin.orders.create') }}" class="admin-btn admin-btn--primary">Nuevo pedido</a>
+                    @endif
                 </div>
             </section>
         </div>

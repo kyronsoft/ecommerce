@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Services\StoreOwnerInvitationService;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Models\Store;
 use App\Support\AdminPanelScope;
@@ -67,7 +69,33 @@ class StoreController extends Controller
 
         return view('admin.stores.show', [
             'store' => $store->load(['products' => fn ($query) => $query->latest()->take(8)]),
+            'isSuperAdmin' => $isSuperAdmin,
+            'ownerHasAccess' => app(StoreOwnerInvitationService::class)->ownerHasAccess($store),
         ]);
+    }
+
+    /**
+     * Crea el usuario del dueño (si no existe) y le envía el enlace para definir su contraseña.
+     */
+    public function inviteOwner(Request $request, Store $store, StoreOwnerInvitationService $invitations): RedirectResponse
+    {
+        abort_unless($request->attributes->get('adminIsSuperAdmin'), 403);
+
+        try {
+            [$user, $created] = $invitations->invite($store);
+        } catch (ValidationException $exception) {
+            throw $exception;
+        } catch (\Throwable $exception) {
+            Log::error('Store owner invitation could not be sent.', ['store' => $store->id, 'message' => $exception->getMessage()]);
+
+            return redirect()
+                ->route('admin.stores.show', $store)
+                ->with('status', 'No se pudo enviar el correo de invitación. Genera el enlace con: php artisan backoffice:enlace-acceso '.$store->email);
+        }
+
+        return redirect()
+            ->route('admin.stores.show', $store)
+            ->with('status', ($created ? 'Usuario creado e invitación enviada a ' : 'Enlace de acceso reenviado a ').$user->email.'.');
     }
 
     public function media(Store $store, string $field): BinaryFileResponse

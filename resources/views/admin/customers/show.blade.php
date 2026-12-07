@@ -5,8 +5,10 @@
 ])
 
 @section('page_actions')
-    <a href="{{ route('admin.orders.create', ['customer' => $customer->id]) }}" class="admin-btn">Crear pedido</a>
-    <a href="{{ route('admin.customers.edit', $customer) }}" class="admin-btn admin-btn--primary">Editar cliente</a>
+    @if($currentAdminIsSuperAdmin ?? false)
+        <a href="{{ route('admin.orders.create', ['customer' => $customer->id]) }}" class="admin-btn">Crear pedido</a>
+        <a href="{{ route('admin.customers.edit', $customer) }}" class="admin-btn admin-btn--primary">Editar cliente</a>
+    @endif
 @endsection
 
 @section('content')

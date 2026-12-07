@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\StoreController as AdminStoreController;
 use App\Http\Controllers\EpaycoController;
 use App\Http\Controllers\Store\Auth\AuthenticatedSessionController as StoreAuthenticatedSessionController;
 use App\Http\Controllers\Store\Auth\RegisteredUserController;
+use App\Http\Controllers\Store\AccountOrderController;
 use App\Http\Controllers\Store\CartController;
 use App\Http\Controllers\Store\CheckoutController;
 use App\Http\Controllers\Store\EntrepreneurController;
@@ -57,6 +58,8 @@ Route::middleware('store.guest')->group(function () {
 
 Route::middleware('store.auth')->group(function () {
     Route::post('/salir', [StoreAuthenticatedSessionController::class, 'destroy'])->name('store.logout');
+    Route::get('/mis-pedidos', [AccountOrderController::class, 'index'])->name('store.account.orders.index');
+    Route::get('/mis-pedidos/{number}', [AccountOrderController::class, 'show'])->name('store.account.orders.show');
 });
 
 Route::get('/payments/epayco/checkout', [EpaycoController::class, 'checkout'])->name('epayco.checkout');
@@ -86,7 +89,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/products/{product}/media/{field}/{index?}', [AdminProductController::class, 'media'])->name('products.media');
         Route::resource('categories', AdminCategoryController::class);
         Route::resource('products', AdminProductController::class);
+        Route::post('/stores/{store}/invite-owner', [AdminStoreController::class, 'inviteOwner'])->name('stores.invite-owner');
         Route::resource('stores', AdminStoreController::class);
+        Route::post('/orders/{order}/fulfillment', [AdminOrderController::class, 'updateFulfillment'])->name('orders.fulfillment');
         Route::resource('orders', AdminOrderController::class);
         Route::resource('customers', AdminCustomerController::class);
     });

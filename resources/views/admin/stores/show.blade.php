@@ -39,6 +39,14 @@
     <a href="{{ route('store.store.show', $store->slug) }}" class="admin-btn">Ver pública</a>
     <a href="{{ route('admin.products.create', ['store' => $store->id]) }}" class="admin-btn">Agregar producto</a>
     <a href="{{ route('admin.stores.edit', $store) }}" class="admin-btn admin-btn--primary">Editar tienda</a>
+    @if($isSuperAdmin)
+        <form method="POST" action="{{ route('admin.stores.invite-owner', $store) }}" style="display: inline-flex;" onsubmit="return confirm('Se enviará a {{ $store->email }} un enlace para definir su contraseña. ¿Continuar?');">
+            @csrf
+            <button type="submit" class="admin-btn" title="{{ $ownerHasAccess ? 'El dueño ya tiene usuario: se envía un enlace nuevo' : 'Crea el usuario del dueño y le envía el enlace' }}">
+                {{ $ownerHasAccess ? 'Reenviar acceso al dueño' : 'Invitar al dueño' }}
+            </button>
+        </form>
+    @endif
 @endsection
 
 @section('content')

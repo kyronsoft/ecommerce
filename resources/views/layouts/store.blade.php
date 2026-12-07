@@ -804,6 +804,7 @@
                         <div class="store-topbar__meta">
                             @if($currentStoreUser)
                                 <span>Hola, {{ $currentStoreUser->first_name ?: $currentStoreUser->name }}</span>
+                                <a href="{{ route('store.account.orders.index') }}">Mis pedidos</a>
                                 <form method="POST" action="{{ route('store.logout') }}">
                                     @csrf
                                     <button type="submit" class="store-topbar__meta-button">Salir</button>
@@ -838,7 +839,7 @@
                     </form>
 
                     <div class="store-header-actions">
-                        <a href="{{ $currentStoreUser ? route('store.home') : route('store.login') }}" class="store-header-action store-header-user" aria-label="{{ $currentStoreUser ? 'Cliente autenticado' : 'Acceso clientes' }}">
+                        <a href="{{ $currentStoreUser ? route('store.account.orders.index') : route('store.login') }}" class="store-header-action store-header-user" aria-label="{{ $currentStoreUser ? 'Mis pedidos' : 'Acceso clientes' }}">
                             <i class="w-icon-user"></i>
                             <span class="store-header-user__name">{{ $currentStoreUser ? ($currentStoreUser->first_name ?: 'Mi cuenta') : 'Clientes' }}</span>
                         </a>
@@ -932,7 +933,7 @@
                     ['label' => 'Mis favoritos', 'url' => route('store.wishlist.index')],
                     ['label' => 'Ver carrito', 'url' => route('store.cart.index')],
                     ['label' => 'Finalizar compra', 'url' => route('store.checkout.index')],
-                    ['label' => $currentStoreUser ? 'Mi cuenta activa' : 'Acceso clientes', 'url' => route('store.login')],
+                    ['label' => $currentStoreUser ? 'Mis pedidos' : 'Acceso clientes', 'url' => $currentStoreUser ? route('store.account.orders.index') : route('store.login')],
                     ['label' => 'Crear cuenta', 'url' => route('store.register')],
                     ['label' => 'Seguir comprando', 'url' => route('store.shop')],
                     ['label' => 'Llamar soporte', 'url' => 'tel:0000000000'],
