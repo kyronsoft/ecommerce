@@ -5,9 +5,9 @@
     .stores-page {
         padding: 3rem 0 7rem;
         background:
-            radial-gradient(circle at top left, rgba(235, 164, 104, 0.10), transparent 28%),
-            radial-gradient(circle at top right, rgba(87, 43, 26, 0.08), transparent 26%),
-            linear-gradient(180deg, #ffffff 0%, #fbf1e1 100%);
+            radial-gradient(circle at top left, rgba(63, 169, 245, 0.10), transparent 28%),
+            radial-gradient(circle at top right, rgba(14, 26, 43, 0.08), transparent 26%),
+            linear-gradient(180deg, #ffffff 0%, #f5f9fd 100%);
     }
 
     .stores-hero {
@@ -16,17 +16,17 @@
         padding: 4.4rem;
         border-radius: 3.4rem;
         background:
-            linear-gradient(135deg, rgba(87, 43, 26, 0.96), rgba(208, 95, 50, 0.82)),
+            linear-gradient(135deg, rgba(14, 26, 43, 0.96), rgba(22, 115, 209, 0.82)),
             url('{{ asset('wolmart/assets/images/vendor/dokan/1.jpg') }}') center/cover no-repeat;
         color: #fff;
-        box-shadow: 0 3rem 7rem rgba(87, 43, 26, 0.12);
+        box-shadow: 0 3rem 7rem rgba(14, 26, 43, 0.12);
     }
 
     .stores-hero::before {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, rgba(38, 22, 16, 0.58), rgba(38, 22, 16, 0.18));
+        background: linear-gradient(90deg, rgba(16, 27, 38, 0.58), rgba(16, 27, 38, 0.18));
     }
 
     .stores-hero > * {
@@ -74,8 +74,8 @@
         height: 5rem;
         flex: 0 0 5rem;
         border-radius: 50%;
-        background: rgba(251, 241, 225, 0.18);
-        color: #FBF1E1;
+        background: rgba(245, 249, 253, 0.18);
+        color: #F5F9FD;
         font-size: 2rem;
     }
 
@@ -105,22 +105,22 @@
         flex-wrap: wrap;
         margin: 2.6rem 0 1.6rem;
         padding: 2rem 2.2rem;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         border-radius: 2.8rem;
         background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 2rem 4rem rgba(87, 43, 26, 0.08);
+        box-shadow: 0 2rem 4rem rgba(14, 26, 43, 0.08);
     }
 
     .stores-toolbar h2 {
         margin: 0;
-        color: #572B1A;
-        font-family: 'Manrope', sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 3rem;
     }
 
     .stores-toolbar p {
         margin: .6rem 0 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
     }
 
@@ -131,8 +131,8 @@
         margin-top: 1rem;
         padding: .8rem 1.2rem;
         border-radius: 999px;
-        background: #FBF1E1;
-        color: #572B1A;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.25rem;
         font-weight: 700;
     }
@@ -146,10 +146,10 @@
 
     .stores-filter-panel,
     .stores-results-panel {
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         border-radius: 3rem;
         background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 2.4rem 5rem rgba(87, 43, 26, 0.08);
+        box-shadow: 0 2.4rem 5rem rgba(14, 26, 43, 0.08);
     }
 
     .stores-filter-panel {
@@ -164,14 +164,14 @@
 
     .stores-filter-panel h3 {
         margin: 0 0 1rem;
-        color: #572B1A;
-        font-family: 'Manrope', sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2.5rem;
     }
 
     .stores-filter-panel p {
         margin: 0 0 1.6rem;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.4rem;
     }
 
@@ -182,7 +182,7 @@
     .stores-filter-group label {
         display: block;
         margin-bottom: .7rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.35rem;
         font-weight: 700;
     }
@@ -191,7 +191,7 @@
     .stores-filter-group select {
         min-height: 4.8rem;
         border-radius: 1.7rem;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         background: #fff;
     }
 
@@ -207,8 +207,8 @@
         gap: .8rem;
         padding: .95rem 1rem;
         border-radius: 1.5rem;
-        background: #FBF1E1;
-        color: #3A241C;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.35rem;
         font-weight: 600;
     }
@@ -234,12 +234,12 @@
     }
 
     .stores-results-head strong {
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.5rem;
     }
 
     .stores-results-head span {
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.35rem;
     }
 
@@ -252,15 +252,15 @@
         position: relative;
         overflow: hidden;
         border-radius: 2.8rem;
-        border: 1px solid rgba(231, 212, 195, 0.95);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(251, 241, 225, 0.72));
-        box-shadow: 0 2rem 4.8rem rgba(87, 43, 26, 0.08);
+        border: 1px solid rgba(220, 228, 238, 0.95);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 249, 253, 0.72));
+        box-shadow: 0 2rem 4.8rem rgba(14, 26, 43, 0.08);
         transition: transform .18s ease, box-shadow .18s ease;
     }
 
     .store-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 2.8rem 5.6rem rgba(95, 54, 40, 0.12);
+        box-shadow: 0 2.8rem 5.6rem rgba(40, 67, 95, 0.12);
     }
 
     .store-card__header {
@@ -291,7 +291,7 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(31, 18, 14, 0.08), rgba(31, 18, 14, 0.26));
+        background: linear-gradient(180deg, rgba(14, 22, 31, 0.08), rgba(14, 22, 31, 0.26));
         pointer-events: none;
     }
 
@@ -302,7 +302,7 @@
         z-index: 1;
         padding: .75rem 1.2rem;
         border-radius: 999px;
-        background: rgba(95, 54, 40, 0.86);
+        background: rgba(40, 67, 95, 0.86);
         color: #fff;
         font-size: 1.2rem;
         font-weight: 700;
@@ -325,7 +325,7 @@
         border-radius: 50%;
         overflow: hidden;
         border: 4px solid #fff;
-        box-shadow: 0 1.6rem 3rem rgba(87, 43, 26, 0.12);
+        box-shadow: 0 1.6rem 3rem rgba(14, 26, 43, 0.12);
         background: #fff;
         position: relative;
         z-index: 1;
@@ -339,14 +339,14 @@
 
     .store-card__title {
         margin: 0;
-        color: #572B1A;
-        font-family: 'Manrope', sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 3rem;
         line-height: 1.04;
     }
 
     .store-card__title-link:hover {
-        color: #D05F32;
+        color: #1673D1;
     }
 
     .store-card__meta {
@@ -362,15 +362,15 @@
         gap: .6rem;
         padding: .65rem 1rem;
         border-radius: 999px;
-        background: #FBF1E1;
-        color: #572B1A;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.2rem;
         font-weight: 700;
     }
 
     .store-card__copy {
         margin: 0 0 1.4rem;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.5rem;
         line-height: 1.85;
     }
@@ -391,14 +391,14 @@
     }
 
     .store-card__tag {
-        background: rgba(208, 95, 50, 0.12);
-        color: #D05F32;
+        background: rgba(22, 115, 209, 0.12);
+        color: #1673D1;
     }
 
     .store-card__stat {
         background: #FFFFFF;
-        color: #572B1A;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        color: #0E1A2B;
+        border: 1px solid rgba(220, 228, 238, 0.95);
     }
 
     .store-card__aside {
@@ -414,41 +414,41 @@
         gap: .7rem;
         min-height: 4.9rem;
         padding: 1rem 1.8rem;
-        border-radius: 999px;
-        background: #D05F32;
+        border-radius: var(--ac-radius-s, 10px);
+        background: #1673D1;
         color: #fff;
         font-size: 1.4rem;
         font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 1.4rem 2.6rem rgba(208, 95, 50, 0.16);
+        box-shadow: 0 1.4rem 2.6rem rgba(22, 115, 209, 0.16);
     }
 
     .store-card__cta:hover {
-        background: #AB4D29;
+        background: #0F5FB0;
         color: #fff;
     }
 
     .store-card__owner {
         padding: 1.4rem 1.6rem;
         border-radius: 2rem;
-        background: #FBF1E1;
-        color: #3A241C;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.3rem;
         line-height: 1.7;
     }
 
     .store-card__owner strong {
         display: block;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.45rem;
     }
 
     .stores-empty {
         padding: 4rem 2.4rem;
-        border: 1px dashed rgba(231, 212, 195, 0.95);
+        border: 1px dashed rgba(220, 228, 238, 0.95);
         border-radius: 3rem;
         background: rgba(255, 255, 255, 0.9);
-        color: #3A241C;
+        color: #0E1A2B;
         text-align: center;
     }
 

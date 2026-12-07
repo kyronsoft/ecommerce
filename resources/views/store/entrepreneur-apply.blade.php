@@ -6,8 +6,8 @@
     .entrepreneur-apply-page {
         padding: 3rem 0 6rem;
         background:
-            radial-gradient(circle at top right, rgba(208, 95, 50, 0.12), transparent 24%),
-            linear-gradient(180deg, #FFFFFF 0%, #FBF1E1 100%);
+            radial-gradient(circle at top right, rgba(22, 115, 209, 0.12), transparent 24%),
+            linear-gradient(180deg, #FFFFFF 0%, #F5F9FD 100%);
     }
     .entrepreneur-apply-shell {
         display: grid;
@@ -16,18 +16,18 @@
     }
     .entrepreneur-apply-card {
         padding: 2.2rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 2.8rem;
         background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 22px 36px rgba(87, 43, 26, 0.08);
+        box-shadow: 0 22px 36px rgba(14, 26, 43, 0.08);
     }
     .entrepreneur-apply-badge {
         display: inline-flex;
         align-items: center;
         padding: .7rem 1.1rem;
         border-radius: 999px;
-        background: #FBF1E1;
-        color: #572B1A;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.2rem;
         font-weight: 800;
         letter-spacing: .08em;
@@ -36,8 +36,8 @@
     .entrepreneur-apply-card h1,
     .entrepreneur-apply-card h2 {
         margin: 1.2rem 0 .8rem;
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         line-height: 1.05;
     }
     .entrepreneur-apply-card h1 {
@@ -48,7 +48,7 @@
     }
     .entrepreneur-apply-card p {
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.5rem;
         line-height: 1.7;
     }
@@ -58,8 +58,8 @@
         margin-top: 1.6rem;
         padding: 1.8rem;
         border-radius: 2rem;
-        background: linear-gradient(180deg, #FFF7EC 0%, #FBF1E1 100%);
-        border: 1px solid #E7D4C3;
+        background: linear-gradient(180deg, #FFF7EC 0%, #F5F9FD 100%);
+        border: 1px solid #DCE4EE;
     }
     .entrepreneur-plan-summary__price {
         display: inline-flex;
@@ -68,9 +68,9 @@
         min-height: 5.6rem;
         padding: 1rem 1.8rem;
         border-radius: 1.4rem;
-        background: #D05F32;
+        background: #1673D1;
         color: #FFFFFF;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         font-weight: 800;
     }
@@ -86,21 +86,21 @@
     .entrepreneur-terms-list li {
         display: flex;
         gap: .9rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.45rem;
         line-height: 1.55;
     }
     .entrepreneur-plan-summary li i,
     .entrepreneur-terms-list li i {
         margin-top: .25rem;
-        color: #D05F32;
+        color: #1673D1;
     }
     .entrepreneur-terms-box {
         margin-top: 1.6rem;
         padding: 1.8rem;
         border-radius: 2rem;
         background: #FFFFFF;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
     }
     .entrepreneur-acceptance {
         display: flex;
@@ -108,9 +108,9 @@
         gap: 1rem;
         margin-top: 1.6rem;
         padding: 1.4rem 1.6rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 1.8rem;
-        background: #FBF1E1;
+        background: #F5F9FD;
     }
     .entrepreneur-acceptance input {
         margin-top: .3rem;
@@ -131,7 +131,7 @@
     .entrepreneur-field label {
         display: block;
         margin-bottom: .7rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.4rem;
         font-weight: 700;
     }
@@ -141,10 +141,10 @@
         width: 100%;
         min-height: 5.4rem;
         padding: 1.2rem 1.5rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 1.6rem;
         background: #FFFFFF;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
     }
     .entrepreneur-field textarea {
@@ -152,15 +152,15 @@
         resize: vertical;
     }
     .entrepreneur-helper {
-        color: #8A6A5D;
+        color: #4A5A6D;
         font-size: 1.3rem;
     }
     .entrepreneur-locked {
         padding: 1.6rem;
         border-radius: 2rem;
-        border: 1px dashed #D8B8A7;
-        background: #FFF9F3;
-        color: #8A6A5D;
+        border: 1px dashed #A7BFD8;
+        background: #F4F9FE;
+        color: #4A5A6D;
         font-size: 1.45rem;
         line-height: 1.65;
     }
@@ -171,8 +171,8 @@
         min-height: 5.6rem;
         padding: 1.2rem 2rem;
         border: 0;
-        border-radius: 999px;
-        background: #D05F32;
+        border-radius: var(--ac-radius-s, 10px);
+        background: #1673D1;
         color: #FFFFFF;
         font-size: 1.55rem;
         font-weight: 800;
@@ -180,7 +180,7 @@
         transition: background .18s ease, transform .18s ease;
     }
     .entrepreneur-submit:hover {
-        background: #AB4D29;
+        background: #0F5FB0;
         transform: translateY(-1px);
     }
     .entrepreneur-hidden {
@@ -190,8 +190,8 @@
         margin-bottom: .4rem;
         padding: 1.4rem 1.6rem;
         border-radius: 1.6rem;
-        background: #FFF4F0;
-        border: 1px solid rgba(208, 95, 50, 0.28);
+        background: #F2F7FD;
+        border: 1px solid rgba(22, 115, 209, 0.28);
         color: #8A2E18;
         font-size: 1.4rem;
     }

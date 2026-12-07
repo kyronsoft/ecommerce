@@ -5,8 +5,8 @@
     .vendor-store-page {
         padding: 2.6rem 0 7rem;
         background:
-            radial-gradient(circle at top left, rgba(235, 164, 104, 0.10), transparent 26%),
-            linear-gradient(180deg, #ffffff 0%, #fbf1e1 100%);
+            radial-gradient(circle at top left, rgba(63, 169, 245, 0.10), transparent 26%),
+            linear-gradient(180deg, #ffffff 0%, #f5f9fd 100%);
     }
 
     .vendor-store-layout {
@@ -19,10 +19,10 @@
     .vendor-store-sidebar,
     .vendor-store-panel,
     .vendor-store-hero {
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         border-radius: 3rem;
         background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 2.4rem 5rem rgba(87, 43, 26, 0.08);
+        box-shadow: 0 2.4rem 5rem rgba(14, 26, 43, 0.08);
     }
 
     .vendor-store-sidebar {
@@ -37,8 +37,8 @@
 
     .vendor-store-widget h3 {
         margin: 0 0 1.2rem;
-        color: #572B1A;
-        font-family: 'Manrope', sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2.2rem;
     }
 
@@ -56,14 +56,14 @@
         justify-content: space-between;
         padding: 1rem 1.2rem;
         border-radius: 1.6rem;
-        background: #FBF1E1;
-        color: #3A241C;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.35rem;
         font-weight: 700;
     }
 
     .vendor-store-categories a:hover {
-        color: #572B1A;
+        color: #0E1A2B;
     }
 
     .vendor-store-contact input,
@@ -71,7 +71,7 @@
         width: 100%;
         margin-bottom: 1rem;
         border-radius: 1.6rem;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         background: #fff;
     }
 
@@ -103,11 +103,11 @@
     }
 
     .vendor-store-mini-product a {
-        color: #572B1A;
+        color: #0E1A2B;
     }
 
     .vendor-store-mini-product strong {
-        color: #D05F32;
+        color: #1673D1;
         font-size: 1.35rem;
     }
 
@@ -136,7 +136,7 @@
     .vendor-store-hero__overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(29, 18, 13, 0.10), rgba(29, 18, 13, 0.48));
+        background: linear-gradient(180deg, rgba(13, 21, 29, 0.10), rgba(13, 21, 29, 0.48));
     }
 
     .vendor-store-hero__content {
@@ -156,7 +156,7 @@
         border-radius: 50%;
         overflow: hidden;
         border: 5px solid #fff;
-        box-shadow: 0 1.8rem 3rem rgba(87, 43, 26, 0.12);
+        box-shadow: 0 1.8rem 3rem rgba(14, 26, 43, 0.12);
         background: #fff;
     }
 
@@ -168,8 +168,8 @@
 
     .vendor-store-hero__title {
         margin: 0;
-        color: #572B1A;
-        font-family: 'Manrope', sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: clamp(3rem, 4vw, 4.8rem);
         line-height: 1.02;
     }
@@ -178,7 +178,7 @@
         display: grid;
         gap: .8rem;
         margin-top: 1.2rem;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
     }
 
@@ -190,7 +190,7 @@
 
     .vendor-store-hero__meta i {
         margin-top: .25rem;
-        color: #D05F32;
+        color: #1673D1;
     }
 
     .vendor-store-social {
@@ -207,8 +207,8 @@
         width: 4.2rem;
         height: 4.2rem;
         border-radius: 50%;
-        background: #FBF1E1;
-        color: #572B1A;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.5rem;
     }
 
@@ -221,21 +221,21 @@
         margin: 2rem 0 1.4rem;
         padding: 2rem 2.2rem;
         border-radius: 2.6rem;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 1.6rem 3rem rgba(87, 43, 26, 0.06);
+        box-shadow: 0 1.6rem 3rem rgba(14, 26, 43, 0.06);
     }
 
     .vendor-store-toolbar h2 {
         margin: 0;
-        color: #572B1A;
-        font-family: 'Manrope', sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2.8rem;
     }
 
     .vendor-store-toolbar p {
         margin: .5rem 0 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.4rem;
     }
 
@@ -248,9 +248,9 @@
     .vendor-store-metric {
         padding: .85rem 1.2rem;
         border-radius: 999px;
-        background: #FBF1E1;
-        color: #572B1A;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        background: #F5F9FD;
+        color: #0E1A2B;
+        border: 1px solid rgba(220, 228, 238, 0.95);
         font-size: 1.25rem;
         font-weight: 700;
     }
@@ -262,10 +262,10 @@
     .vendor-store-empty {
         padding: 3rem 2rem;
         border-radius: 2.2rem;
-        border: 1px dashed rgba(123, 74, 55, 0.16);
-        background: #fffaf7;
+        border: 1px dashed rgba(15, 95, 176, 0.16);
+        background: #f8fbfe;
         text-align: center;
-        color: #8a7064;
+        color: #4a5a6d;
     }
 
     @media (max-width: 1279px) {

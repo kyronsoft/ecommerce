@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $paymentContext['flow'] === 'entrepreneur_plan' ? 'Pagar plan emprendedor' : 'Pagar pedido '.$localOrder->number }} (Demo)</title>
     @include('partials.favicons')
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="{{ asset('brand/accelera-tokens.css') }}">
     <style>
         body {
             margin: 0;
-            font-family: "Quicksand", sans-serif;
-            color: #502818;
-            background: linear-gradient(180deg, #F8F0E0 0%, #F8E8D0 100%);
+            font-family: var(--ac-font-body);
+            color: #0E1A2B;
+            background: linear-gradient(180deg, #F5F9FD 0%, #E6F1FC 100%);
         }
         .page {
             max-width: 860px;
@@ -19,14 +22,14 @@
         }
         .card {
             padding: 32px;
-            border: 1px solid rgba(208, 144, 80, 0.34);
+            border: 1px solid rgba(63, 169, 245, 0.34);
             border-radius: 28px;
-            background: rgba(248, 240, 224, 0.96);
-            box-shadow: 0 18px 42px rgba(208, 104, 64, 0.16);
+            background: rgba(245, 249, 253, 0.96);
+            box-shadow: 0 18px 42px rgba(22, 115, 209, 0.16);
         }
         h1 {
             margin: 0 0 12px;
-            font-family: "DM Serif Display", serif;
+            font-family: var(--ac-font-display);
             font-size: 42px;
             line-height: 1.05;
         }
@@ -39,7 +42,7 @@
             margin: 24px 0;
             padding: 20px 22px;
             border-radius: 22px;
-            background: #F8E8D0;
+            background: #E6F1FC;
         }
         .summary-row {
             display: flex;
@@ -49,7 +52,7 @@
             font-size: 18px;
         }
         .summary-row strong {
-            color: #C86040;
+            color: #1673D1;
         }
         .demo-badge {
             display: inline-block;
@@ -60,9 +63,9 @@
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: #7A3B00;
+            color: #0C3B6E;
             background: #FBD9A0;
-            border: 1px solid rgba(208, 144, 80, 0.5);
+            border: 1px solid rgba(63, 169, 245, 0.5);
         }
         .fake-form {
             margin-top: 20px;
@@ -74,18 +77,18 @@
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 6px;
-            color: #603018;
+            color: #0E1A2B;
         }
         .fake-form input {
             width: 100%;
             box-sizing: border-box;
             padding: 12px 14px;
             border-radius: 12px;
-            border: 1px solid rgba(208, 144, 80, 0.5);
+            border: 1px solid rgba(63, 169, 245, 0.5);
             font-size: 16px;
             font-family: inherit;
-            background: #FFFDF8;
-            color: #502818;
+            background: #F9FBFE;
+            color: #0E1A2B;
         }
         .row2 {
             display: grid;
@@ -110,7 +113,7 @@
             border-radius: 18px;
             font-size: 18px;
             font-weight: 700;
-            color: #F8F0E0;
+            color: #F5F9FD;
             background: #2E8B57;
             cursor: pointer;
         }
@@ -123,16 +126,16 @@
             justify-content: center;
             min-height: 56px;
             padding: 0 22px;
-            border: 1px solid #C86040;
+            border: 1px solid #1673D1;
             border-radius: 18px;
             font-size: 16px;
             font-weight: 700;
-            color: #C86040;
+            color: #1673D1;
             background: transparent;
             cursor: pointer;
         }
         .btn-reject:hover {
-            background: #F8E8D0;
+            background: #E6F1FC;
         }
         .btn-return {
             display: inline-flex;
@@ -140,20 +143,20 @@
             justify-content: center;
             min-height: 56px;
             padding: 0 24px;
-            border: 1px solid #C86040;
+            border: 1px solid #1673D1;
             border-radius: 18px;
             font-size: 18px;
             font-weight: 700;
-            color: #C86040;
+            color: #1673D1;
             text-decoration: none;
         }
         .btn-return:hover {
-            background: #F8E8D0;
+            background: #E6F1FC;
         }
         .help {
             margin-top: 24px;
             font-size: 15px;
-            color: #603018;
+            color: #0E1A2B;
         }
     </style>
 </head>

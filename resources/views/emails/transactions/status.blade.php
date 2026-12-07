@@ -11,8 +11,8 @@
 
     $palette = $isApproved
         ? [
-            'accent' => '#C86040',
-            'accentSoft' => '#F8E8D0',
+            'accent' => '#0F5FB0',
+            'accentSoft' => '#E6F1FC',
             'badge' => 'Pago aprobado',
             'title' => 'Tu compra fue confirmada',
             'message' => 'Recibimos la confirmacion de tu pago y tu pedido ya quedo registrado correctamente.',
@@ -21,8 +21,8 @@
             'highlight' => 'Ahora podemos continuar con la preparacion de tu pedido con total confianza.',
         ]
         : [
-            'accent' => '#603018',
-            'accentSoft' => '#F8C080',
+            'accent' => '#A4161A',
+            'accentSoft' => '#FDEBEE',
             'badge' => 'Pago rechazado',
             'title' => 'No pudimos confirmar tu pago',
             'message' => 'Recibimos una respuesta rechazada para tu transaccion. Puedes revisar el detalle e intentar nuevamente.',
@@ -48,8 +48,6 @@
     $transactionDate = $transaction->confirmation_payload['x_transaction_date']
         ?? $transaction->response_payload['x_transaction_date']
         ?? optional($transaction->updated_at)->format('d/m/Y H:i');
-
-    $logoSrc = config('marketplace.logo_url') ?: asset('wolmart/assets/images/la-tienda-de-mi-abue-logo.png');
 @endphp
 <!DOCTYPE html>
 <html lang="es">
@@ -57,33 +55,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $palette['title'] }}</title>
+    <style>
+        @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url('{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-weight: 100 900; src: url('{{ asset('fonts/inter-latin-wght-normal.woff2') }}') format('woff2'); }
+    </style>
 </head>
-<body style="margin:0;padding:0;background:#F8E8D0;font-family:Arial,Helvetica,sans-serif;color:#502818;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(180deg,#F8F0E0 0%,#F8E8D0 100%);margin:0;padding:24px 0;">
+<body style="margin:0;padding:0;background:#E6F1FC;font-family:Inter,Arial,Helvetica,sans-serif;color:#0E1A2B;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(180deg,#F5F9FD 0%,#E6F1FC 100%);margin:0;padding:24px 0;">
         <tr>
             <td align="center">
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;background:#F8F0E0;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(208,104,64,0.16);">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;background:#F5F9FD;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(22,115,209,0.16);">
+                    @include('emails.partials.logo-row')
                     <tr>
                         <td style="padding:0;">
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#502818 0%,#603018 100%);">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0E1A2B" style="background-color:#0E1A2B;background-image:linear-gradient(90deg,#0E1A2B 0%,#11355D 48%,#154F8D 100%);">
                                 <tr>
                                     <td style="padding:24px 32px 32px 32px;">
                                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                                             <tr>
-                                                <td valign="top" align="left" style="padding:0 16px 14px 0;">
-                                                    <img src="{{ $logoSrc }}" alt="La Tienda de Mi Abue" style="display:block;width:148px;max-width:148px;height:auto;">
-                                                </td>
-                                                <td valign="top" align="right" style="padding:10px 0 14px 0;">
-                                                    <span style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(248,232,208,0.16);color:#F8F0E0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
+                                                <td valign="top" align="left" style="padding:0 0 14px 0;">
+                                                    <span style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(230,241,252,0.16);color:#F5F9FD;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
                                                         {{ $palette['badge'] }}
                                                     </span>
                                                 </td>
                                             </tr>
                                         </table>
-                                        <h1 style="margin:4px 0 12px 0;font-size:34px;line-height:1.1;color:#F8F0E0;font-family:Georgia,'Times New Roman',serif;">
+                                        <h1 style="margin:4px 0 12px 0;font-size:34px;line-height:1.1;color:#F5F9FD;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;">
                                             {{ $palette['title'] }}
                                         </h1>
-                                        <p style="margin:0;max-width:520px;font-size:16px;line-height:1.7;color:#F8E8D0;">
+                                        <p style="margin:0;max-width:520px;font-size:16px;line-height:1.7;color:#E6F1FC;">
                                             {{ $palette['message'] }}
                                         </p>
                                     </td>
@@ -94,13 +94,13 @@
 
                     <tr>
                         <td style="padding:32px;">
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ $palette['accentSoft'] }};border:1px solid rgba(208,144,80,0.28);border-radius:22px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ $palette['accentSoft'] }};border:1px solid rgba(63,169,245,0.28);border-radius:18px;">
                                 <tr>
                                     <td style="padding:22px 24px;">
                                         <p style="margin:0 0 8px 0;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:{{ $palette['accent'] }};">
                                             Pedido {{ $order?->number ?? $transaction->order_ref }}
                                         </p>
-                                        <p style="margin:0;font-size:18px;line-height:1.7;color:#502818;">
+                                        <p style="margin:0;font-size:18px;line-height:1.7;color:#0E1A2B;">
                                             {{ $palette['highlight'] }}
                                         </p>
                                     </td>
@@ -111,7 +111,7 @@
 
                     <tr>
                         <td style="padding:0 32px 12px 32px;">
-                            <h2 style="margin:0 0 18px 0;font-size:18px;color:#502818;">Resumen de la transaccion</h2>
+                            <h2 style="margin:0 0 18px 0;font-size:18px;color:#0E1A2B;">Resumen de la transaccion</h2>
                         </td>
                     </tr>
 
@@ -120,50 +120,50 @@
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td width="50%" valign="top" style="padding:0 8px 16px 0;">
-                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8E8D0;border:1px solid #D09050;border-radius:20px;">
-                                            <tr><td style="padding:20px 22px;"><strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#603018;margin-bottom:8px;">Cliente</strong><span style="font-size:16px;line-height:1.7;color:#502818;">{{ $customer?->full_name ?: 'Cliente' }}<br>{{ $customer?->email ?: 'Sin correo' }}</span></td></tr>
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E6F1FC;border:1px solid #DCE4EE;border-radius:18px;">
+                                            <tr><td style="padding:20px 22px;"><strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#0E1A2B;margin-bottom:8px;">Cliente</strong><span style="font-size:16px;line-height:1.7;color:#0E1A2B;">{{ $customer?->full_name ?: 'Cliente' }}<br>{{ $customer?->email ?: 'Sin correo' }}</span></td></tr>
                                         </table>
                                     </td>
                                     <td width="50%" valign="top" style="padding:0 0 16px 8px;">
-                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8E8D0;border:1px solid #D09050;border-radius:20px;">
-                                            <tr><td style="padding:20px 22px;"><strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#603018;margin-bottom:8px;">Total pagado</strong><span style="font-size:24px;font-weight:700;line-height:1.4;color:#C86040;">{{ $formatMoney($transaction->amount) }}</span></td></tr>
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E6F1FC;border:1px solid #DCE4EE;border-radius:18px;">
+                                            <tr><td style="padding:20px 22px;"><strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#0E1A2B;margin-bottom:8px;">Total pagado</strong><span style="font-size:24px;font-weight:700;line-height:1.4;color:#0F5FB0;">{{ $formatMoney($transaction->amount) }}</span></td></tr>
                                         </table>
                                     </td>
                                 </tr>
                             </table>
 
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F0E0;border:1px solid #D09050;border-radius:20px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F9FD;border:1px solid #DCE4EE;border-radius:18px;">
                                 <tr>
                                     <td style="padding:24px;">
                                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                                             <tr>
-                                                <td style="padding:0 0 14px 0;border-bottom:1px solid #D09050;">
-                                                    <span style="font-size:13px;color:#603018;">Estado</span><br>
+                                                <td style="padding:0 0 14px 0;border-bottom:1px solid #DCE4EE;">
+                                                    <span style="font-size:13px;color:#0E1A2B;">Estado</span><br>
                                                     <strong style="font-size:16px;color:{{ $palette['accent'] }};">{{ $palette['badge'] }}</strong>
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="padding:14px 0;border-bottom:1px solid #D09050;">
-                                                    <span style="font-size:13px;color:#603018;">Referencia ePayco</span><br>
-                                                    <strong style="font-size:16px;color:#502818;">{{ $reference }}</strong>
+                                                <td style="padding:14px 0;border-bottom:1px solid #DCE4EE;">
+                                                    <span style="font-size:13px;color:#0E1A2B;">Referencia ePayco</span><br>
+                                                    <strong style="font-size:16px;color:#0E1A2B;">{{ $reference }}</strong>
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="padding:14px 0;border-bottom:1px solid #D09050;">
-                                                    <span style="font-size:13px;color:#603018;">Medio de pago</span><br>
-                                                    <strong style="font-size:16px;color:#502818;">{{ $paymentMethod }}</strong>
+                                                <td style="padding:14px 0;border-bottom:1px solid #DCE4EE;">
+                                                    <span style="font-size:13px;color:#0E1A2B;">Medio de pago</span><br>
+                                                    <strong style="font-size:16px;color:#0E1A2B;">{{ $paymentMethod }}</strong>
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td style="padding:14px 0;border-bottom:1px solid #D09050;">
-                                                    <span style="font-size:13px;color:#603018;">Fecha de confirmacion</span><br>
-                                                    <strong style="font-size:16px;color:#502818;">{{ $transactionDate ?: 'Sin dato' }}</strong>
+                                                <td style="padding:14px 0;border-bottom:1px solid #DCE4EE;">
+                                                    <span style="font-size:13px;color:#0E1A2B;">Fecha de confirmacion</span><br>
+                                                    <strong style="font-size:16px;color:#0E1A2B;">{{ $transactionDate ?: 'Sin dato' }}</strong>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td style="padding:14px 0 0 0;">
-                                                    <span style="font-size:13px;color:#603018;">Detalle reportado</span><br>
-                                                    <strong style="font-size:16px;line-height:1.7;color:#502818;">{{ $reason }}</strong>
+                                                    <span style="font-size:13px;color:#0E1A2B;">Detalle reportado</span><br>
+                                                    <strong style="font-size:16px;line-height:1.7;color:#0E1A2B;">{{ $reason }}</strong>
                                                 </td>
                                             </tr>
                                         </table>
@@ -175,25 +175,25 @@
 
                     <tr>
                         <td style="padding:0 32px 14px 32px;">
-                            <h2 style="margin:0;font-size:18px;color:#502818;">Detalle del pedido</h2>
+                            <h2 style="margin:0;font-size:18px;color:#0E1A2B;">Detalle del pedido</h2>
                         </td>
                     </tr>
 
                     <tr>
                         <td style="padding:0 32px 16px 32px;">
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8E8D0;border:1px solid #D09050;border-radius:20px;overflow:hidden;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E6F1FC;border:1px solid #DCE4EE;border-radius:18px;overflow:hidden;">
                                 @forelse($items as $item)
                                     <tr>
-                                        <td style="padding:18px 20px;border-bottom:1px solid #D09050;">
+                                        <td style="padding:18px 20px;border-bottom:1px solid #DCE4EE;">
                                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                                                 <tr>
                                                     <td valign="top">
-                                                        <strong style="display:block;font-size:16px;line-height:1.5;color:#502818;">{{ $item->name }}</strong>
-                                                        <span style="display:block;font-size:13px;color:#603018;">SKU: {{ $item->sku ?: 'N/D' }}</span>
+                                                        <strong style="display:block;font-size:16px;line-height:1.5;color:#0E1A2B;">{{ $item->name }}</strong>
+                                                        <span style="display:block;font-size:13px;color:#0E1A2B;">SKU: {{ $item->sku ?: 'N/D' }}</span>
                                                     </td>
                                                     <td valign="top" align="right">
-                                                        <strong style="display:block;font-size:15px;color:#502818;">{{ $item->quantity }} x {{ $formatMoney($item->unit_price) }}</strong>
-                                                        <span style="display:block;font-size:14px;color:#C86040;">{{ $formatMoney($item->total) }}</span>
+                                                        <strong style="display:block;font-size:15px;color:#0E1A2B;">{{ $item->quantity }} x {{ $formatMoney($item->unit_price) }}</strong>
+                                                        <span style="display:block;font-size:14px;color:#0F5FB0;">{{ $formatMoney($item->total) }}</span>
                                                     </td>
                                                 </tr>
                                             </table>
@@ -201,7 +201,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td style="padding:18px 20px;font-size:15px;color:#603018;">No encontramos items asociados a este pedido.</td>
+                                        <td style="padding:18px 20px;font-size:15px;color:#0E1A2B;">No encontramos items asociados a este pedido.</td>
                                     </tr>
                                 @endforelse
                             </table>
@@ -213,23 +213,23 @@
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                                 <tr>
                                     <td width="50%" valign="top" style="padding:0 8px 0 0;">
-                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F0E0;border:1px solid #D09050;border-radius:20px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F9FD;border:1px solid #DCE4EE;border-radius:18px;">
                                             <tr>
                                                 <td style="padding:20px 22px;">
-                                                    <strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#603018;margin-bottom:10px;">Entrega</strong>
-                                                    <span style="font-size:15px;line-height:1.8;color:#502818;">{{ $order?->shipping_address ?: 'Sin direccion registrada' }}</span>
+                                                    <strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#0E1A2B;margin-bottom:10px;">Entrega</strong>
+                                                    <span style="font-size:15px;line-height:1.8;color:#0E1A2B;">{{ $order?->shipping_address ?: 'Sin direccion registrada' }}</span>
                                                 </td>
                                             </tr>
                                         </table>
                                     </td>
                                     <td width="50%" valign="top" style="padding:0 0 0 8px;">
-                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F0E0;border:1px solid #D09050;border-radius:20px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F9FD;border:1px solid #DCE4EE;border-radius:18px;">
                                             <tr>
                                                 <td style="padding:20px 22px;">
-                                                    <strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#603018;margin-bottom:10px;">Totales</strong>
-                                                    <span style="display:block;font-size:14px;line-height:1.8;color:#603018;">Subtotal: {{ $formatMoney($order?->subtotal ?? 0) }}</span>
-                                                    <span style="display:block;font-size:14px;line-height:1.8;color:#603018;">Envio: {{ $formatMoney($order?->shipping ?? 0) }}</span>
-                                                    <strong style="display:block;font-size:18px;line-height:1.8;color:#C86040;">Total: {{ $formatMoney($order?->total ?? $transaction->amount) }}</strong>
+                                                    <strong style="display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#0E1A2B;margin-bottom:10px;">Totales</strong>
+                                                    <span style="display:block;font-size:14px;line-height:1.8;color:#0E1A2B;">Subtotal: {{ $formatMoney($order?->subtotal ?? 0) }}</span>
+                                                    <span style="display:block;font-size:14px;line-height:1.8;color:#0E1A2B;">Envio: {{ $formatMoney($order?->shipping ?? 0) }}</span>
+                                                    <strong style="display:block;font-size:18px;line-height:1.8;color:#0F5FB0;">Total: {{ $formatMoney($order?->total ?? $transaction->amount) }}</strong>
                                                 </td>
                                             </tr>
                                         </table>
@@ -241,7 +241,7 @@
 
                     <tr>
                         <td align="center" style="padding:0 32px 16px 32px;">
-                            <a href="{{ $palette['ctaUrl'] }}" style="display:inline-block;padding:15px 28px;border-radius:999px;background:#C86040;color:#F8F0E0;font-size:15px;font-weight:700;text-decoration:none;">
+                            <a href="{{ $palette['ctaUrl'] }}" style="display:inline-block;padding:15px 28px;border-radius:10px;background:#1673D1;color:#F5F9FD;font-size:15px;font-weight:700;text-decoration:none;">
                                 {{ $palette['ctaLabel'] }}
                             </a>
                         </td>
@@ -249,7 +249,7 @@
 
                     <tr>
                         <td style="padding:0 32px 32px 32px;">
-                            <p style="margin:0;font-size:13px;line-height:1.8;text-align:center;color:#603018;">
+                            <p style="margin:0;font-size:13px;line-height:1.8;text-align:center;color:#0E1A2B;">
                                 Este correo fue enviado por La Tienda de Mi Abue para informarte el estado de tu compra.
                             </p>
                         </td>

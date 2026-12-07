@@ -6,15 +6,15 @@
     .entrepreneur-page {
         padding: 3rem 0 6rem;
         background:
-            radial-gradient(circle at top left, rgba(235, 164, 104, 0.18), transparent 24%),
-            linear-gradient(180deg, #FFFFFF 0%, #FBF1E1 100%);
+            radial-gradient(circle at top left, rgba(63, 169, 245, 0.18), transparent 24%),
+            linear-gradient(180deg, #FFFFFF 0%, #F5F9FD 100%);
     }
     .entrepreneur-shell {
         padding: 2.6rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 3.2rem;
         background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 24px 42px rgba(87, 43, 26, 0.09);
+        box-shadow: 0 24px 42px rgba(14, 26, 43, 0.09);
     }
     .entrepreneur-hero {
         display: grid;
@@ -28,8 +28,8 @@
         align-items: center;
         padding: .75rem 1.2rem;
         border-radius: 999px;
-        background: #FBF1E1;
-        color: #572B1A;
+        background: #F5F9FD;
+        color: #0E1A2B;
         font-size: 1.2rem;
         font-weight: 800;
         letter-spacing: .08em;
@@ -37,15 +37,15 @@
     }
     .entrepreneur-hero h1 {
         margin: 1.2rem 0 .9rem;
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: clamp(3.4rem, 4.8vw, 5.4rem);
         line-height: .98;
     }
     .entrepreneur-hero p {
         max-width: 72rem;
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.65rem;
         line-height: 1.7;
     }
@@ -53,13 +53,13 @@
         display: grid;
         gap: 1rem;
         padding: 1.8rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 2.2rem;
-        background: linear-gradient(180deg, #FFF8F0 0%, #FBF1E1 100%);
+        background: linear-gradient(180deg, #F2F7FD 0%, #F5F9FD 100%);
     }
     .entrepreneur-hero__aside strong {
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 1.9rem;
     }
     .entrepreneur-hero__aside p {
@@ -77,12 +77,12 @@
         display: flex;
         align-items: center;
         gap: .9rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.45rem;
         font-weight: 600;
     }
     .entrepreneur-hero__aside i {
-        color: #D05F32;
+        color: #1673D1;
     }
     .entrepreneur-matrix {
         overflow-x: auto;
@@ -100,8 +100,8 @@
     .entrepreneur-plan-name {
         padding: 0 .6rem;
         text-align: center;
-        color: #D79A64;
-        font-family: "Manrope", sans-serif;
+        color: #649CD7;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         font-weight: 800;
     }
@@ -112,9 +112,9 @@
         min-height: 6.4rem;
         padding: 1rem;
         border-radius: 1.3rem;
-        background: #E3AB74;
+        background: #6DB8F5;
         color: #FFFFFF;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         font-weight: 800;
     }
@@ -130,7 +130,7 @@
         justify-content: center;
         padding: 1.8rem;
         color: #444444;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         font-weight: 800;
         text-align: center;
@@ -140,7 +140,7 @@
         align-items: center;
         padding: 1.6rem 1.8rem;
         color: #121212;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         font-size: 1.55rem;
         font-weight: 700;
         line-height: 1.2;
@@ -151,7 +151,7 @@
         min-height: 5.8rem;
     }
     .entrepreneur-cell i {
-        color: #E3AB74;
+        color: #6DB8F5;
         font-size: 3rem;
     }
     .entrepreneur-cell--empty::after {
@@ -159,7 +159,7 @@
         width: 1.4rem;
         height: 1.4rem;
         border-radius: 50%;
-        background: rgba(87, 43, 26, 0.08);
+        background: rgba(14, 26, 43, 0.08);
     }
     .entrepreneur-actions {
         display: grid;
@@ -176,7 +176,7 @@
         padding: 1.2rem 1.6rem;
         border-radius: 1.4rem;
         border: 1px solid transparent;
-        background: #572B1A;
+        background: #0E1A2B;
         color: #FFFFFF;
         font-size: 1.45rem;
         font-weight: 800;
@@ -185,17 +185,17 @@
     }
     .entrepreneur-btn:hover {
         transform: translateY(-1px);
-        background: #AB4D29;
+        background: #0F5FB0;
         color: #FFFFFF;
     }
     .entrepreneur-btn--soft {
-        background: #FBF1E1;
-        border-color: #E7D4C3;
-        color: #572B1A;
+        background: #F5F9FD;
+        border-color: #DCE4EE;
+        color: #0E1A2B;
     }
     .entrepreneur-btn--soft:hover {
         background: #FFFFFF;
-        color: #572B1A;
+        color: #0E1A2B;
     }
     .entrepreneur-footer {
         display: flex;
@@ -205,19 +205,19 @@
         margin-top: 2rem;
         padding: 1.8rem 2rem;
         border-radius: 2rem;
-        background: #FBF1E1;
-        border: 1px solid #E7D4C3;
+        background: #F5F9FD;
+        border: 1px solid #DCE4EE;
     }
     .entrepreneur-footer__text strong {
         display: block;
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         margin-bottom: .4rem;
     }
     .entrepreneur-footer__text p {
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
         line-height: 1.65;
     }
@@ -226,10 +226,10 @@
     }
     .entrepreneur-mobile-card {
         padding: 2rem 1.8rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 2.2rem;
         background: #FFFFFF;
-        box-shadow: 0 18px 30px rgba(87, 43, 26, 0.07);
+        box-shadow: 0 18px 30px rgba(14, 26, 43, 0.07);
     }
     .entrepreneur-mobile-card + .entrepreneur-mobile-card {
         margin-top: 1.4rem;
@@ -240,8 +240,8 @@
     }
     .entrepreneur-mobile-card__head strong {
         display: block;
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2.3rem;
         margin-bottom: .6rem;
     }
@@ -253,9 +253,9 @@
         min-height: 5.4rem;
         padding: 1rem 1.6rem;
         border-radius: 1.4rem;
-        background: #E3AB74;
+        background: #6DB8F5;
         color: #FFFFFF;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         font-weight: 800;
     }
@@ -270,13 +270,13 @@
         display: flex;
         align-items: flex-start;
         gap: .9rem;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
         line-height: 1.5;
     }
     .entrepreneur-mobile-card li i {
         margin-top: .2rem;
-        color: #D05F32;
+        color: #1673D1;
     }
     @media (max-width: 1279px) {
         .entrepreneur-shell {

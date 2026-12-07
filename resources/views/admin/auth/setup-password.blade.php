@@ -5,26 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Define tu contraseña | Backoffice Emprendedores</title>
     @include('partials.favicons')
-    <script>
-        WebFontConfig = { google: { families: ['Inter:400,500,600,700', 'Manrope:500,600,700,800'] } };
-        (function (d) {
-            var wf = d.createElement('script'), s = d.scripts[0];
-            wf.src = '{{ asset('wolmart/assets/js/webfont.js') }}';
-            wf.async = true;
-            s.parentNode.insertBefore(wf, s);
-        })(document);
-    </script>
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="{{ asset('brand/accelera-tokens.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('wolmart/assets/vendor/fontawesome-free/css/all.min.css') }}">
     <style>
         :root {
             --auth-bg: #FFFFFF;
-            --auth-soft: #FBF1E1;
-            --auth-border: #E7D4C3;
-            --auth-text: #3A241C;
-            --auth-heading: #572B1A;
-            --auth-primary: #D05F32;
-            --auth-primary-hover: #AB4D29;
-            --auth-muted: #7B665C;
+            --auth-soft: #F5F9FD;
+            --auth-border: #DCE4EE;
+            --auth-text: #0E1A2B;
+            --auth-heading: #0E1A2B;
+            --auth-primary: #1673D1;
+            --auth-primary-hover: #0F5FB0;
+            --auth-muted: #4A5A6D;
         }
         * { box-sizing: border-box; }
         body {
@@ -33,12 +27,12 @@
             display: grid;
             place-items: center;
             padding: 2.4rem;
-            font-family: 'Inter', sans-serif;
+            font-family: var(--ac-font-body);
             color: var(--auth-text);
             background:
-                radial-gradient(circle at top left, rgba(235, 164, 104, 0.12), transparent 28%),
-                radial-gradient(circle at bottom right, rgba(208, 95, 50, 0.08), transparent 26%),
-                linear-gradient(180deg, #fffdfa 0%, var(--auth-soft) 100%);
+                radial-gradient(circle at top left, rgba(63, 169, 245, 0.12), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(22, 115, 209, 0.08), transparent 26%),
+                linear-gradient(180deg, #fbfcfe 0%, var(--auth-soft) 100%);
         }
         a {
             color: inherit;
@@ -47,10 +41,10 @@
         .auth-shell {
             width: min(100%, 43rem);
             padding: .8rem;
-            border: 1px solid rgba(231, 212, 195, 0.95);
+            border: 1px solid rgba(220, 228, 238, 0.95);
             border-radius: 2.4rem;
             background: rgba(255, 255, 255, 0.72);
-            box-shadow: 0 26px 60px rgba(87, 43, 26, 0.10);
+            box-shadow: 0 26px 60px rgba(14, 26, 43, 0.10);
         }
         .auth-card {
             background: #FFFFFF;
@@ -73,7 +67,7 @@
             margin-bottom: -1px;
             border-bottom: 3px solid transparent;
             color: var(--auth-muted);
-            font-family: 'Manrope', sans-serif;
+            font-family: var(--ac-font-display);
             font-size: 1.2rem;
             font-weight: 800;
             letter-spacing: 0.04em;
@@ -148,8 +142,8 @@
             transition: border-color .2s ease, box-shadow .2s ease;
         }
         .field input:focus {
-            border-color: rgba(208, 95, 50, 0.45);
-            box-shadow: 0 0 0 4px rgba(235, 164, 104, 0.14);
+            border-color: rgba(22, 115, 209, 0.45);
+            box-shadow: 0 0 0 4px rgba(63, 169, 245, 0.14);
         }
         .auth-meta {
             display: flex;
@@ -178,10 +172,10 @@
             width: 100%;
             min-height: 4rem;
             border: 0;
-            border-radius: 999px;
+            border-radius: var(--ac-radius-s, 10px);
             background: var(--auth-primary);
             color: #FFFFFF;
-            font-family: 'Manrope', sans-serif;
+            font-family: var(--ac-font-display);
             font-size: 1.1rem;
             font-weight: 800;
             cursor: pointer;
@@ -254,13 +248,48 @@
                 flex-wrap: wrap;
             }
         }
+
+        /* ===== Capa Accelera: noche con halo azul y tarjeta blanca ===== */
+        body {
+            font-family: var(--ac-font-body);
+            background: var(--ac-aurora);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, .auth-tab { font-family: var(--ac-font-display); }
+        .auth-shell {
+            border-color: var(--ac-glass-line);
+            border-radius: var(--ac-radius);
+            background: var(--ac-glass);
+            box-shadow: 0 0 0 1px var(--ac-glow-soft), 0 24px 60px -24px var(--ac-glow);
+        }
+        .auth-card { border-radius: calc(var(--ac-radius) - 4px); }
+        .auth-logo .brand-logo-shell,
+        .auth-card__brand .brand-logo-shell {
+            padding: 0;
+            background: transparent;
+            height: 4.8rem;
+        }
+        .auth-logo .brand-logo-image,
+        .auth-card__brand .brand-logo-image {
+            width: auto;
+            height: 4.8rem;
+            max-height: none;
+        }
+        input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+            border-color: var(--ac-control-line) !important;
+            border-radius: var(--ac-radius-s) !important;
+            font-family: inherit;
+        }
+        button, .btn, [type="submit"] { border-radius: var(--ac-radius-s); font-family: var(--ac-font-body); }
+        :focus-visible { outline: 3px solid var(--ac-blue); outline-offset: 3px; }
+        form [type="submit"] { margin-top: 1.6rem; }
     </style>
 </head>
 <body>
     <div class="auth-shell">
         <section class="auth-card">
             <div class="auth-logo">
-                @include('partials.brand-logo', ['variant' => 'footer'])
+                @include('partials.brand-logo', ['variant' => 'header'])
             </div>
 
             @if($linkValid)

@@ -1,18 +1,19 @@
 :root {
-    --brand-primary: #d97655;
-    --brand-primary-strong: #bf6547;
-    --brand-primary-soft: #f3d4c2;
-    --brand-dark: #5f382a;
-    --brand-dark-strong: #4a2a1f;
-    --brand-text: #6f5448;
-    --brand-muted: #a08677;
-    --brand-surface: #fffaf6;
-    --brand-surface-soft: #f6ede4;
-    --brand-surface-alt: #ecd8c8;
-    --brand-border: #e5cfbf;
+    /* Paleta de Accelera Technologies (public/brand/accelera-tokens.css) */
+    --brand-primary: #1673d1;
+    --brand-primary-strong: #0f5fb0;
+    --brand-primary-soft: #e6f1fc;
+    --brand-dark: #0e1a2b;
+    --brand-dark-strong: #060d18;
+    --brand-text: #0e1a2b;
+    --brand-muted: #4a5a6d;
+    --brand-surface: #f5f9fd;
+    --brand-surface-soft: #e6f1fc;
+    --brand-surface-alt: #dce4ee;
+    --brand-border: #dce4ee;
     --brand-white: #ffffff;
-    --brand-shadow: 0 18px 42px rgba(95, 56, 42, 0.12);
-    --brand-shadow-soft: 0 10px 28px rgba(95, 56, 42, 0.08);
+    --brand-shadow: 0 2px 4px rgba(14, 26, 43, 0.06), 0 22px 44px -20px rgba(22, 115, 209, 0.5);
+    --brand-shadow-soft: 0 1px 2px rgba(14, 26, 43, 0.06), 0 12px 32px -18px rgba(22, 115, 209, 0.35);
     --wolmart-body-color: var(--brand-text);
     --wolmart-primary-color: var(--brand-primary);
 }
@@ -26,14 +27,14 @@ button,
 input,
 select,
 textarea {
-    font-family: "Quicksand", sans-serif;
+    font-family: var(--ac-font-body);
 }
 
 body {
     color: var(--brand-text);
     background:
-        radial-gradient(circle at top, rgba(255, 236, 221, 0.8), transparent 34%),
-        linear-gradient(180deg, #fffdfb 0%, var(--brand-surface) 100%);
+        radial-gradient(circle at top, rgba(224, 238, 252, 0.8), transparent 34%),
+        linear-gradient(180deg, #fbfdff 0%, var(--brand-surface) 100%);
 }
 
 h1,
@@ -53,7 +54,7 @@ h6,
 .icon-box-title,
 .breadcrumb li,
 .shop-table thead th {
-    font-family: "DM Serif Display", serif;
+    font-family: var(--ac-font-display);
     color: var(--brand-dark);
     letter-spacing: 0;
 }
@@ -191,8 +192,8 @@ a:focus,
 .btn-outline.btn-dark,
 .btn-outline {
     color: var(--brand-dark);
-    border-color: rgba(95, 56, 42, 0.28);
-    background-color: rgba(255, 250, 246, 0.72);
+    border-color: rgba(14, 26, 43, 0.28);
+    background-color: rgba(245, 249, 253, 0.72);
 }
 
 .btn-dark.btn-outline:hover,
@@ -204,18 +205,18 @@ a:focus,
 }
 
 .header {
-    background-color: rgba(255, 250, 246, 0.96);
+    background-color: rgba(245, 249, 253, 0.96);
 }
 
 .header-middle {
     padding: 1.2rem 0;
-    background: linear-gradient(180deg, rgba(255, 250, 246, 0.98) 0%, rgba(246, 237, 228, 0.98) 100%);
-    border-bottom: 1px solid rgba(95, 56, 42, 0.08);
+    background: linear-gradient(180deg, rgba(245, 249, 253, 0.98) 0%, rgba(245, 249, 253, 0.98) 100%);
+    border-bottom: 1px solid rgba(14, 26, 43, 0.08);
 }
 
 .header-top,
 .header-bottom {
-    color: #f9ebe0;
+    color: #e0ecf9;
 }
 
 .header-top a,
@@ -223,12 +224,12 @@ a:focus,
 .footer-dark a,
 .footer-dark .widget-title,
 .footer-dark .text-white {
-    color: #fff3e8;
+    color: #eaf3fd;
 }
 
 .header-bottom .menu > li > a,
 .header-top .header-right a {
-    color: #fff3e8 !important;
+    color: #eaf3fd !important;
 }
 
 .header-bottom .menu > li:hover > a,
@@ -264,7 +265,7 @@ a:focus,
     color: var(--brand-white);
     background-color: var(--brand-primary);
     box-shadow: var(--brand-shadow-soft);
-    font-family: "Quicksand", sans-serif;
+    font-family: var(--ac-font-body);
     z-index: 2;
 }
 
@@ -305,7 +306,7 @@ textarea.form-control {
 .btn:focus,
 a:focus {
     outline: none;
-    box-shadow: 0 0 0 0.35rem rgba(217, 118, 85, 0.15);
+    box-shadow: 0 0 0 0.35rem rgba(22, 115, 209, 0.15);
 }
 
 .select-box,
@@ -419,15 +420,15 @@ a:focus {
 
 .product-detail-card {
     padding: clamp(2.4rem, 3vw, 4rem);
-    border: 1px solid rgba(217, 118, 85, 0.2);
+    border: 1px solid rgba(22, 115, 209, 0.2);
     border-radius: 3rem;
-    background: linear-gradient(180deg, rgba(255, 250, 246, 0.98), rgba(255, 255, 255, 0.94));
+    background: linear-gradient(180deg, rgba(245, 249, 253, 0.98), rgba(255, 255, 255, 0.94));
     box-shadow: var(--brand-shadow-soft);
 }
 
 .product-detail-card:hover {
     transform: none;
-    border-color: rgba(217, 118, 85, 0.2);
+    border-color: rgba(22, 115, 209, 0.2);
     box-shadow: var(--brand-shadow-soft);
 }
 
@@ -438,8 +439,8 @@ a:focus {
     min-height: clamp(36rem, 42vw, 62rem);
     padding: clamp(1.2rem, 2vw, 2.4rem);
     background:
-        radial-gradient(circle at top, rgba(243, 212, 194, 0.5), transparent 42%),
-        linear-gradient(180deg, rgba(255, 250, 246, 0.95), rgba(246, 237, 228, 0.82));
+        radial-gradient(circle at top, rgba(220, 228, 238, 0.5), transparent 42%),
+        linear-gradient(180deg, rgba(245, 249, 253, 0.95), rgba(245, 249, 253, 0.82));
 }
 
 .product-detail-page .product-gallery-hero img {
@@ -510,7 +511,7 @@ a:focus {
 
 .cart-table-wrap {
     overflow: hidden;
-    border: 1px solid rgba(217, 118, 85, 0.16);
+    border: 1px solid rgba(22, 115, 209, 0.16);
     border-radius: 2.6rem;
     background-color: rgba(255, 255, 255, 0.94);
     box-shadow: var(--brand-shadow-soft);
@@ -591,8 +592,8 @@ a:focus {
     height: 9rem;
     border-radius: 1.8rem;
     background:
-        radial-gradient(circle at top, rgba(243, 212, 194, 0.46), transparent 42%),
-        linear-gradient(180deg, rgba(255, 250, 246, 0.98), rgba(246, 237, 228, 0.86));
+        radial-gradient(circle at top, rgba(220, 228, 238, 0.46), transparent 42%),
+        linear-gradient(180deg, rgba(245, 249, 253, 0.98), rgba(245, 249, 253, 0.86));
 }
 
 .cart-product-thumb img {
@@ -648,7 +649,7 @@ a:focus {
 
 .cart-summary-card {
     padding: 2.4rem 2rem;
-    border: 1px solid rgba(217, 118, 85, 0.18);
+    border: 1px solid rgba(22, 115, 209, 0.18);
     border-radius: 2.6rem;
     box-shadow: var(--brand-shadow-soft);
 }
@@ -701,9 +702,9 @@ a:focus {
 .cart-empty-state {
     padding: 4rem 2.4rem;
     text-align: center;
-    border: 1px solid rgba(217, 118, 85, 0.16);
+    border: 1px solid rgba(22, 115, 209, 0.16);
     border-radius: 2.6rem;
-    background: linear-gradient(180deg, rgba(255, 250, 246, 0.98), rgba(246, 237, 228, 0.92));
+    background: linear-gradient(180deg, rgba(245, 249, 253, 0.98), rgba(245, 249, 253, 0.92));
     box-shadow: var(--brand-shadow-soft);
 }
 
@@ -720,7 +721,7 @@ a:focus {
 
 .wishlist-page .page-header {
     background:
-        linear-gradient(135deg, rgba(243, 212, 194, 0.95), rgba(255, 250, 246, 0.98)),
+        linear-gradient(135deg, rgba(220, 228, 238, 0.95), rgba(245, 249, 253, 0.98)),
         url("../images/page-header.jpg") center/cover;
 }
 
@@ -756,7 +757,7 @@ a:focus {
     height: 3rem;
     border-radius: 50%;
     color: var(--brand-dark);
-    background-color: rgba(255, 250, 246, 0.92);
+    background-color: rgba(245, 249, 253, 0.92);
 }
 
 .wishlist-table .wishlist-action form {
@@ -777,7 +778,7 @@ a:focus {
     padding: 2rem 2.4rem;
     border: 1px solid var(--brand-border);
     border-radius: 1.8rem;
-    background-color: rgba(255, 250, 246, 0.82);
+    background-color: rgba(245, 249, 253, 0.82);
 }
 
 .wishlist-page .social-links label {
@@ -793,7 +794,7 @@ a:focus {
     text-align: center;
     border: 1px solid var(--brand-border);
     border-radius: 2.2rem;
-    background: linear-gradient(180deg, rgba(255, 250, 246, 0.98), rgba(246, 237, 228, 0.92));
+    background: linear-gradient(180deg, rgba(245, 249, 253, 0.98), rgba(245, 249, 253, 0.92));
     box-shadow: var(--brand-shadow-soft);
 }
 
@@ -802,12 +803,12 @@ a:focus {
     align-items: center;
     justify-content: center;
     width: 7.2rem;
-    height: 7.2rem;
+    height: 9rem;
     margin-bottom: 1.8rem;
     border-radius: 50%;
     font-size: 2.8rem;
     color: var(--brand-primary);
-    background-color: rgba(217, 118, 85, 0.12);
+    background-color: rgba(22, 115, 209, 0.12);
 }
 
 .wishlist-empty h4 {
@@ -947,7 +948,7 @@ a:focus {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(120deg, rgba(95, 56, 42, 0.22), rgba(217, 118, 85, 0.14), rgba(255, 250, 246, 0.08));
+    background: linear-gradient(120deg, rgba(14, 26, 43, 0.22), rgba(22, 115, 209, 0.14), rgba(245, 249, 253, 0.08));
     pointer-events: none;
 }
 
@@ -971,7 +972,7 @@ a:focus {
     margin-bottom: 1.2rem;
     font-size: clamp(3.8rem, 4.4vw, 5.6rem);
     line-height: 1.02;
-    color: rgba(95, 56, 42, 0.82);
+    color: rgba(14, 26, 43, 0.82);
 }
 
 .intro-slide .banner-title {
@@ -1000,8 +1001,8 @@ a:focus {
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--brand-white) !important;
-    background: linear-gradient(135deg, var(--brand-dark) 0%, #7c4d3b 100%) !important;
-    border: 1px solid rgba(95, 56, 42, 0.15) !important;
+    background: linear-gradient(135deg, var(--brand-dark) 0%, #3b5a7c 100%) !important;
+    border: 1px solid rgba(14, 26, 43, 0.15) !important;
 }
 
 .hero-cta:hover,
@@ -1015,12 +1016,12 @@ a:focus {
 .cat-banner .banner-title,
 .cat-banner .banner-subtitle,
 .shop-default-banner .banner-subtitle {
-    text-shadow: 0 6px 22px rgba(74, 42, 31, 0.22);
+    text-shadow: 0 6px 22px rgba(31, 52, 74, 0.22);
 }
 
 .category-banner-wrapper .banner-content,
 .shop-default-banner .banner-content {
-    background: rgba(95, 56, 42, 0.18);
+    background: rgba(14, 26, 43, 0.18);
     backdrop-filter: blur(2px);
     border-radius: 1.8rem;
     padding: 1.6rem 2rem;
@@ -1036,14 +1037,14 @@ a:focus {
 .category-banner-wrapper .cat-banner figure {
     position: relative;
     height: 32rem;
-    background: linear-gradient(135deg, rgba(243, 212, 194, 0.9), rgba(255, 250, 246, 0.98));
+    background: linear-gradient(135deg, rgba(220, 228, 238, 0.9), rgba(245, 249, 253, 0.98));
 }
 
 .category-banner-wrapper .cat-banner figure::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(95, 56, 42, 0.08) 0%, rgba(95, 56, 42, 0.44) 100%);
+    background: linear-gradient(180deg, rgba(14, 26, 43, 0.08) 0%, rgba(14, 26, 43, 0.44) 100%);
 }
 
 .category-banner-wrapper .cat-banner img {
@@ -1061,16 +1062,16 @@ a:focus {
     top: auto;
     transform: none !important;
     padding: 2.2rem 2.4rem;
-    background: linear-gradient(135deg, rgba(95, 56, 42, 0.76), rgba(191, 101, 71, 0.58));
+    background: linear-gradient(135deg, rgba(14, 26, 43, 0.76), rgba(22, 115, 209, 0.58));
     backdrop-filter: blur(10px);
-    box-shadow: 0 18px 36px rgba(74, 42, 31, 0.2);
+    box-shadow: 0 18px 36px rgba(31, 52, 74, 0.2);
 }
 
 .category-banner-wrapper .cat-banner .banner-subtitle {
     margin-bottom: 0.8rem;
     font-size: 1.7rem;
     letter-spacing: 0.08em;
-    color: #ffe7d8;
+    color: #dcebfb;
 }
 
 .category-banner-wrapper .cat-banner .banner-title {
@@ -1088,7 +1089,7 @@ a:focus {
     font-size: 1.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: #fff3ea !important;
+    color: #ecf4fd !important;
 }
 
 .category-banner-wrapper .cat-banner .btn-white.btn-link:hover {
@@ -1181,7 +1182,7 @@ a:focus {
     padding: 1.2rem 1.6rem;
     border: 1px solid var(--brand-border);
     border-radius: 2rem;
-    background: rgba(255, 250, 246, 0.96);
+    background: rgba(245, 249, 253, 0.96);
 }
 
 .shop-toolbar .toolbox-left,
@@ -1244,7 +1245,7 @@ a:focus {
     padding: 1.2rem 1.6rem;
     border: 1px solid var(--brand-border);
     border-radius: 2rem;
-    background: rgba(255, 250, 246, 0.92);
+    background: rgba(245, 249, 253, 0.92);
 }
 
 .checkout-order-panel {
@@ -1275,7 +1276,7 @@ a:focus {
     font-weight: 700;
     text-align: left;
     color: var(--brand-dark);
-    background: linear-gradient(180deg, #f4e7db 0%, #efe0d2 100%);
+    background: linear-gradient(180deg, #dbe7f4 0%, #d2e0ef 100%);
 }
 
 .checkout-order-table thead th:last-child {
@@ -1289,7 +1290,7 @@ a:focus {
 }
 
 .checkout-order-item td {
-    border-bottom: 1px solid rgba(229, 207, 191, 0.72);
+    border-bottom: 1px solid rgba(191, 209, 229, 0.72);
 }
 
 .checkout-order-product {
@@ -1304,13 +1305,13 @@ a:focus {
     justify-content: center;
     flex: 0 0 7.2rem;
     width: 7.2rem;
-    height: 7.2rem;
+    height: 9rem;
     margin: 0;
     border-radius: 1.6rem;
     overflow: hidden;
     background:
-        radial-gradient(circle at top, rgba(243, 212, 194, 0.5), transparent 42%),
-        linear-gradient(180deg, rgba(255, 250, 246, 0.98), rgba(246, 237, 228, 0.88));
+        radial-gradient(circle at top, rgba(220, 228, 238, 0.5), transparent 42%),
+        linear-gradient(180deg, rgba(245, 249, 253, 0.98), rgba(245, 249, 253, 0.88));
 }
 
 .checkout-order-thumb img {
@@ -1372,7 +1373,7 @@ a:focus {
     font-size: 2rem;
     font-weight: 800;
     color: var(--brand-white);
-    background: linear-gradient(135deg, var(--brand-dark) 0%, #7b4d3b 100%);
+    background: linear-gradient(135deg, var(--brand-dark) 0%, #3b5a7b 100%);
 }
 
 .checkout-order-total th {
@@ -1436,7 +1437,7 @@ a:focus {
 .sidebar-content:hover {
     transform: translateY(-4px);
     box-shadow: var(--brand-shadow);
-    border-color: rgba(191, 101, 71, 0.28);
+    border-color: rgba(22, 115, 209, 0.28);
 }
 
 .product-media,
@@ -1489,32 +1490,32 @@ a:focus {
 
 .footer-dark {
     background:
-        radial-gradient(circle at top, rgba(243, 212, 194, 0.18), transparent 26%),
+        radial-gradient(circle at top, rgba(220, 228, 238, 0.18), transparent 26%),
         linear-gradient(180deg, var(--brand-dark) 0%, var(--brand-dark-strong) 100%) !important;
 }
 
 .footer-dark .footer-middle,
 .footer-dark .footer-top,
 .footer-dark .category-box a:after {
-    border-color: rgba(255, 243, 232, 0.16) !important;
+    border-color: rgba(234, 243, 253, 0.16) !important;
 }
 
 .footer-dark p,
 .footer-dark .category-name,
 .footer-dark .widget-about .widget-about-title,
 .footer-dark a:not(:hover) {
-    color: #f3d8c6;
+    color: #c6dcf3;
 }
 
 .store-footer-shell {
-    background: #FABE82;
-    border-top: 1px solid rgba(217, 118, 85, 0.14);
+    background: #8ABCF2;
+    border-top: 1px solid rgba(22, 115, 209, 0.14);
 }
 
 .store-footer-shell .footer-top,
 .store-footer-shell .footer-middle,
 .store-footer-shell .footer-bottom {
-    border-color: rgba(217, 118, 85, 0.16);
+    border-color: rgba(22, 115, 209, 0.16);
 }
 
 .store-footer-shell p,
@@ -1610,7 +1611,7 @@ a:focus {
 }
 
 .store-footer-shell .category-box a::after {
-    border-color: rgba(160, 134, 119, 0.45);
+    border-color: rgba(119, 139, 160, 0.45);
 }
 
 .store-footer-shell .footer-bottom {
@@ -1626,7 +1627,7 @@ a:focus {
     width: 1px;
     height: 1.4rem;
     margin: 0 1.2rem;
-    background-color: rgba(160, 134, 119, 0.42);
+    background-color: rgba(119, 139, 160, 0.42);
 }
 
 .logo,
@@ -1644,36 +1645,20 @@ a:focus {
 }
 
 .brand-logo-shell--header {
-    width: clamp(12rem, 12vw, 17rem);
-    height: clamp(9rem, 8vw, 11.5rem);
+    height: 4.8rem;
 }
 
 .brand-logo-shell--footer {
-    width: clamp(20rem, 24vw, 32rem);
-    height: clamp(12rem, 14vw, 18rem);
-}
-
-.store-footer-shell .brand-logo-shell--footer {
-    width: clamp(16rem, 18vw, 24rem);
-    height: clamp(9rem, 10vw, 13rem);
+    height: 9rem;
 }
 
 .brand-logo-image {
     display: block;
-    width: 100%;
+    width: auto;
     height: 100%;
+    max-width: 100%;
     object-fit: contain;
     object-position: left center;
-}
-
-.brand-logo-image--header {
-    transform: scale(1.12);
-    transform-origin: left center;
-}
-
-.brand-logo-image--footer {
-    transform: scale(1.06);
-    transform-origin: left center;
 }
 
 .brand-logo-fallback {
@@ -1689,7 +1674,7 @@ a:focus {
 }
 
 .brand-logo-script {
-    font-family: "DM Serif Display", serif;
+    font-family: var(--ac-font-display);
     font-size: clamp(3rem, 3vw, 4rem);
     color: var(--brand-dark);
 }
@@ -1741,8 +1726,8 @@ a:focus {
 .step-by,
 .toolbox,
 .sticky-header.fixed {
-    background-color: rgba(255, 250, 246, 0.96);
-    box-shadow: 0 8px 26px rgba(95, 56, 42, 0.1);
+    background-color: rgba(245, 249, 253, 0.96);
+    box-shadow: 0 8px 26px rgba(14, 26, 43, 0.1);
 }
 
 .nav-tabs .nav-link {
@@ -1751,13 +1736,13 @@ a:focus {
 
 .nav-tabs .nav-link.active,
 .nav-tabs .nav-link:hover {
-    background-color: rgba(243, 212, 194, 0.32);
+    background-color: rgba(220, 228, 238, 0.32);
 }
 
 .alert-success {
     color: var(--brand-dark);
-    background-color: rgba(243, 212, 194, 0.58);
-    border-color: rgba(191, 101, 71, 0.2);
+    background-color: rgba(220, 228, 238, 0.58);
+    border-color: rgba(22, 115, 209, 0.2);
 }
 
 @media (max-width: 991px) {
@@ -1923,7 +1908,7 @@ a:focus {
 
 .epayco-response-shell {
     padding: 3.2rem;
-    border: 1px solid rgba(95, 56, 42, 0.12);
+    border: 1px solid rgba(14, 26, 43, 0.12);
     border-radius: 3rem;
     background: rgba(255, 255, 255, 0.94);
     box-shadow: var(--brand-shadow);
@@ -1974,7 +1959,7 @@ a:focus {
     font-size: 1.6rem;
     font-weight: 700;
     color: var(--brand-dark);
-    background: rgba(217, 118, 85, 0.12);
+    background: rgba(22, 115, 209, 0.12);
 }
 
 .epayco-response-grid {
@@ -1985,9 +1970,9 @@ a:focus {
 
 .epayco-response-card {
     padding: 2.4rem;
-    border: 1px solid rgba(217, 118, 85, 0.16);
+    border: 1px solid rgba(22, 115, 209, 0.16);
     border-radius: 2.4rem;
-    background: linear-gradient(180deg, rgba(255, 247, 241, 0.9) 0%, rgba(255, 255, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(242, 248, 254, 0.9) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .epayco-response-card-title {
@@ -2006,7 +1991,7 @@ a:focus {
     justify-content: space-between;
     gap: 1.6rem;
     padding: 1.4rem 0;
-    border-bottom: 1px solid rgba(95, 56, 42, 0.08);
+    border-bottom: 1px solid rgba(14, 26, 43, 0.08);
     font-size: 1.75rem;
     line-height: 1.5;
 }
@@ -2051,18 +2036,18 @@ a:focus {
 .epayco-response-alert {
     margin-top: 2rem;
     padding: 1.8rem 2rem;
-    border: 1px solid rgba(95, 56, 42, 0.12);
+    border: 1px solid rgba(14, 26, 43, 0.12);
     border-radius: 2rem;
     font-size: 1.6rem;
     line-height: 1.65;
     color: var(--brand-text);
-    background: rgba(255, 247, 241, 0.9);
+    background: rgba(242, 248, 254, 0.9);
 }
 
 .epayco-response-alert--warning {
-    color: #8a4b1f;
-    background: #fff2e6;
-    border-color: rgba(217, 118, 85, 0.28);
+    color: #8a5a00;
+    background: #e8f2fc;
+    border-color: rgba(22, 115, 209, 0.28);
 }
 
 .epayco-response-shell--approved .epayco-response-badge {
@@ -2072,13 +2057,13 @@ a:focus {
 
 .epayco-response-shell--pending .epayco-response-badge,
 .epayco-response-shell--warning .epayco-response-badge {
-    color: #8a4b1f;
-    background: rgba(217, 118, 85, 0.18);
+    color: #8a5a00;
+    background: rgba(22, 115, 209, 0.18);
 }
 
 .epayco-response-shell--rejected .epayco-response-badge {
     color: #8f2d2d;
-    background: rgba(191, 101, 71, 0.16);
+    background: rgba(22, 115, 209, 0.16);
 }
 
 @media (max-width: 991px) {
@@ -2136,7 +2121,7 @@ a:focus {
 
     .header-middle {
         padding: 1.2rem 0 1rem;
-        background: linear-gradient(180deg, rgba(255, 250, 246, 0.98) 0%, rgba(245, 235, 225, 0.98) 100%);
+        background: linear-gradient(180deg, rgba(245, 249, 253, 0.98) 0%, rgba(225, 235, 245, 0.98) 100%);
     }
 
     .header-middle .container {
@@ -2197,7 +2182,7 @@ a:focus {
         height: 4.6rem;
         border-radius: 1.6rem;
         background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(95, 56, 42, 0.12);
+        border: 1px solid rgba(14, 26, 43, 0.12);
         box-shadow: var(--brand-shadow-soft);
     }
 
@@ -2224,8 +2209,8 @@ a:focus {
     .store-mobile-tools {
         display: block;
         padding: 0 0 1.2rem;
-        background: linear-gradient(180deg, rgba(245, 235, 225, 0.98) 0%, rgba(255, 250, 246, 0.98) 100%);
-        border-bottom: 1px solid rgba(95, 56, 42, 0.08);
+        background: linear-gradient(180deg, rgba(225, 235, 245, 0.98) 0%, rgba(245, 249, 253, 0.98) 100%);
+        border-bottom: 1px solid rgba(14, 26, 43, 0.08);
     }
 
     .store-mobile-tools .container {
@@ -2293,7 +2278,7 @@ a:focus {
         padding: .8rem 1.4rem;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.84);
-        border: 1px solid rgba(95, 56, 42, 0.10);
+        border: 1px solid rgba(14, 26, 43, 0.10);
         color: var(--brand-dark);
         font-size: 1.3rem;
         font-weight: 700;
@@ -2306,4 +2291,38 @@ a:focus {
         border-color: transparent;
         color: var(--brand-white) !important;
     }
+}
+
+/* ===== Capa Accelera: ajustes de componentes Wolmart compartidos ===== */
+.order-table .checkout-order-total th,
+.order-table .checkout-order-total td,
+.order-table .checkout-order-total b {
+    color: var(--brand-white);
+}
+
+.checkout-order-total th,
+.checkout-order-total td {
+    background: #0e1a2b;
+}
+
+.checkout-order-total th {
+    border-radius: 10px 0 0 10px;
+}
+
+.checkout-order-total td {
+    border-radius: 0 10px 10px 0;
+}
+
+.step-by,
+.toolbox,
+.sticky-header.fixed {
+    background-color: var(--brand-white);
+    border-bottom: 1px solid var(--brand-border);
+    box-shadow: none;
+}
+
+.title-step a,
+.title-step.active a {
+    color: var(--brand-dark);
+    font-family: var(--ac-font-display);
 }
