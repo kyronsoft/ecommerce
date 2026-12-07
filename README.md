@@ -1,48 +1,58 @@
-# Ecommerce Laravel 12 + MySQL con look & feel Wolmart
+# La Tienda de Mi Abue — Marketplace Laravel 12
 
-Este paquete entrega una base funcional de ecommerce con dos áreas:
+Marketplace para emprendedores con:
 
-1. **Portal de venta**
-2. **Backoffice administrativo**
-
-## Qué incluye
-
-- Catálogo público
-- Página de producto
-- Carrito en sesión
-- Checkout con creación de pedido
-- Backoffice con dashboard
-- CRUD de categorías
-- CRUD de productos
-- Listado y detalle de pedidos
-- Listado y detalle de clientes
-- Seeders con datos demo
-- Assets visuales reutilizados del zip de referencia Wolmart
+1. **Portal de venta**: catálogo, tiendas, favoritos, carrito, checkout y pago con ePayco.
+2. **Planes para emprendedores**: el emprendedor paga un plan y al aprobarse se crean su tienda y su acceso al backoffice.
+3. **Backoffice**: superadmin (todo el marketplace) y emprendedores (solo su tienda). Productos, categorías, tiendas, pedidos, clientes y comisiones.
 
 ## Requisitos
 
-- PHP 8.2+
+- PHP 8.3+ con la extensión `gd`
 - Composer 2+
 - MySQL 8+
 
 ## Puesta en marcha
 
 ```bash
-cp .env.example .env
+cp .env.example .env          # ajusta DB_* y ADMIN_DEFAULT_*
 composer install
 php artisan key:generate
-php artisan migrate --seed
+php artisan migrate --seed    # el seeder se puede correr varias veces sin duplicar datos
 php artisan serve
+```
+
+Si `ADMIN_DEFAULT_PASSWORD` está vacío, el seeder genera una contraseña aleatoria para el superadmin y la muestra en la consola.
+
+Para empezar de cero: `php artisan demo:reset` (borra la base y la vuelve a sembrar).
+
+## Pagos: emulador y ePayco
+
+Con `EPAYCO_DEMO_MODE=true` (valor por defecto en `.env.example`) el checkout muestra un **emulador de pagos** con los botones aprobar o rechazar. No necesita llaves de ePayco. El resultado pasa por la misma validación que un pago real: firma, monto y moneda. Así el pedido, el inventario, las comisiones y los correos se comportan igual que con ePayco.
+
+- El emulador nunca se activa con `APP_ENV=production`.
+- Solo puede usarlo quien creó el pedido, en su misma sesión.
+
+Para pagos reales: `EPAYCO_DEMO_MODE=false`, las llaves `EPAYCO_PUBLIC_KEY` y `EPAYCO_PRIVATE_KEY`, y una URL pública en `EPAYCO_CONFIRMATION_URL` (ePayco no puede notificar a `localhost`).
+
+Reglas de seguridad del pago:
+
+- El estado de un pedido solo cambia con datos firmados con la llave privada o consultados directamente a ePayco. Los parámetros que llegan en la URL de respuesta no se aceptan por sí solos.
+- El inventario se descuenta una sola vez cuando el pago se aprueba y se devuelve si el pedido se cancela.
+
+## Correos
+
+Con `MAIL_MAILER=log` los correos se escriben en `storage/logs/laravel.log` (útil para demos). Ahí aparece el enlace para que el emprendedor defina su contraseña.
+
+Si un emprendedor perdió o no recibió el enlace, genera uno nuevo:
+
+```bash
+php artisan backoffice:enlace-acceso correo@emprendedor.com
 ```
 
 ## URLs
 
-- Store: `/`
-- Shop: `/shop`
-- Cart: `/cart`
-- Checkout: `/checkout`
+- Tienda: `/`, `/shop`, `/stores`, `/cart`, `/checkout`
+- Planes para emprendedores: `/quiero-ser-emprendedor`
+- Clientes: `/ingresar`, `/registro`
 - Backoffice: `/admin`
-
-## Nota
-
-Los assets y el look & feel fueron tomados del zip de referencia en `Sources`, y la lógica ecommerce fue construida en Laravel para que sirva como base real de desarrollo.

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -49,6 +50,27 @@ class Product extends Model
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class);
+    }
+
+    /**
+     * Productos que un cliente puede ver y comprar: activos y de una tienda activa (o sin tienda).
+     */
+    public function scopePurchasable(Builder $query): Builder
+    {
+        return $query
+            ->where('is_active', true)
+            ->where(fn (Builder $query) => $query
+                ->whereNull('store_id')
+                ->orWhereHas('store', fn (Builder $stores) => $stores->where('is_active', true)));
+    }
+
+    public function isPurchasable(): bool
+    {
+        if (! $this->is_active) {
+            return false;
+        }
+
+        return $this->store_id === null || (bool) $this->store?->is_active;
     }
 
     public function getImageUrlAttribute(): string

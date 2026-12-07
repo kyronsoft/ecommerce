@@ -34,6 +34,7 @@ class WishlistService
 
         $products = Product::query()
             ->with('category')
+            ->purchasable()
             ->whereIn('id', $ids)
             ->get()
             ->keyBy('id');

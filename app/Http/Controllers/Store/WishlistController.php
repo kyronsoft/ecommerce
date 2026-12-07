@@ -23,7 +23,7 @@ class WishlistController extends Controller
             'wishlistItems' => $this->wishlist->items(),
             'suggestedProducts' => Product::query()
                 ->with('category')
-                ->where('is_active', true)
+                ->purchasable()
                 ->whereNotIn('id', $this->wishlist->productIds())
                 ->latest()
                 ->take(4)
@@ -34,6 +34,8 @@ class WishlistController extends Controller
 
     public function add(Product $product): RedirectResponse
     {
+        abort_unless($product->isPurchasable(), 404);
+
         $this->wishlist->add($product);
 
         return redirect()->back()->with('status', 'Producto agregado a favoritos.');

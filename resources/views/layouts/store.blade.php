@@ -904,6 +904,10 @@
         <div class="container store-content-flash"><div class="alert alert-success">{{ session('status') }}</div></div>
     @endif
 
+    @if (session('error'))
+        <div class="container store-content-flash"><div class="alert alert-danger" role="alert">{{ session('error') }}</div></div>
+    @endif
+
     @yield('content')
 
     @php

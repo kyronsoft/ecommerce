@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Define tu contraseña | Backoffice Emprendedores</title>
+    @include('partials.favicons')
+    <script>
+        WebFontConfig = { google: { families: ['Inter:400,500,600,700', 'Manrope:500,600,700,800'] } };
+        (function (d) {
+            var wf = d.createElement('script'), s = d.scripts[0];
+            wf.src = '{{ asset('wolmart/assets/js/webfont.js') }}';
+            wf.async = true;
+            s.parentNode.insertBefore(wf, s);
+        })(document);
+    </script>
+    <link rel="stylesheet" type="text/css" href="{{ asset('wolmart/assets/vendor/fontawesome-free/css/all.min.css') }}">
+    <style>
+        :root {
+            --auth-bg: #FFFFFF;
+            --auth-soft: #FBF1E1;
+            --auth-border: #E7D4C3;
+            --auth-text: #3A241C;
+            --auth-heading: #572B1A;
+            --auth-primary: #D05F32;
+            --auth-primary-hover: #AB4D29;
+            --auth-muted: #7B665C;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 2.4rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--auth-text);
+            background:
+                radial-gradient(circle at top left, rgba(235, 164, 104, 0.12), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(208, 95, 50, 0.08), transparent 26%),
+                linear-gradient(180deg, #fffdfa 0%, var(--auth-soft) 100%);
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .auth-shell {
+            width: min(100%, 43rem);
+            padding: .8rem;
+            border: 1px solid rgba(231, 212, 195, 0.95);
+            border-radius: 2.4rem;
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 26px 60px rgba(87, 43, 26, 0.10);
+        }
+        .auth-card {
+            background: #FFFFFF;
+            border: 1px solid var(--auth-border);
+            border-radius: 1.8rem;
+            padding: 2.1rem 2rem 2.2rem;
+        }
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 1.6rem;
+            border-bottom: 1px solid var(--auth-border);
+        }
+        .auth-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: .75rem .75rem 1rem;
+            margin-bottom: -1px;
+            border-bottom: 3px solid transparent;
+            color: var(--auth-muted);
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .auth-tab.is-active {
+            color: var(--auth-primary);
+            border-bottom-color: var(--auth-primary);
+        }
+        .auth-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+        .auth-logo .brand-logo-shell {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: .5rem .8rem;
+            border-radius: 1.2rem;
+            background: var(--auth-soft);
+        }
+        .auth-logo .brand-logo-image {
+            width: min(100%, 7rem);
+            max-height: 3rem;
+            object-fit: contain;
+        }
+        .auth-copy {
+            margin: 0 0 1.6rem;
+            text-align: center;
+            color: var(--auth-muted);
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+        .feedback {
+            margin-bottom: 1.2rem;
+            padding: .85rem 1rem;
+            border-radius: 1rem;
+            font-size: .95rem;
+            font-weight: 600;
+        }
+        .feedback--success {
+            color: #2f7d4d;
+            background: rgba(47, 125, 77, 0.10);
+            border: 1px solid rgba(47, 125, 77, 0.16);
+        }
+        .feedback--error {
+            color: #a94848;
+            background: rgba(169, 72, 72, 0.10);
+            border: 1px solid rgba(169, 72, 72, 0.16);
+        }
+        .field + .field {
+            margin-top: 1.2rem;
+        }
+        .field label {
+            display: block;
+            margin-bottom: .55rem;
+            color: var(--auth-heading);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .field input {
+            width: 100%;
+            min-height: 3.9rem;
+            padding: .85rem 1rem;
+            border: 1px solid var(--auth-border);
+            border-radius: 1.2rem;
+            background: #FFFFFF;
+            color: var(--auth-text);
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .field input:focus {
+            border-color: rgba(208, 95, 50, 0.45);
+            box-shadow: 0 0 0 4px rgba(235, 164, 104, 0.14);
+        }
+        .auth-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1.2rem 0 1.6rem;
+            color: var(--auth-muted);
+            font-size: .95rem;
+        }
+        .auth-remember {
+            display: inline-flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        .auth-remember input {
+            width: 1.2rem;
+            height: 1.2rem;
+            margin: 0;
+        }
+        .auth-meta__link {
+            color: var(--auth-primary);
+            font-weight: 700;
+        }
+        .auth-submit {
+            width: 100%;
+            min-height: 4rem;
+            border: 0;
+            border-radius: 999px;
+            background: var(--auth-primary);
+            color: #FFFFFF;
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .auth-submit:hover {
+            background: var(--auth-primary-hover);
+        }
+        .auth-footer {
+            margin-top: 1.6rem;
+            text-align: center;
+            color: var(--auth-muted);
+            font-size: .95rem;
+        }
+        .auth-social {
+            display: flex;
+            justify-content: center;
+            gap: .8rem;
+            margin-top: 1.1rem;
+        }
+        .auth-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.3rem;
+            height: 3.3rem;
+            border-radius: 50%;
+            border: 1px solid currentColor;
+            font-size: 1.25rem;
+        }
+        .auth-social .facebook { color: #3b5998; }
+        .auth-social .twitter { color: #1da1f2; }
+        .auth-social .google { color: #db4437; }
+        .auth-links {
+            margin-top: 1.3rem;
+            text-align: center;
+            color: var(--auth-muted);
+            font-size: .95rem;
+        }
+        .auth-links a {
+            color: var(--auth-primary);
+            font-weight: 700;
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem;
+            }
+            .auth-card {
+                padding: 1.8rem 1.4rem 2rem;
+            }
+            .auth-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        @media (max-width: 430px) {
+            .auth-tabs {
+                grid-template-columns: 1fr;
+            }
+            .auth-tab {
+                padding: .8rem;
+            }
+            .auth-links {
+                display: grid;
+                gap: .6rem;
+            }
+            .auth-links span {
+                display: none;
+            }
+            .auth-social {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-shell">
+        <section class="auth-card">
+            <div class="auth-logo">
+                @include('partials.brand-logo', ['variant' => 'footer'])
+            </div>
+
+            @if($linkValid)
+                <p class="auth-copy">Hola {{ $user->name }}, define la contraseña con la que ingresarás al backoffice como <strong>{{ $user->email }}</strong>.</p>
+
+                @if($errors->any())
+                    <div class="feedback feedback--error" role="alert">{{ $errors->first() }}</div>
+                @endif
+
+                <form method="POST" action="{{ $action }}">
+                    @csrf
+                    <div class="field">
+                        <label for="password">Nueva contraseña *</label>
+                        <input id="password" type="password" name="password" required minlength="8" autocomplete="new-password" autofocus aria-describedby="password-help">
+                        <small id="password-help">Mínimo 8 caracteres.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="password_confirmation">Confirma la contraseña *</label>
+                        <input id="password_confirmation" type="password" name="password_confirmation" required minlength="8" autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="auth-submit">Guardar contraseña</button>
+                </form>
+            @else
+                <div class="feedback feedback--error" role="alert">Este enlace ya fue usado o expiró. Pide al administrador del marketplace que te envíe uno nuevo.</div>
+            @endif
+
+            <div class="auth-links">
+                <a href="{{ route('admin.login') }}">Ir al ingreso del backoffice</a>
+                <span> · </span>
+                <a href="{{ route('store.home') }}">Volver a la tienda</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

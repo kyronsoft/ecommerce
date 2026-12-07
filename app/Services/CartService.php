@@ -10,24 +10,59 @@ class CartService
 {
     private const KEY = 'store_cart';
 
+    /**
+     * Ítems del carrito con datos vigentes del catálogo (precio, imagen, stock).
+     * Los productos que ya no existen o no se pueden comprar se descartan.
+     */
     public function items(): Collection
     {
+        $stored = collect(Session::get(self::KEY, []));
+
         $products = Product::query()
-            ->whereIn('id', collect(Session::get(self::KEY, []))->pluck('product_id')->filter()->all())
+            ->with('store')
+            ->whereIn('id', $stored->pluck('product_id')->filter()->all())
             ->get()
             ->keyBy('id');
 
-        return collect(Session::get(self::KEY, []))
+        return $stored
             ->map(function (array $item) use ($products) {
                 $product = $products->get((int) ($item['product_id'] ?? 0));
 
-                if ($product !== null) {
-                    $item['image'] = $product->image_url;
-                    $item['slug'] = $product->slug;
+                if ($product === null || ! $product->isPurchasable()) {
+                    return null;
                 }
 
-                return $item;
-            });
+                $quantity = (int) $item['quantity'];
+                $unitPrice = (float) $product->price;
+
+                return array_merge($item, [
+                    'name' => $product->name,
+                    'sku' => $product->sku,
+                    'slug' => $product->slug,
+                    'image' => $product->image_url,
+                    'stock' => (int) $product->stock,
+                    'unit_price' => $unitPrice,
+                    'line_total' => $quantity * $unitPrice,
+                ]);
+            })
+            ->filter()
+            ->values();
+    }
+
+    /**
+     * Cantidad de un producto que ya está en el carrito.
+     */
+    public function quantityOf(Product $product): int
+    {
+        return (int) ($this->items()->firstWhere('product_id', $product->id)['quantity'] ?? 0);
+    }
+
+    /**
+     * Ítems cuya cantidad supera el stock disponible.
+     */
+    public function itemsExceedingStock(): Collection
+    {
+        return $this->items()->filter(fn (array $item) => $item['quantity'] > $item['stock'])->values();
     }
 
     public function add(Product $product, int $quantity = 1): void

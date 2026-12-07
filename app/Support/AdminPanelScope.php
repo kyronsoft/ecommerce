@@ -20,7 +20,7 @@ class AdminPanelScope
             return false;
         }
 
-        if (strcasecmp((string) $user->email, (string) env('ADMIN_DEFAULT_EMAIL', 'jaruizr74@gmail.com')) === 0) {
+        if (strcasecmp((string) $user->email, (string) config('marketplace.admin_email')) === 0) {
             return true;
         }
 

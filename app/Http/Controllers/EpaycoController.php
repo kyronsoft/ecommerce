@@ -5,13 +5,16 @@ namespace App\Http\Controllers;
 use App\Mail\EntrepreneurWelcomeMail;
 use App\Mail\PaymentTransactionStatusMail;
 use App\Models\PaymentTransaction;
-use App\Models\Store;
-use App\Models\User;
 use App\Services\CartService;
+use App\Services\EntrepreneurProvisioningService;
 use App\Services\EpaycoService;
+use App\Services\InventoryService;
 use App\Services\SaleCommissionService;
+use App\Support\PasswordSetupLink;
+use App\Support\PaymentSession;
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -23,14 +26,19 @@ class EpaycoController extends Controller
         private readonly EpaycoService $epayco,
         private readonly CartService $cart,
         private readonly SaleCommissionService $saleCommissions,
+        private readonly InventoryService $inventory,
+        private readonly EntrepreneurProvisioningService $provisioning,
     ) {
     }
 
     public function checkout(Request $request): View
     {
+        $orderRef = $request->string('order_ref')->toString();
+        abort_unless(PaymentSession::owns($orderRef), 404);
+
         $transaction = PaymentTransaction::query()
             ->with('order.customer')
-            ->where('order_ref', $request->string('order_ref'))
+            ->where('order_ref', $orderRef)
             ->firstOrFail();
 
         $order = $transaction->order;
@@ -95,7 +103,7 @@ class EpaycoController extends Controller
             'rangeError' => $rangeError,
         ];
 
-        if (config('epayco.demo_mode') && $rangeError === null) {
+        if (self::demoModeEnabled() && $rangeError === null) {
             return view('epayco.demo-checkout', $viewData);
         }
 
@@ -103,34 +111,39 @@ class EpaycoController extends Controller
     }
 
     /**
-     * Simula la respuesta de la pasarela mientras ePayco aprueba el comercio.
-     * Genera un payload con la misma forma y firma que enviaría ePayco realmente,
-     * y lo procesa a través del mismo flujo de validación usado en producción
-     * (syncTransactionFromPayload), de modo que ningún pedido quede "pagado"
-     * sin pasar por las mismas comprobaciones de monto/moneda/firma.
+     * El emulador de pagos solo existe fuera de producción y con EPAYCO_DEMO_MODE=true.
      */
-    public function demoProcess(Request $request)
+    public static function demoModeEnabled(): bool
     {
-        abort_unless(config('epayco.demo_mode'), 404);
+        return (bool) config('epayco.demo_mode') && ! app()->isProduction();
+    }
+
+    /**
+     * Emula la pasarela mientras ePayco aprueba el comercio.
+     * Genera un payload con la misma forma y firma que enviaría ePayco y lo procesa con
+     * el mismo validador que la confirmación real (firma, monto y moneda). Solo funciona
+     * sobre pedidos creados en la sesión actual.
+     */
+    public function demoProcess(Request $request): RedirectResponse
+    {
+        abort_unless(self::demoModeEnabled(), 404);
+
+        $orderRef = $request->string('order_ref')->toString();
+        abort_unless(PaymentSession::owns($orderRef), 404);
 
         $transaction = PaymentTransaction::query()
-            ->where('order_ref', $request->string('order_ref'))
+            ->where('order_ref', $orderRef)
             ->firstOrFail();
 
         $approved = $request->string('decision')->toString() !== 'reject';
 
-        $merchantId = 'demo-'.config('epayco.public_key', 'merchant');
+        $merchantId = 'demo-merchant';
         $refPayco = 'DEMO-'.Str::upper(Str::random(10));
         $transactionId = (string) random_int(100000000, 999999999);
         $currency = strtoupper((string) $transaction->currency);
         $amount = number_format((float) $transaction->amount, 2, '.', '');
 
-        $signature = hash('sha256', implode('^', [
-            $merchantId, (string) config('epayco.private_key'), $refPayco, $transactionId, $amount, $currency,
-        ]));
-
         $payload = [
-            'ref_payco' => $refPayco,
             'x_ref_payco' => $refPayco,
             'x_cust_id_cliente' => $merchantId,
             'x_extra1' => $transaction->order_ref,
@@ -141,35 +154,62 @@ class EpaycoController extends Controller
             'x_transaction_id' => $transactionId,
             'x_response' => $approved ? 'Aceptada' : 'Rechazada',
             'x_response_reason_text' => $approved
-                ? 'Transacción aprobada (simulación demo)'
-                : 'Transacción rechazada (simulación demo)',
+                ? 'Transacción aprobada (emulador de pagos)'
+                : 'Transacción rechazada (emulador de pagos)',
+            'x_franchise' => 'DEMO',
             'x_transaction_date' => now()->toDateTimeString(),
-            'x_signature' => $signature,
+            'x_signature' => $this->signatureFor($merchantId, $refPayco, $transactionId, $amount, $currency),
         ];
 
-        return redirect()->route('epayco.response', $payload);
+        $this->syncTransactionFromPayload($payload, 'response_payload');
+
+        return redirect()->route('epayco.response', ['order_ref' => $transaction->order_ref]);
     }
 
+    /**
+     * Página a la que vuelve el navegador del cliente. Nunca confía en los parámetros de la URL:
+     * solo actualiza el pedido con datos firmados por ePayco o consultados directamente a ePayco.
+     */
     public function response(Request $request): View
     {
-        $gatewayData = $this->resolveResponsePayload($request);
-        $transaction = $this->syncTransactionFromPayload(
-            $gatewayData !== [] ? $gatewayData : $request->all(),
-            'response_payload'
-        );
+        $requestPayload = $this->normalizeGatewayPayload($request->all());
+        $refPayco = (string) ($request->input('ref_payco') ?: ($requestPayload['x_ref_payco'] ?? ''));
+        $gatewayData = [];
+        $lookupFailed = false;
+        $transaction = null;
 
-        $statusView = $this->resolveResponseViewData($gatewayData, $transaction);
+        if ($this->hasValidSignature($requestPayload)) {
+            $gatewayData = $requestPayload;
+            $transaction = $this->syncTransactionFromPayload($request->all(), 'response_payload');
+        } elseif ($refPayco !== '') {
+            $gatewayData = $this->lookupGatewayPayload($refPayco);
+            $lookupFailed = $gatewayData === [];
+
+            if (! $lookupFailed) {
+                $transaction = $this->syncTransactionFromPayload($gatewayData, 'response_payload', trustedSource: true);
+            }
+        }
+
+        if (! $transaction) {
+            $orderRef = (string) ($request->input('order_ref') ?: $this->extractOrderReference($gatewayData));
+
+            // Sin datos verificables solo mostramos el pedido a quien lo creó en esta sesión.
+            if ($orderRef !== '' && ($gatewayData !== [] || PaymentSession::owns($orderRef))) {
+                $transaction = PaymentTransaction::query()->with('order')->where('order_ref', $orderRef)->first();
+            }
+        }
+
+        $statusView = $this->resolveResponseViewData($transaction);
 
         if ($statusView['key'] === 'approved') {
             $this->removeApprovedOrderProductsFromCart($transaction);
         }
 
         return view('epayco.response', [
-            'data' => $gatewayData !== [] ? $gatewayData : $request->all(),
-            'requestData' => $request->all(),
-            'responseReference' => (string) ($request->input('ref_payco')
-                ?: ($gatewayData['ref_payco'] ?? $gatewayData['x_ref_payco'] ?? '')),
-            'lookupFailed' => $request->filled('ref_payco') && $gatewayData === [],
+            'data' => $gatewayData,
+            'requestData' => $gatewayData,
+            'responseReference' => $refPayco ?: (string) ($gatewayData['x_ref_payco'] ?? ''),
+            'lookupFailed' => $lookupFailed,
             'statusView' => $statusView,
             'transaction' => $transaction,
             'order' => $transaction?->order,
@@ -233,19 +273,8 @@ class EpaycoController extends Controller
         return response('OK', 200);
     }
 
-    protected function resolveResponsePayload(Request $request): array
+    protected function lookupGatewayPayload(string $refPayco): array
     {
-        $requestPayload = $this->normalizeGatewayPayload($request->all());
-        $refPayco = (string) $request->input('ref_payco');
-
-        if ($refPayco === '') {
-            return $requestPayload;
-        }
-
-        if ($this->payloadHasEnoughTransactionData($requestPayload)) {
-            return $requestPayload;
-        }
-
         try {
             $payload = $this->epayco->getTransactionByReference($refPayco);
         } catch (\Throwable $exception) {
@@ -261,22 +290,17 @@ class EpaycoController extends Controller
             return [];
         }
 
-        return $this->normalizeGatewayPayload(array_merge($request->all(), $payload, [
-            'ref_payco' => $refPayco,
-        ]));
+        return $this->normalizeGatewayPayload(array_merge($payload, ['ref_payco' => $refPayco]));
     }
 
-    protected function payloadHasEnoughTransactionData(array $payload): bool
-    {
-        return $this->extractOrderReference($payload) !== ''
-            && (
-                isset($payload['x_cod_transaction_state'])
-                || isset($payload['x_cod_response'])
-                || isset($payload['x_response'])
-            );
-    }
-
-    protected function syncTransactionFromPayload(array $payload, string $payloadField): ?PaymentTransaction
+    /**
+     * Aplica a la transacción local un resultado de la pasarela.
+     *
+     * Requisitos para cambiar el estado: monto y moneda iguales a los del pedido y, salvo que los
+     * datos se hayan consultado directamente a ePayco ($trustedSource), firma válida con la llave privada.
+     * Si algo no cuadra, se registra y el pedido no cambia.
+     */
+    protected function syncTransactionFromPayload(array $payload, string $payloadField, bool $trustedSource = false): ?PaymentTransaction
     {
         $normalized = $this->normalizeGatewayPayload($payload);
         $orderRef = $this->extractOrderReference($normalized);
@@ -296,80 +320,73 @@ class EpaycoController extends Controller
 
         $previousStatus = (string) $transaction->status;
 
-        $storedPayload = array_merge($payload, $normalized);
         $incomingAmount = isset($normalized['x_amount']) ? round((float) $normalized['x_amount'], 2) : null;
         $expectedAmount = round((float) $transaction->amount, 2);
-        $incomingCurrency = strtoupper((string) ($normalized['x_currency_code'] ?? $transaction->currency));
+        $incomingCurrency = strtoupper((string) ($normalized['x_currency_code'] ?? ''));
         $expectedCurrency = strtoupper((string) $transaction->currency);
         $stateCode = (int) ($normalized['x_cod_transaction_state'] ?? $normalized['x_cod_response'] ?? 0);
 
-        $validAmount = $incomingAmount === null || ($incomingAmount > 0 && abs($incomingAmount - $expectedAmount) < 0.01);
+        $validAmount = $incomingAmount !== null && $incomingAmount > 0 && abs($incomingAmount - $expectedAmount) < 0.01;
         $validCurrency = $incomingCurrency === $expectedCurrency;
-        $validSignature = $this->hasValidSignature($normalized);
-        $signatureBypassedForTestMode = ! $validSignature && $this->shouldBypassSignatureValidation($normalized);
+        $validSignature = $trustedSource || $this->hasValidSignature($normalized);
 
-        if (! $validAmount || ! $validCurrency || (! $validSignature && ! $signatureBypassedForTestMode)) {
-            Log::warning('ePayco payload validation failed', [
+        if (! $validAmount || ! $validCurrency || ! $validSignature) {
+            Log::warning('ePayco payload validation failed; transaction left unchanged.', [
                 'order_ref' => $orderRef,
+                'payload_field' => $payloadField,
                 'valid_amount' => $validAmount,
                 'valid_currency' => $validCurrency,
                 'valid_signature' => $validSignature,
-                'configured_test_mode' => config('epayco.test'),
-                'gateway_test_request' => $normalized['x_test_request'] ?? null,
                 'merchant_id' => $normalized['x_cust_id_cliente'] ?? null,
                 'ref_payco' => $normalized['x_ref_payco'] ?? $normalized['ref_payco'] ?? null,
                 'transaction_id' => $normalized['x_transaction_id'] ?? null,
             ]);
 
-            $transaction->update([
-                $payloadField => $storedPayload,
-                'status' => 'failed_validation',
-            ]);
-
-            if ($transaction->order) {
-                $transaction->order->update(['status' => 'pending']);
-            }
-
-            return $transaction->fresh('order');
-        }
-
-        if ($signatureBypassedForTestMode) {
-            Log::notice('ePayco signature validation bypassed for a test transaction.', [
-                'order_ref' => $orderRef,
-                'merchant_id' => $normalized['x_cust_id_cliente'] ?? null,
-                'ref_payco' => $normalized['x_ref_payco'] ?? $normalized['ref_payco'] ?? null,
-                'transaction_id' => $normalized['x_transaction_id'] ?? null,
-            ]);
+            return null;
         }
 
         $status = $stateCode !== 0
             ? $this->mapGatewayStatus($stateCode)
             : $this->mapGatewayStatusFromText((string) ($normalized['x_response'] ?? $normalized['x_transaction_state'] ?? ''));
 
+        // Una transacción aprobada no vuelve a "pendiente" por una notificación tardía o repetida.
+        if ($previousStatus === 'approved' && $status === 'pending') {
+            $status = 'approved';
+        }
+
         $transaction->update([
-            $payloadField => $storedPayload,
+            $payloadField => array_merge($payload, $normalized),
             'status' => $status,
         ]);
 
         if ($transaction->order) {
-            $transaction->order->update([
-                'status' => $status === 'approved'
-                    ? 'paid'
-                    : ($status === 'pending' ? 'pending' : 'cancelled'),
-            ]);
+            $currentOrderStatus = (string) $transaction->order->status;
+            $orderStatus = match ($status) {
+                // Si el pedido ya avanzó (en preparación, enviado...), una confirmación repetida no lo devuelve a "pagado".
+                'approved' => in_array($currentOrderStatus, InventoryService::DEDUCTED_STATUSES, true) ? $currentOrderStatus : 'paid',
+                'pending' => 'pending',
+                default => 'cancelled',
+            };
+
+            $transaction->order->update(['status' => $orderStatus]);
+            $this->inventory->syncForOrder($transaction->order);
         }
 
         $transaction = $transaction->fresh(['order.customer', 'order.items']);
 
-        if ($transaction?->order) {
+        if ($transaction->status === 'approved' && $this->provisioning->isEntrepreneurPlan($transaction)) {
+            $this->provisioning->provision($transaction);
+        }
+
+        if ($transaction->order) {
             $this->saleCommissions->syncForOrder($transaction->order);
         }
 
-        if ($transaction && in_array($status, ['approved', 'rejected'], true)) {
+        if (in_array($status, ['approved', 'rejected'], true)) {
             $this->sendTransactionStatusEmailIfNeeded($transaction, $previousStatus);
         }
 
-        return $transaction?->fresh('order');
+        return $transaction->fresh('order');
     }
 
     protected function normalizeGatewayPayload(array $payload): array
@@ -409,51 +426,46 @@ class EpaycoController extends Controller
     protected function hasValidSignature(array $payload): bool
     {
         $signature = (string) ($payload['x_signature'] ?? '');
-
-        if ($signature === '') {
-            return true;
-        }
-
         $merchantId = (string) ($payload['x_cust_id_cliente'] ?? '');
         $refPayco = (string) ($payload['x_ref_payco'] ?? $payload['ref_payco'] ?? '');
         $transactionId = (string) ($payload['x_transaction_id'] ?? '');
         $amount = (string) ($payload['x_amount'] ?? '');
         $currency = (string) ($payload['x_currency_code'] ?? '');
-
-        if ($merchantId === '' || $refPayco === '' || $transactionId === '' || $amount === '' || $currency === '') {
+        if ($signature === '' || $this->signingKey() === '' || $merchantId === '' || $refPayco === '' || $transactionId === '' || $amount === '' || $currency === '') {
             return false;
         }
 
-        $generated = hash('sha256', implode('^', [
+        return hash_equals(
+            $this->signatureFor($merchantId, $refPayco, $transactionId, $amount, $currency),
+            strtolower($signature),
+        );
+    }
+
+    /**
+     * Llave con la que se firman los resultados: la privada de ePayco o, si aún no hay cuenta y el
+     * emulador está activo, una derivada de APP_KEY (igual de imposible de adivinar desde fuera).
+     */
+    protected function signingKey(): string
+    {
+        $privateKey = (string) config('epayco.private_key');
+
+        if ($privateKey === '' && self::demoModeEnabled()) {
+            return hash_hmac('sha256', 'epayco-demo-emulator', (string) config('app.key'));
+        }
+
+        return $privateKey;
+    }
+
+    protected function signatureFor(string $merchantId, string $refPayco, string $transactionId, string $amount, string $currency): string
+    {
+        return hash('sha256', implode('^', [
             $merchantId,
-            (string) config('epayco.private_key'),
+            $this->signingKey(),
             $refPayco,
             $transactionId,
             $amount,
             $currency,
         ]));
-
-        return hash_equals(strtolower($generated), strtolower($signature));
-    }
-
-    protected function shouldBypassSignatureValidation(array $payload): bool
-    {
-        if (! config('epayco.test')) {
-            return false;
-        }
-
-        return $this->isTruthyValue($payload['x_test_request'] ?? null);
-    }
-
-    protected function isTruthyValue(mixed $value): bool
-    {
-        if (is_bool($value)) {
-            return $value;
-        }
-
-        $normalized = mb_strtoupper(trim((string) $value));
-
-        return in_array($normalized, ['1', 'TRUE', 'YES', 'SI'], true);
     }
 
     protected function mapGatewayStatus(int $stateCode): string
@@ -474,20 +486,9 @@ class EpaycoController extends Controller
         };
     }
 
-    protected function resolveResponseViewData(array $gatewayData, ?PaymentTransaction $transaction): array
+    protected function resolveResponseViewData(?PaymentTransaction $transaction): array
     {
-        $status = $transaction?->status ?? $this->mapGatewayStatusFromText((string) ($gatewayData['x_response'] ?? ''));
-        $gatewayReportedStatus = isset($gatewayData['x_cod_transaction_state']) || isset($gatewayData['x_cod_response'])
-            ? $this->mapGatewayStatus((int) ($gatewayData['x_cod_transaction_state'] ?? $gatewayData['x_cod_response'] ?? 0))
-            : $this->mapGatewayStatusFromText((string) ($gatewayData['x_response'] ?? ''));
-
-        if ($status === 'failed_validation') {
-            $status = match ($gatewayReportedStatus) {
-                'approved' => 'approved',
-                'rejected' => 'rejected',
-                default => 'failed_validation',
-            };
-        }
+        $status = $transaction?->status ?? 'pending';
 
         return match ($status) {
             'approved' => [
@@ -559,12 +560,15 @@ class EpaycoController extends Controller
             }
 
             try {
-                if ($this->isEntrepreneurPlanApproval($freshTransaction)) {
-                    [$entrepreneurUser, $entrepreneurStore, $plainPassword] = $this->provisionEntrepreneurBackofficeAccess($freshTransaction);
+                if ($freshTransaction->status === 'approved' && $this->provisioning->isEntrepreneurPlan($freshTransaction)) {
+                    [$entrepreneurUser, $entrepreneurStore] = $this->provisioning->provision($freshTransaction);
 
-                    Mail::to($customerEmail)->send(
-                        new EntrepreneurWelcomeMail($freshTransaction, $entrepreneurUser, $entrepreneurStore, $plainPassword)
-                    );
+                    Mail::to($customerEmail)->send(new EntrepreneurWelcomeMail(
+                        $freshTransaction,
+                        $entrepreneurUser,
+                        $entrepreneurStore,
+                        PasswordSetupLink::for($entrepreneurUser),
+                    ));
                 } else {
                     Mail::to($customerEmail)->send(new PaymentTransactionStatusMail($freshTransaction));
                 }
@@ -593,98 +597,6 @@ class EpaycoController extends Controller
                 ]);
             }
         });
-    }
-
-    protected function isEntrepreneurPlanApproval(PaymentTransaction $transaction): bool
-    {
-        return ($transaction->request_payload['flow'] ?? null) === 'entrepreneur_plan'
-            && $transaction->status === 'approved';
-    }
-
-    protected function provisionEntrepreneurBackofficeAccess(PaymentTransaction $transaction): array
-    {
-        $payload = $transaction->request_payload ?? [];
-        $entrepreneur = $payload['entrepreneur'] ?? [];
-        $customer = $transaction->order?->customer;
-
-        $firstName = (string) ($entrepreneur['first_name'] ?? $customer?->first_name ?? 'Emprendedor');
-        $lastName = (string) ($entrepreneur['last_name'] ?? $customer?->last_name ?? '');
-        $email = (string) ($entrepreneur['email'] ?? $customer?->email ?? '');
-        $storeName = (string) ($entrepreneur['store_name'] ?? 'Mi tienda');
-        $fullName = trim($firstName.' '.$lastName);
-        $plainPassword = 'Emp'.random_int(1000, 9999).Str::upper(Str::random(4));
-
-        $user = User::query()->firstOrNew(['email' => $email]);
-        $user->fill([
-            'name' => $fullName !== '' ? $fullName : $storeName,
-            'first_name' => $firstName,
-            'last_name' => $lastName,
-            'email' => $email,
-            'phone' => $entrepreneur['phone'] ?? $customer?->phone,
-            'department' => $entrepreneur['department'] ?? $customer?->department,
-            'city' => $entrepreneur['city'] ?? $customer?->city,
-            'password' => $plainPassword,
-            'is_admin' => true,
-        ]);
-        $user->save();
-
-        $store = Store::query()->firstOrNew(['email' => $email]);
-        $store->fill([
-            'name' => $storeName,
-            'slug' => $this->generateUniqueStoreSlug($storeName, $store->exists ? $store->id : null),
-            'owner_name' => $fullName !== '' ? $fullName : $storeName,
-            'email' => $email,
-            'phone' => $entrepreneur['phone'] ?? $customer?->phone,
-            'location' => trim((string) (($entrepreneur['city'] ?? '').', '.($entrepreneur['department'] ?? '')), ', '),
-            'short_description' => Str::limit((string) ($entrepreneur['description'] ?? ''), 160, ''),
-            'description' => $entrepreneur['description'] ?? null,
-            'website' => $entrepreneur['website'] ?? null,
-            'instagram_url' => $this->normalizeInstagramUrl($entrepreneur['instagram'] ?? null),
-            'whatsapp' => $entrepreneur['phone'] ?? null,
-            'is_active' => true,
-        ]);
-        $store->save();
-
-        return [$user, $store, $plainPassword];
-    }
-
-    protected function generateUniqueStoreSlug(string $name, ?int $ignoreId = null): string
-    {
-        $base = Str::slug($name);
-        $slug = $base !== '' ? $base : 'tienda-emprendedora';
-        $candidate = $slug;
-        $counter = 2;
-
-        while (
-            Store::query()
-                ->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))
-                ->where('slug', $candidate)
-                ->exists()
-        ) {
-            $candidate = $slug.'-'.$counter;
-            $counter++;
-        }
-
-        return $candidate;
-    }
-
-    protected function normalizeInstagramUrl(?string $value): ?string
-    {
-        if (! $value) {
-            return null;
-        }
-
-        $trimmed = trim($value);
-
-        if ($trimmed === '') {
-            return null;
-        }
-
-        if (Str::startsWith($trimmed, ['http://', 'https://'])) {
-            return $trimmed;
-        }
-
-        return 'https://instagram.com/'.ltrim($trimmed, '@');
     }
 
     protected function runAfterResponse(Closure $callback): void

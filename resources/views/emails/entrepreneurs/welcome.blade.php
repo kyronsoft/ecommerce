@@ -24,7 +24,7 @@
                     <tr>
                         <td style="padding:28px 32px;">
                             <p style="margin:0 0 16px;font-size:16px;line-height:1.7;">Hola {{ $entrepreneurName }},</p>
-                            <p style="margin:0 0 18px;font-size:16px;line-height:1.7;">Tu solicitud para <strong>{{ $store->name }}</strong> fue aprobada. Adjuntamos el documento de condiciones esenciales para vendedores y abajo encuentras las credenciales iniciales para ingresar al backoffice.</p>
+                            <p style="margin:0 0 18px;font-size:16px;line-height:1.7;">Tu solicitud para <strong>{{ $store->name }}</strong> fue aprobada. Adjuntamos el documento de condiciones esenciales para vendedores y abajo encuentras el enlace para definir tu contraseña e ingresar al backoffice.</p>
 
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:20px 0;background:#FBF1E1;border:1px solid #E7D4C3;border-radius:18px;">
                                 <tr>
@@ -40,10 +40,12 @@
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:20px 0;background:#FFF8F3;border:1px solid #E7D4C3;border-radius:18px;">
                                 <tr>
                                     <td style="padding:22px;">
-                                        <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A6A5D;margin-bottom:10px;">Credenciales de acceso</div>
+                                        <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A6A5D;margin-bottom:10px;">Acceso al backoffice</div>
                                         <div style="font-size:16px;line-height:1.8;"><strong>Usuario:</strong> {{ $user->email }}</div>
-                                        <div style="font-size:16px;line-height:1.8;"><strong>Contrasena temporal:</strong> {{ $plainPassword }}</div>
-                                        <div style="font-size:14px;line-height:1.7;color:#8A6A5D;margin-top:10px;">Te recomendamos cambiar esta contrasena cuando ingreses por primera vez.</div>
+                                        <div style="font-size:16px;line-height:1.8;margin-top:12px;">
+                                            <a href="{{ $setupPasswordUrl }}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#572B1A;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700;">Definir mi contrasena</a>
+                                        </div>
+                                        <div style="font-size:14px;line-height:1.7;color:#8A6A5D;margin-top:10px;">El enlace vence en {{ $setupPasswordHours }} horas y solo se puede usar una vez. Si ya definiste tu contrasena, ingresa directamente al backoffice.</div>
                                     </td>
                                 </tr>
                             </table>

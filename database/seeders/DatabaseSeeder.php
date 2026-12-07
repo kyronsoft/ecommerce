@@ -14,10 +14,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $defaultStore = Store::create([
+        // Seeder repetible: usa updateOrCreate/firstOrCreate para poder correrlo varias veces sin duplicar.
+        $defaultStore = Store::query()->updateOrCreate(['slug' => 'la-tienda-de-mi-abue'], [
             'name' => 'La Tienda de Mi Abue',
             'owner_name' => 'Administrador',
-            'email' => env('ADMIN_DEFAULT_EMAIL', 'jaruizr74@gmail.com'),
+            'email' => env('ADMIN_DEFAULT_EMAIL', 'admin@example.com'),
             'phone' => '3000000000',
             'location' => 'Bogotá, Colombia',
             'short_description' => 'Marketplace cálido para negocios y emprendimientos que quieren vender con una identidad cercana.',
@@ -32,13 +33,13 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $categories = collect([
-            ['name' => 'Electrónica', 'image' => 'wolmart/assets/images/demos/demo1/categories/1.jpg'],
-            ['name' => 'Moda', 'image' => 'wolmart/assets/images/demos/demo1/categories/2.jpg'],
-            ['name' => 'Hogar', 'image' => 'wolmart/assets/images/demos/demo1/categories/3.jpg'],
-            ['name' => 'Deportes', 'image' => 'wolmart/assets/images/demos/demo1/categories/4.jpg'],
-            ['name' => 'Belleza', 'image' => 'wolmart/assets/images/demos/demo1/categories/5.jpg'],
-            ['name' => 'Accesorios', 'image' => 'wolmart/assets/images/demos/demo1/categories/6.jpg'],
-        ])->map(fn (array $item) => Category::create($item));
+            ['name' => 'Electrónica', 'image' => 'wolmart/assets/images/categories/category-1.jpg'],
+            ['name' => 'Moda', 'image' => 'wolmart/assets/images/categories/category-2.jpg'],
+            ['name' => 'Hogar', 'image' => 'wolmart/assets/images/categories/category-3.jpg'],
+            ['name' => 'Deportes', 'image' => 'wolmart/assets/images/categories/category-4.jpg'],
+            ['name' => 'Belleza', 'image' => 'wolmart/assets/images/categories/category-5.jpg'],
+            ['name' => 'Accesorios', 'image' => 'wolmart/assets/images/categories/category-6.jpg'],
+        ])->map(fn (array $item) => Category::query()->updateOrCreate(['name' => $item['name']], $item));
 
         $catalog = [
             ['category' => 'Electrónica', 'name' => 'Smart Watch Pro', 'sku' => 'ELE-001', 'price' => 349000, 'compare_price' => 399000, 'stock' => 22, 'featured' => true, 'image' => 'wolmart/assets/images/demos/demo11/products/smart-watch-1-300x338.jpg', 'gallery' => ['wolmart/assets/images/demos/demo11/products/smart-watch-1-300x338.jpg','wolmart/assets/images/demos/demo11/products/smart-watch-2-300x338.jpg']],
@@ -53,7 +54,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($catalog as $item) {
             $category = $categories->firstWhere('name', $item['category']);
-            Product::create([
+            Product::query()->updateOrCreate(['sku' => $item['sku']], [
                 'category_id' => $category->id,
                 'store_id' => $defaultStore->id,
                 'name' => $item['name'],
@@ -70,39 +71,45 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $customer = Customer::create([
-            'first_name' => 'Javier',
-            'last_name' => 'Ruiz',
-            'email' => 'USER_EMAIL',
+        $customer = Customer::query()->updateOrCreate(['email' => 'cliente.demo@example.com'], [
+            'first_name' => 'Cliente',
+            'last_name' => 'Demo',
             'phone' => '3000000000',
-            'city' => 'Bogotá',
+            'department' => 'Bogotá, D.C.',
+            'city' => 'Bogotá, D.C.',
             'address' => 'Calle Example 123',
         ]);
 
-        $order = Order::create([
-            'customer_id' => $customer->id,
-            'number' => 'ORD-000001',
-            'status' => 'processing',
-            'subtotal' => 808000,
-            'shipping' => 0,
-            'tax' => 153520,
-            'total' => 961520,
-            'payment_method' => 'card',
-            'shipping_address' => 'Calle Example 123, Bogotá',
-            'notes' => 'Pedido demo inicial',
-        ]);
+        if (! Order::query()->where('number', 'ORD-000001')->exists()) {
+            $products = Product::query()->whereIn('sku', ['ELE-001', 'ELE-002', 'MOD-001'])->get();
+            $subtotal = (float) $products->sum('price');
 
-        $products = Product::take(3)->get();
-        foreach ($products as $product) {
-            OrderItem::create([
-                'order_id' => $order->id,
-                'product_id' => $product->id,
-                'name' => $product->name,
-                'sku' => $product->sku,
-                'quantity' => 1,
-                'unit_price' => $product->price,
-                'total' => $product->price,
+            // Pedido histórico de ejemplo: el stock sembrado ya considera esta venta.
+            $order = Order::query()->create([
+                'customer_id' => $customer->id,
+                'number' => 'ORD-000001',
+                'status' => 'processing',
+                'subtotal' => $subtotal,
+                'shipping' => 0,
+                'tax' => 0,
+                'total' => $subtotal,
+                'payment_method' => 'manual',
+                'shipping_address' => 'Calle Example 123, Bogotá, D.C.',
+                'notes' => 'Pedido demo inicial',
             ]);
+            $order->forceFill(['stock_deducted_at' => now()])->save();
+
+            foreach ($products as $product) {
+                OrderItem::query()->create([
+                    'order_id' => $order->id,
+                    'product_id' => $product->id,
+                    'name' => $product->name,
+                    'sku' => $product->sku,
+                    'quantity' => 1,
+                    'unit_price' => $product->price,
+                    'total' => $product->price,
+                ]);
+            }
         }
 
         $this->call(AdminUserSeeder::class);

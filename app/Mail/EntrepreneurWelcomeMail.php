@@ -21,7 +21,7 @@ class EntrepreneurWelcomeMail extends Mailable
         public PaymentTransaction $transaction,
         public User $user,
         public Store $store,
-        public string $plainPassword,
+        public string $setupPasswordUrl,
     ) {
         $this->transaction->loadMissing('order.customer');
     }
@@ -43,7 +43,8 @@ class EntrepreneurWelcomeMail extends Mailable
                 'transaction' => $this->transaction,
                 'user' => $this->user,
                 'store' => $this->store,
-                'plainPassword' => $this->plainPassword,
+                'setupPasswordUrl' => $this->setupPasswordUrl,
+                'setupPasswordHours' => \App\Support\PasswordSetupLink::EXPIRATION_HOURS,
                 'plan' => $this->transaction->request_payload['plan'] ?? [],
                 'entrepreneur' => $this->transaction->request_payload['entrepreneur'] ?? [],
                 'backofficeUrl' => route('admin.login'),

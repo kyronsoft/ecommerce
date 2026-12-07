@@ -461,7 +461,7 @@
                 <div class="product-detail-offer">
                     <strong>Oferta activa</strong>
                     <span>Envío nacional y checkout simple para cerrar la compra en pocos pasos.</span>
-                    <span>{{ $product->stock > 0 ? 'Stock disponible' : 'Últimas unidades' }}</span>
+                    <span>{{ $product->stock > 0 ? 'Stock disponible' : 'Agotado' }}</span>
                 </div>
 
                 <div class="product-detail-purchase">
@@ -473,15 +473,19 @@
                         </div>
                     </div>
 
-                    <form method="POST" action="{{ route('store.cart.add', $product) }}">
-                        @csrf
-                        <div class="product-detail-form-row">
-                            <div class="product-detail-qty">
-                                <input class="form-control" type="number" min="1" max="99" name="quantity" value="1" aria-label="Cantidad">
+                    @if($product->stock > 0)
+                        <form method="POST" action="{{ route('store.cart.add', $product) }}">
+                            @csrf
+                            <div class="product-detail-form-row">
+                                <div class="product-detail-qty">
+                                    <input class="form-control" type="number" min="1" max="{{ $product->stock }}" name="quantity" value="1" aria-label="Cantidad">
+                                </div>
+                                <button class="product-detail-cart-btn">Añadir al carrito</button>
                             </div>
-                            <button class="product-detail-cart-btn">Añadir al carrito</button>
-                        </div>
-                    </form>
+                        </form>
+                    @else
+                        <p class="product-detail-shipping"><strong>Producto agotado.</strong> Guárdalo en favoritos para comprarlo cuando vuelva.</p>
+                    @endif
 
                     <p class="product-detail-shipping">Entrega estimada y seguimiento disponible después de la compra.</p>
                 </div>
