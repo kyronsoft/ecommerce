@@ -21,26 +21,26 @@
     .shopingo-info-card,
     .shopingo-category-card,
     .shopingo-product-shell {
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 22px;
         background: #FFFFFF;
-        box-shadow: 0 14px 30px rgba(87, 43, 26, 0.08);
+        box-shadow: 0 14px 30px rgba(14, 26, 43, 0.08);
     }
     .shopingo-info-grid,
     .shopingo-category-section,
     .shopingo-featured-section {
         padding: 2.6rem;
         border-radius: 3rem;
-        background: #FBF1E1;
+        background: #F5F9FD;
     }
     .shopingo-section__title {
         margin: 0 0 1.4rem;
         font-size: 1.8rem;
         font-weight: 700;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         letter-spacing: 0.03em;
         text-transform: uppercase;
-        color: #572B1A;
+        color: #0E1A2B;
     }
     .shopingo-banner {
         position: relative;
@@ -62,7 +62,7 @@
         position: absolute;
         inset: 0;
         background:
-            linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 34%, rgba(251, 241, 225, 0.38) 58%, rgba(87, 43, 26, 0.18) 100%);
+            linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 34%, rgba(245, 249, 253, 0.38) 58%, rgba(14, 26, 43, 0.18) 100%);
         z-index: 1;
     }
     .shopingo-banner__image {
@@ -86,7 +86,7 @@
     }
     .shopingo-banner__eyebrow {
         margin-bottom: 1rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.35rem;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -94,17 +94,17 @@
     }
     .shopingo-banner__title {
         margin: 0;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
         font-size: clamp(3.2rem, 3.6vw, 4.8rem);
         line-height: 1.05;
-        color: #572B1A;
+        color: #0E1A2B;
         text-wrap: balance;
     }
     .shopingo-banner__text {
         margin: 0;
         max-width: 38rem;
-        color: #3A241C;
-        font-family: "Cormorant Garamond", serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 1.8rem;
         line-height: 1.55;
     }
@@ -128,16 +128,16 @@
         justify-content: center;
         width: 4.8rem;
         height: 4.8rem;
-        border: 1px solid rgba(231, 212, 195, 0.95);
+        border: 1px solid rgba(220, 228, 238, 0.95);
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.92);
-        color: #572B1A;
+        color: #0E1A2B;
         cursor: pointer;
         transition: background-color .2s ease, color .2s ease, border-color .2s ease;
     }
     .shopingo-banner__arrow:hover {
-        background: #D05F32;
-        border-color: #D05F32;
+        background: #1673D1;
+        border-color: #1673D1;
         color: #FFFFFF;
     }
     .shopingo-banner__pagination {
@@ -153,13 +153,13 @@
         width: 1rem;
         height: 1rem;
         margin: 0 !important;
-        background: rgba(87, 43, 26, 0.22);
+        background: rgba(14, 26, 43, 0.22);
         opacity: 1;
     }
     .shopingo-banner__pagination .swiper-pagination-bullet-active {
         width: 3.2rem;
         border-radius: 999px;
-        background: #D05F32;
+        background: #1673D1;
     }
     .shopingo-btn {
         display: inline-flex;
@@ -167,22 +167,22 @@
         justify-content: center;
         min-height: 5rem;
         padding: 0 2rem;
-        border-radius: 999px;
+        border-radius: var(--ac-radius-s, 10px);
         font-size: 1.35rem;
         font-weight: 700;
     }
     .shopingo-btn--dark {
-        background: #D05F32;
+        background: #1673D1;
         color: #FFFFFF;
     }
     .shopingo-btn--dark:hover {
-        background: #AB4D29;
+        background: #0F5FB0;
         color: #FFFFFF;
     }
     .shopingo-btn--light {
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         background: #FFFFFF;
-        color: #572B1A;
+        color: #0E1A2B;
     }
     .shopingo-hero__aside {
         display: grid;
@@ -206,20 +206,20 @@
         z-index: -1;
     }
     .shopingo-mini-banner--rose {
-        background: linear-gradient(135deg, #FBF1E1 0%, #FFFFFF 100%);
+        background: linear-gradient(135deg, #F5F9FD 0%, #FFFFFF 100%);
     }
     .shopingo-mini-banner--rose::before {
-        background: #D05F32;
+        background: #1673D1;
     }
     .shopingo-mini-banner--blue {
-        background: linear-gradient(135deg, #FFFFFF 0%, #FBF1E1 100%);
+        background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FD 100%);
     }
     .shopingo-mini-banner--blue::before {
-        background: #EBA468;
+        background: #3FA9F5;
     }
     .shopingo-mini-banner__kicker {
         margin-bottom: 0.8rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.2rem;
         font-weight: 700;
         letter-spacing: 0.14em;
@@ -230,13 +230,13 @@
         font-size: 2.5rem;
         line-height: 1.05;
         font-weight: 700;
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
     }
     .shopingo-mini-banner__text {
         margin: 0 0 1.4rem;
         max-width: 22rem;
-        color: #3A241C;
+        color: #0E1A2B;
     }
     .shopingo-info-grid,
     .shopingo-category-grid,
@@ -261,8 +261,8 @@
         width: 5.4rem;
         height: 5.4rem;
         border-radius: 50%;
-        background: #FBF1E1;
-        color: #D05F32;
+        background: #F5F9FD;
+        color: #1673D1;
         font-size: 2.2rem;
     }
     .shopingo-info-card__title {
@@ -272,7 +272,7 @@
     }
     .shopingo-info-card__text {
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.3rem;
     }
     .shopingo-section {
@@ -287,7 +287,7 @@
     .shopingo-section__line {
         flex: 1;
         height: 1px;
-        background: #D05F32;
+        background: #1673D1;
     }
     .shopingo-category-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -311,7 +311,7 @@
     }
     .shopingo-category-card__meta {
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.2rem;
     }
     .shopingo-product-grid {
@@ -324,7 +324,7 @@
         margin-bottom: 0;
     }
     .shopingo-product-shell .product {
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         box-shadow: none;
     }
     @media (max-width: 1279px) {
@@ -366,7 +366,7 @@
             min-height: 34rem;
         }
         .shopingo-banner__slide::before {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 44%, rgba(251, 241, 225, 0.66) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 44%, rgba(245, 249, 253, 0.66) 100%);
         }
         .shopingo-banner__content {
             position: relative;

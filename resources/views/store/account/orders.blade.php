@@ -61,8 +61,8 @@
 </main>
 
 <style>
-    .account-order-status { display:inline-block; padding:.35rem .9rem; border-radius:999px; font-size:1.3rem; font-weight:600; background:#F3E7DB; color:#572B1A; }
-    .account-order-status--paid, .account-order-status--processing { background:#FBEBD5; color:#8A4A12; }
+    .account-order-status { display:inline-block; padding:.35rem .9rem; border-radius:999px; font-size:1.3rem; font-weight:600; background:#DBE7F3; color:#0E1A2B; }
+    .account-order-status--paid, .account-order-status--processing { background:#FBEBD5; color:#8A5A00; }
     .account-order-status--shipped { background:#E3EEF9; color:#1D4E89; }
     .account-order-status--completed { background:#E4F3E6; color:#1E6B2E; }
     .account-order-status--cancelled { background:#F9E0DE; color:#9B2C22; }

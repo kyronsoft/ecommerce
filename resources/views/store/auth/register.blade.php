@@ -5,35 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Cliente | La Tienda de Mi Abue</title>
     @include('partials.favicons')
-    <script>
-        WebFontConfig = { google: { families: ['Inter:400,500,600,700', 'Manrope:500,600,700,800', 'Cormorant Garamond:400,500,600,700'] } };
-        (function (d) {
-            var wf = d.createElement('script'), s = d.scripts[0];
-            wf.src = '{{ asset('wolmart/assets/js/webfont.js') }}';
-            wf.async = true;
-            s.parentNode.insertBefore(wf, s);
-        })(document);
-    </script>
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="{{ asset('brand/accelera-tokens.css') }}">
     <style>
         :root {
-            --brand-ink: #3A241C;
-            --brand-deep: #572B1A;
-            --brand-accent: #D05F32;
-            --brand-accent-strong: #AB4D29;
+            --brand-ink: #0E1A2B;
+            --brand-deep: #0E1A2B;
+            --brand-accent: #1673D1;
+            --brand-accent-strong: #0F5FB0;
             --brand-surface: #FFFFFF;
-            --brand-soft: #FBF1E1;
-            --brand-line: #E7D4C3;
-            --brand-glow: #EBA468;
+            --brand-soft: #F5F9FD;
+            --brand-line: #DCE4EE;
+            --brand-glow: #3FA9F5;
         }
         * { box-sizing: border-box; }
         body {
             margin: 0;
             min-height: 100vh;
-            font-family: 'Inter', sans-serif;
+            font-family: var(--ac-font-body);
             color: var(--brand-ink);
             background:
-                radial-gradient(circle at top left, rgba(235, 164, 104, 0.14), transparent 26%),
-                radial-gradient(circle at bottom right, rgba(208, 95, 50, 0.10), transparent 30%),
+                radial-gradient(circle at top left, rgba(63, 169, 245, 0.14), transparent 26%),
+                radial-gradient(circle at bottom right, rgba(22, 115, 209, 0.10), transparent 30%),
                 linear-gradient(180deg, #ffffff 0%, var(--brand-soft) 100%);
         }
         a {
@@ -44,9 +38,9 @@
             color: var(--brand-ink);
         }
         .auth-breadcrumb {
-            border-top: 1px solid rgba(208, 144, 80, 0.24);
-            border-bottom: 1px solid rgba(208, 144, 80, 0.24);
-            background: rgba(248, 240, 224, 0.86);
+            border-top: 1px solid rgba(63, 169, 245, 0.24);
+            border-bottom: 1px solid rgba(63, 169, 245, 0.24);
+            background: rgba(245, 249, 253, 0.86);
         }
         .auth-container {
             width: min(100%, 1120px);
@@ -62,7 +56,7 @@
         }
         .auth-breadcrumb__title {
             margin: 0;
-            font-family: 'Manrope', sans-serif;
+            font-family: var(--ac-font-display);
             font-size: 3rem;
         }
         .auth-breadcrumb__trail {
@@ -86,18 +80,18 @@
         .auth-card {
             width: min(100%, 72rem);
             background: rgba(255, 255, 255, 0.96);
-            border: 1px solid rgba(231, 212, 195, 0.9);
+            border: 1px solid rgba(220, 228, 238, 0.9);
             border-radius: 28px;
-            box-shadow: 0 24px 60px rgba(87, 43, 26, 0.08);
+            box-shadow: 0 24px 60px rgba(14, 26, 43, 0.08);
         }
         .auth-card__body {
             padding: 3.2rem;
         }
         .auth-card__frame {
             padding: 3rem;
-            border: 1px solid rgba(231, 212, 195, 0.9);
+            border: 1px solid rgba(220, 228, 238, 0.9);
             border-radius: 22px;
-            background: rgba(251, 241, 225, 0.56);
+            background: rgba(245, 249, 253, 0.56);
         }
         .auth-card__brand {
             display: flex;
@@ -110,7 +104,7 @@
             justify-content: center;
             padding: 1rem 1.4rem;
             border-radius: 20px;
-            background: rgba(251, 241, 225, 0.9);
+            background: rgba(245, 249, 253, 0.9);
         }
         .auth-card__brand .brand-logo-image {
             width: min(100%, 20rem);
@@ -122,14 +116,14 @@
         }
         .auth-header h1 {
             margin: 0 0 0.8rem;
-            font-family: 'Manrope', sans-serif;
+            font-family: var(--ac-font-display);
             font-size: 3.4rem;
             color: var(--brand-deep);
         }
         .auth-header p {
             margin: 0;
             color: var(--brand-ink);
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--ac-font-display);
             font-size: 1.9rem;
             line-height: 1.7;
         }
@@ -144,7 +138,7 @@
             top: 50%;
             left: 0;
             right: 0;
-            border-top: 1px solid rgba(208, 144, 80, 0.26);
+            border-top: 1px solid rgba(63, 169, 245, 0.26);
         }
         .auth-separator span {
             position: relative;
@@ -166,8 +160,8 @@
             font-weight: 600;
         }
         .feedback--error {
-            background: rgba(208, 95, 50, 0.10);
-            border: 1px solid rgba(208, 95, 50, 0.18);
+            background: rgba(22, 115, 209, 0.10);
+            border: 1px solid rgba(22, 115, 209, 0.18);
             color: var(--brand-ink);
         }
         .feedback__title {
@@ -205,7 +199,7 @@
             width: 100%;
             min-height: 5.2rem;
             padding: 1rem 1.5rem;
-            border: 1px solid rgba(231, 212, 195, 0.9);
+            border: 1px solid rgba(220, 228, 238, 0.9);
             border-radius: 16px;
             background: #FFFFFF;
             color: var(--brand-ink);
@@ -215,8 +209,8 @@
         }
         .field input:focus,
         .field select:focus {
-            border-color: rgba(208, 95, 50, 0.6);
-            box-shadow: 0 0 0 4px rgba(235, 164, 104, 0.18);
+            border-color: rgba(22, 115, 209, 0.6);
+            box-shadow: 0 0 0 4px rgba(63, 169, 245, 0.18);
         }
         .auth-note {
             margin: 1.6rem 0 1.8rem;
@@ -228,13 +222,13 @@
             width: 100%;
             min-height: 5.2rem;
             border: 0;
-            border-radius: 999px;
+            border-radius: var(--ac-radius-s, 10px);
             background: var(--brand-accent);
             color: #FFFFFF;
             font-size: 1.5rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 18px 34px rgba(208, 95, 50, 0.18);
+            box-shadow: 0 18px 34px rgba(22, 115, 209, 0.18);
         }
         .auth-submit:hover {
             background: var(--brand-accent-strong);
@@ -296,6 +290,40 @@
                 letter-spacing: .08em;
             }
         }
+
+        /* ===== Capa Accelera: noche con halo azul y tarjeta blanca ===== */
+        body {
+            font-family: var(--ac-font-body);
+            background: var(--ac-aurora);
+            background-attachment: fixed;
+        }
+        h1, h2, h3, .auth-tab { font-family: var(--ac-font-display); }
+        .auth-shell {
+            border-color: var(--ac-glass-line);
+            border-radius: var(--ac-radius);
+            background: var(--ac-glass);
+            box-shadow: 0 0 0 1px var(--ac-glow-soft), 0 24px 60px -24px var(--ac-glow);
+        }
+        .auth-card { border-radius: calc(var(--ac-radius) - 4px); }
+        .auth-logo .brand-logo-shell,
+        .auth-card__brand .brand-logo-shell {
+            padding: 0;
+            background: transparent;
+            height: 4.8rem;
+        }
+        .auth-logo .brand-logo-image,
+        .auth-card__brand .brand-logo-image {
+            width: auto;
+            height: 4.8rem;
+            max-height: none;
+        }
+        input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+            border-color: var(--ac-control-line) !important;
+            border-radius: var(--ac-radius-s) !important;
+            font-family: inherit;
+        }
+        button, .btn, [type="submit"] { border-radius: var(--ac-radius-s); font-family: var(--ac-font-body); }
+        :focus-visible { outline: 3px solid var(--ac-blue); outline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -319,7 +347,7 @@
                     <div class="auth-card__body">
                         <div class="auth-card__frame">
                             <div class="auth-card__brand">
-                                @include('partials.brand-logo', ['variant' => 'footer'])
+                                @include('partials.brand-logo', ['variant' => 'header'])
                             </div>
 
                             <header class="auth-header">

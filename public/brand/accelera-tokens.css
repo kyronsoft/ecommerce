@@ -1,0 +1,78 @@
+/*
+ * Lenguaje visual de Accelera Technologies (acceleratechlandingnew/src/styles/tokens.css)
+ * aplicado a La Tienda de Mi Abue. Lo cargan la tienda, el backoffice y las pantallas de acceso.
+ * Medidas en px: Wolmart fija html { font-size: 62.5% } y 1rem = 10 px.
+ */
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Space Grotesk Variable';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('../fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+/* Métricas de respaldo para reducir el salto de diseño mientras cargan las fuentes */
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial');
+    size-adjust: 107%;
+    ascent-override: 90%;
+    descent-override: 22.5%;
+}
+@font-face {
+    font-family: 'Space Grotesk Fallback';
+    src: local('Arial Bold'), local('Arial');
+    size-adjust: 104%;
+    ascent-override: 94%;
+    descent-override: 28%;
+}
+
+:root {
+    /* Color (Accelera) */
+    --ac-ink: #0e1a2b;
+    --ac-blue: #1673d1;
+    --ac-blue-strong: #0f5fb0;
+    --ac-cyan: #3fa9f5;
+    --ac-cyan-soft: #6db8f5;
+    --ac-mist: #f5f9fd;
+    --ac-white: #ffffff;
+    --ac-line: #dce4ee;
+    --ac-control-line: #6b7d93;
+    --ac-text-soft: #4a5a6d;
+    --ac-on-dark-soft: #c3d0df;
+    --ac-tint: #e6f1fc;
+    --ac-danger: #a4161a;
+    --ac-success: #11713c;
+    --ac-warning: #8a5a00;
+    --ac-abyss: #060d18;
+    --ac-abyss-2: #0b1a2e;
+    --ac-glass: rgb(255 255 255 / 0.05);
+    --ac-glass-line: rgb(255 255 255 / 0.14);
+    --ac-glow: rgb(63 169 245 / 0.45);
+    --ac-glow-soft: rgb(63 169 245 / 0.16);
+    --ac-aurora:
+        radial-gradient(55% 75% at 78% 35%, rgb(22 115 209 / 0.38), transparent 70%),
+        radial-gradient(35% 55% at 8% 95%, rgb(63 169 245 / 0.16), transparent 70%),
+        linear-gradient(180deg, #060d18 0%, #0b1a2e 100%);
+    --ac-night: linear-gradient(90deg, #0e1a2b 0%, #11355d 48%, #154f8d 100%);
+    --ac-wash:
+        radial-gradient(45% 60% at 100% 0%, #e6f1fc, transparent 70%),
+        radial-gradient(40% 50% at 0% 100%, #e6f1fc, transparent 70%);
+    --ac-shadow-card: 0 1px 2px rgb(14 26 43 / 0.06), 0 12px 32px -18px rgb(22 115 209 / 0.35);
+    --ac-shadow-lift: 0 2px 4px rgb(14 26 43 / 0.06), 0 22px 44px -20px rgb(22 115 209 / 0.5);
+
+    /* Tipografía */
+    --ac-font-display: 'Space Grotesk Variable', 'Space Grotesk Fallback', system-ui, sans-serif;
+    --ac-font-body: 'Inter Variable', 'Inter Fallback', system-ui, sans-serif;
+
+    /* Forma */
+    --ac-radius: 18px;
+    --ac-radius-s: 10px;
+    --ac-target: 44px;
+}

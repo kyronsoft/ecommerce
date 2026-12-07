@@ -5,15 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <title>{{ $title ?? 'La Tienda de Mi Abue' }}</title>
     @include('partials.favicons')
-    <script>
-        WebFontConfig = { google: { families: ['Inter:400,500,600,700', 'Manrope:500,600,700,800', 'Cormorant Garamond:400,500,600,700'] } };
-        (function (d) {
-            var wf = d.createElement('script'), s = d.scripts[0];
-            wf.src = '{{ asset('wolmart/assets/js/webfont.js') }}';
-            wf.async = true;
-            s.parentNode.insertBefore(wf, s);
-        })(document);
-    </script>
+    <link rel="preload" href="{{ asset('fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/space-grotesk-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="{{ asset('brand/accelera-tokens.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('wolmart/assets/vendor/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('wolmart/assets/vendor/animate/animate.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('wolmart/assets/vendor/magnific-popup/magnific-popup.min.css') }}">
@@ -22,35 +16,35 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('wolmart/assets/css/custom-brand.css') }}">
     <style>
         :root {
-            --store-ink: #3A241C;
-            --store-muted: #572B1A;
-            --store-line: #E7D4C3;
-            --store-warm: #EBA468;
-            --store-warm-deep: #D05F32;
+            --store-ink: #0E1A2B;
+            --store-muted: #0E1A2B;
+            --store-line: #DCE4EE;
+            --store-warm: #3FA9F5;
+            --store-warm-deep: #1673D1;
             --store-surface: #FFFFFF;
-            --store-soft: #FBF1E1;
-            --store-dark: #572B1A;
-            --store-button-hover: #AB4D29;
+            --store-soft: #F5F9FD;
+            --store-dark: #0E1A2B;
+            --store-button-hover: #0F5FB0;
             --store-radius: 22px;
         }
         body.storefront-shell {
             background: var(--store-surface);
             color: var(--store-ink);
-            font-family: "Inter", sans-serif;
+            font-family: var(--ac-font-body);
         }
         h1, h2, h3, h4, h5, h6,
         .store-footer__title {
-            font-family: "Manrope", sans-serif;
+            font-family: var(--ac-font-display);
         }
         blockquote,
         .store-topbar__message {
-            font-family: "Cormorant Garamond", serif;
+            font-family: var(--ac-font-display);
         }
         .storefront-shell .page-wrapper {
             background: transparent;
         }
         .store-topbar {
-            border-bottom: 1px solid rgba(87, 43, 26, 0.12);
+            border-bottom: 1px solid rgba(14, 26, 43, 0.12);
             background: var(--store-soft);
             font-size: 1.3rem;
         }
@@ -74,10 +68,10 @@
             display: inline-flex;
             align-items: center;
             padding: .8rem 1.4rem;
-            border: 1px solid rgba(87, 43, 26, 0.14);
+            border: 1px solid rgba(14, 26, 43, 0.14);
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.72);
-            box-shadow: 0 12px 24px rgba(87, 43, 26, 0.08);
+            box-shadow: 0 12px 24px rgba(14, 26, 43, 0.08);
             color: var(--store-muted);
             font-size: 1.5rem;
             font-weight: 500;
@@ -138,7 +132,7 @@
         }
         .store-header-main {
             background: var(--store-surface);
-            box-shadow: 0 16px 34px rgba(87, 43, 26, 0.08);
+            box-shadow: 0 16px 34px rgba(14, 26, 43, 0.08);
         }
         .store-header-main__inner {
             min-height: 10.4rem;
@@ -235,8 +229,8 @@
         .store-header-nav {
             background: var(--store-surface);
             color: var(--store-muted);
-            border-top: 1px solid rgba(87, 43, 26, 0.08);
-            border-bottom: 1px solid rgba(87, 43, 26, 0.08);
+            border-top: 1px solid rgba(14, 26, 43, 0.08);
+            border-bottom: 1px solid rgba(14, 26, 43, 0.08);
         }
         .store-header-nav__inner {
             min-height: 5.8rem;
@@ -256,7 +250,7 @@
             display: flex;
             align-items: center;
             gap: 1.4rem;
-            color: rgba(87, 43, 26, 0.72);
+            color: rgba(14, 26, 43, 0.72);
             font-size: 1.25rem;
         }
         .store-mobile-tools {
@@ -308,44 +302,44 @@
         input,
         select,
         textarea {
-            font-family: "Inter", sans-serif;
+            font-family: var(--ac-font-body);
         }
         .btn-primary,
         .btn-dark,
         .btn-cart,
         .btn-rounded.btn-primary {
-            background: #D05F32;
-            border-color: #D05F32;
+            background: #1673D1;
+            border-color: #1673D1;
             color: #FFFFFF;
         }
         .btn-primary:hover,
         .btn-dark:hover,
         .btn-cart:hover,
         .btn-rounded.btn-primary:hover {
-            background: #AB4D29;
-            border-color: #AB4D29;
+            background: #0F5FB0;
+            border-color: #0F5FB0;
             color: #FFFFFF;
         }
         .btn-outline,
         .btn-default {
             border-color: var(--store-line);
-            color: #572B1A;
+            color: #0E1A2B;
             background: #FFFFFF;
         }
         .btn-outline:hover,
         .btn-default:hover {
-            border-color: #D05F32;
-            color: #D05F32;
-            background: #FBF1E1;
+            border-color: #1673D1;
+            color: #1673D1;
+            background: #F5F9FD;
         }
         .page-header,
         .breadcrumb-nav {
-            background: #FBF1E1;
+            background: #F5F9FD;
         }
         .page-title,
         .title {
-            color: #572B1A;
-            font-family: "Manrope", sans-serif;
+            color: #0E1A2B;
+            font-family: var(--ac-font-display);
         }
         .product-market-grid {
             display: grid;
@@ -365,7 +359,7 @@
         }
         .product-wrap--editorial .product:hover {
             transform: translateY(-2px);
-            box-shadow: 0 16px 30px rgba(87, 43, 26, 0.08);
+            box-shadow: 0 16px 30px rgba(14, 26, 43, 0.08);
         }
         .product-wrap--editorial .product-media {
             margin: 0;
@@ -405,18 +399,18 @@
             background: #FFFFFF;
         }
         .product-wrap--editorial .product-cat a {
-            color: #572B1A;
+            color: #0E1A2B;
             font-size: 1.15rem;
             letter-spacing: 0.04em;
         }
         .product-wrap--editorial .product-name {
-            font-family: "Manrope", sans-serif;
+            font-family: var(--ac-font-display);
             margin: 0;
             font-size: 1.6rem;
             line-height: 1.35;
         }
         .product-wrap--editorial .product-name a {
-            color: #3A241C;
+            color: #0E1A2B;
             display: -webkit-box;
             overflow: hidden;
             -webkit-box-orient: vertical;
@@ -437,14 +431,14 @@
             flex-wrap: wrap;
         }
         .product-wrap--editorial .product-price {
-            color: #D05F32;
-            font-family: "Manrope", sans-serif;
+            color: #1673D1;
+            font-family: var(--ac-font-display);
             font-weight: 800;
             font-size: 1.7rem;
             line-height: 1;
         }
         .product-wrap--editorial .old-price {
-            color: rgba(58, 36, 28, 0.55);
+            color: rgba(28, 42, 58, 0.55);
             font-size: 1.25rem;
             text-decoration: line-through;
         }
@@ -453,7 +447,7 @@
             align-items: center;
             gap: 1rem;
             flex-wrap: wrap;
-            color: #3A241C;
+            color: #0E1A2B;
             font-size: 1.2rem;
         }
         .product-wrap--editorial .product-card__meta span {
@@ -466,7 +460,7 @@
             height: 0.4rem;
             margin-right: 0.8rem;
             border-radius: 50%;
-            background: #D05F32;
+            background: #1673D1;
             vertical-align: middle;
         }
         .product-wrap--editorial .btn-product-icon,
@@ -477,17 +471,17 @@
             width: 4.2rem;
             height: 4.2rem;
             border-radius: 50%;
-            background: #D05F32;
+            background: #1673D1;
             color: #FFFFFF;
-            border-color: #D05F32;
+            border-color: #1673D1;
         }
         .product-wrap--editorial .product-card__cart-form {
             flex: 0 0 auto;
         }
         .product-wrap--editorial .btn-product-icon:hover,
         .product-wrap--editorial .product-action-horizontal .btn-product-icon:hover {
-            background: #AB4D29;
-            border-color: #AB4D29;
+            background: #0F5FB0;
+            border-color: #0F5FB0;
             color: #FFFFFF;
         }
         .product-label-group .product-label,
@@ -498,15 +492,15 @@
         }
         .product-label.label-discount,
         .product-label--sale {
-            background: #D05F32;
+            background: #1673D1;
         }
         .product-label.label-new,
         .product-label--new {
-            background: #EBA468;
+            background: #3FA9F5;
         }
         .product-label.label-featured,
         .product-label--featured {
-            background: #572B1A;
+            background: #0E1A2B;
         }
         .wishlist-grid {
             display: grid;
@@ -529,12 +523,12 @@
             border: 1px solid var(--store-line);
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.94);
-            color: #572B1A;
+            color: #0E1A2B;
         }
         .wishlist-title {
             margin-bottom: 2rem;
-            font-family: "Manrope", sans-serif;
-            color: #572B1A;
+            font-family: var(--ac-font-display);
+            color: #0E1A2B;
         }
         .wishlist-empty {
             padding: 3rem;
@@ -590,9 +584,9 @@
         .store-footer__card,
         .store-footer__links {
             padding: 2.6rem;
-            border: 1px solid rgba(251, 241, 225, 0.14);
+            border: 1px solid rgba(245, 249, 253, 0.14);
             border-radius: var(--store-radius);
-            background: rgba(251, 241, 225, 0.05);
+            background: rgba(245, 249, 253, 0.05);
         }
         .store-footer__title {
             margin-bottom: 1.6rem;
@@ -613,11 +607,11 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1.2rem;
             padding: 2.4rem 0;
-            border-top: 1px solid rgba(251, 241, 225, 0.12);
-            border-bottom: 1px solid rgba(251, 241, 225, 0.12);
+            border-top: 1px solid rgba(245, 249, 253, 0.12);
+            border-bottom: 1px solid rgba(245, 249, 253, 0.12);
         }
         .store-footer__meta-item {
-            color: rgba(251, 241, 225, 0.76);
+            color: rgba(245, 249, 253, 0.76);
             font-size: 1.3rem;
         }
         .store-footer__meta-item strong {
@@ -632,7 +626,7 @@
             justify-content: space-between;
             gap: 1.6rem;
             padding: 2rem 0 3rem;
-            color: rgba(251, 241, 225, 0.76);
+            color: rgba(245, 249, 253, 0.76);
             font-size: 1.3rem;
         }
         .store-footer a,
@@ -645,8 +639,8 @@
             color: var(--store-warm);
         }
         .store-footer .social-icon {
-            border-color: rgba(251, 241, 225, 0.2);
-            background: rgba(251, 241, 225, 0.08);
+            border-color: rgba(245, 249, 253, 0.2);
+            background: rgba(245, 249, 253, 0.08);
             color: var(--store-soft);
         }
         .store-footer__bottom-links {
@@ -773,6 +767,7 @@
                 grid-template-columns: 1fr;
             }
             .product-wrap--editorial .product-pa-wrapper {
+                flex-direction: column;
                 align-items: stretch;
             }
             .product-wrap--editorial .product-card__cart-form {
@@ -780,9 +775,195 @@
             }
             .product-wrap--editorial .product-card__cart-form .btn-product-icon {
                 width: 100%;
-                border-radius: 999px;
+                border-radius: var(--ac-radius-s);
             }
         }
+
+        /* ===== Capa Accelera: tipografía, forma y componentes (ver public/brand/accelera-tokens.css) ===== */
+        :root {
+            --store-muted: var(--ac-text-soft);
+            --store-radius: var(--ac-radius);
+        }
+        body.storefront-shell {
+            background: var(--ac-mist);
+            font-family: var(--ac-font-body);
+            font-size: 1.6rem;
+            line-height: 1.55;
+        }
+        .storefront-shell h1, .storefront-shell h2, .storefront-shell h3,
+        .storefront-shell h4, .storefront-shell h5, .storefront-shell h6,
+        .storefront-shell .title {
+            font-family: var(--ac-font-display);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--ac-ink);
+        }
+        .storefront-shell a { text-underline-offset: 0.2em; }
+        .storefront-shell :focus-visible {
+            outline: 3px solid var(--ac-blue);
+            outline-offset: 3px;
+        }
+        .store-footer :focus-visible,
+        .store-topbar :focus-visible { outline-color: var(--ac-cyan-soft); }
+
+        /* Barra superior: noche de Accelera */
+        .store-topbar {
+            background: var(--ac-abyss);
+            border-bottom: 1px solid var(--ac-glass-line);
+            color: var(--ac-white);
+        }
+        .store-topbar a,
+        .store-topbar .store-topbar__meta-button { color: var(--ac-white); }
+        .store-topbar a:hover,
+        .store-topbar .store-topbar__meta-button:hover { color: var(--ac-cyan-soft); text-decoration: underline; }
+        .store-topbar__message {
+            border-color: var(--ac-glass-line);
+            background: var(--ac-glass);
+            box-shadow: none;
+            color: var(--ac-on-dark-soft);
+            font-family: var(--ac-font-body);
+            font-size: 1.4rem;
+        }
+        .store-header-main { border-bottom: 1px solid var(--ac-line); }
+        .store-header-nav { border-bottom: 1px solid var(--ac-line); }
+        .store-primary-nav a,
+        .store-primary-nav button {
+            color: var(--ac-ink);
+            font-family: var(--ac-font-body);
+            font-weight: 600;
+        }
+        .store-primary-nav a:hover,
+        .store-primary-nav .is-active { color: var(--ac-blue-strong); }
+        .store-header-nav__meta { color: var(--ac-text-soft); }
+
+        /* Buscador y controles */
+        .store-search-shell,
+        .store-mobile-search {
+            border: 1px solid var(--ac-control-line);
+            border-radius: var(--ac-radius-s);
+            overflow: hidden;
+        }
+        .store-search-shell button,
+        .store-mobile-search .btn {
+            border-radius: 0;
+            background: var(--ac-blue);
+            font-weight: 600;
+        }
+        .store-search-shell button:hover,
+        .store-mobile-search .btn:hover { background: var(--ac-blue-strong); }
+        .store-header-action { background: var(--ac-tint); color: var(--ac-ink); }
+        .store-header-action:hover { background: var(--ac-blue); color: var(--ac-white); }
+        .store-mobile-nav a { border-radius: var(--ac-radius-s); background: var(--ac-tint); color: var(--ac-ink); }
+        .store-mobile-nav .is-active { background: var(--ac-blue); color: var(--ac-white); }
+
+        /* Botones (.btn de Accelera) */
+        .storefront-shell .btn {
+            min-height: 4.4rem;
+            border-radius: var(--ac-radius-s);
+            font-family: var(--ac-font-body);
+            font-weight: 600;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        .storefront-shell .btn-rounded { border-radius: var(--ac-radius-s); }
+        .storefront-shell .btn-primary {
+            background: var(--ac-blue);
+            border-color: var(--ac-blue);
+            color: var(--ac-white);
+        }
+        .storefront-shell .btn-primary:hover,
+        .storefront-shell .btn-primary:focus {
+            background: var(--ac-blue-strong);
+            border-color: var(--ac-blue-strong);
+            color: var(--ac-white);
+        }
+        .storefront-shell .btn-default,
+        .storefront-shell .btn-outline {
+            background: var(--ac-white);
+            border-color: var(--ac-blue);
+            color: var(--ac-blue-strong);
+        }
+        .storefront-shell .btn-default:hover,
+        .storefront-shell .btn-outline:hover {
+            background: var(--ac-tint);
+            border-color: var(--ac-blue);
+            color: var(--ac-blue-strong);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .storefront-shell .btn { transition: background-color .15s, transform .15s; }
+            .storefront-shell .btn:hover { transform: translateY(-1px); }
+        }
+
+        /* Formularios */
+        .storefront-shell .form-control,
+        .storefront-shell input[type="text"], .storefront-shell input[type="email"],
+        .storefront-shell input[type="tel"], .storefront-shell input[type="password"],
+        .storefront-shell input[type="number"], .storefront-shell input[type="search"],
+        .storefront-shell select, .storefront-shell textarea {
+            border-color: var(--ac-control-line);
+            border-radius: var(--ac-radius-s);
+            color: var(--ac-ink);
+            font-family: var(--ac-font-body);
+        }
+        .storefront-shell .store-search-shell input,
+        .storefront-shell .store-search-shell select,
+        .storefront-shell .store-mobile-search input { border: 0; border-radius: 0; }
+        .storefront-shell .form-control:focus,
+        .storefront-shell input:focus, .storefront-shell select:focus, .storefront-shell textarea:focus {
+            border-color: var(--ac-blue);
+        }
+        .storefront-shell label { color: var(--ac-ink); font-weight: 600; }
+
+        /* Tarjetas */
+        .product-wrap--editorial .product {
+            border: 1px solid var(--ac-line);
+            border-radius: var(--ac-radius);
+            box-shadow: var(--ac-shadow-card);
+        }
+        .product-wrap--editorial .product-media { border-radius: var(--ac-radius) var(--ac-radius) 0 0; }
+        .product-wrap--editorial .product:hover { box-shadow: var(--ac-shadow-lift); }
+        .product-wrap--editorial .product-name a { font-family: var(--ac-font-display); font-weight: 600; }
+        .product-wrap--editorial .product-price { color: var(--ac-blue-strong); font-family: var(--ac-font-display); }
+        .product-wrap--editorial .old-price { color: var(--ac-text-soft); }
+        .product-label { border-radius: var(--ac-radius-s); font-weight: 700; }
+        .product-label--sale { background: var(--ac-blue-strong); }
+        .product-label--new { background: var(--ac-cyan); color: var(--ac-ink); }
+        .breadcrumb-nav { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+        .breadcrumb-nav .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .4rem .8rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: var(--ac-text-soft);
+            font-size: 1.4rem;
+        }
+        .breadcrumb-nav .breadcrumb li { display: inline-flex; align-items: center; gap: .8rem; }
+        .breadcrumb-nav .breadcrumb li + li::before { content: "›"; color: var(--ac-text-soft); }
+        .breadcrumb-nav .breadcrumb a { color: var(--ac-blue-strong); }
+
+        /* Pie: noche de Accelera */
+        .store-footer {
+            background: var(--ac-aurora);
+            border-top: 1px solid var(--ac-glass-line);
+            color: var(--ac-on-dark-soft);
+        }
+        .store-footer__card,
+        .store-footer__links {
+            border-color: var(--ac-glass-line);
+            background: var(--ac-glass);
+        }
+        .store-footer .store-footer__title,
+        .store-footer__meta-item strong { color: var(--ac-white); font-family: var(--ac-font-display); }
+        .store-footer__meta-item,
+        .store-footer__bottom,
+        .store-footer .widget-about-desc,
+        .store-footer .copyright { color: var(--ac-on-dark-soft); }
+        .store-footer a { color: var(--ac-white); }
+        .store-footer a:hover { color: var(--ac-cyan-soft); text-decoration: underline; }
+        .store-footer .social-icon { border-color: var(--ac-glass-line); background: var(--ac-glass); color: var(--ac-white); }
     </style>
     @stack('styles')
 </head>

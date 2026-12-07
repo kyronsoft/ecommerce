@@ -19,15 +19,15 @@
 <style>
     .product-detail-page {
         padding: 2.8rem 0 6rem;
-        background: linear-gradient(180deg, #ffffff 0%, #fbf1e1 100%);
+        background: linear-gradient(180deg, #ffffff 0%, #f5f9fd 100%);
     }
     .product-detail-breadcrumb {
         margin-bottom: 1.8rem;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.3rem;
     }
     .product-detail-breadcrumb a {
-        color: #572B1A;
+        color: #0E1A2B;
     }
     .product-detail-shell {
         display: grid;
@@ -43,7 +43,7 @@
         display: block;
         width: 100%;
         padding: 0;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 18px;
         overflow: hidden;
         background: #FFFFFF;
@@ -52,8 +52,8 @@
     }
     .product-detail-thumb.is-active,
     .product-detail-thumb:hover {
-        border-color: #D05F32;
-        box-shadow: 0 10px 18px rgba(208, 95, 50, 0.16);
+        border-color: #1673D1;
+        box-shadow: 0 10px 18px rgba(22, 115, 209, 0.16);
     }
     .product-detail-thumb img {
         display: block;
@@ -63,10 +63,10 @@
     }
     .product-detail-media-card,
     .product-detail-summary {
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 2.8rem;
         background: #FFFFFF;
-        box-shadow: 0 18px 34px rgba(87, 43, 26, 0.08);
+        box-shadow: 0 18px 34px rgba(14, 26, 43, 0.08);
     }
     .product-detail-media-card {
         overflow: hidden;
@@ -76,7 +76,7 @@
         position: relative;
         border-radius: 2.2rem;
         overflow: hidden;
-        background: #FBF1E1;
+        background: #F5F9FD;
         aspect-ratio: 1 / 1;
     }
     .product-detail-main-image img {
@@ -92,7 +92,7 @@
         padding: .8rem 1.2rem;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.92);
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.15rem;
         font-weight: 800;
         letter-spacing: .04em;
@@ -106,7 +106,7 @@
         align-items: center;
         gap: .8rem;
         margin-bottom: 1rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.2rem;
         font-weight: 700;
         letter-spacing: .08em;
@@ -114,15 +114,15 @@
     }
     .product-detail-title {
         margin: 0 0 1.2rem;
-        color: #3A241C;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: clamp(2.8rem, 3.4vw, 4rem);
         line-height: 1.08;
     }
     .product-detail-short {
         margin: 0 0 1.4rem;
-        color: #3A241C;
-        font-family: "Cormorant Garamond", serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2rem;
         line-height: 1.45;
     }
@@ -132,11 +132,11 @@
         gap: 1rem;
         flex-wrap: wrap;
         margin-bottom: 1.4rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.35rem;
     }
     .product-detail-stars {
-        color: #D05F32;
+        color: #1673D1;
         letter-spacing: .12em;
     }
     .product-detail-highlight {
@@ -144,8 +144,8 @@
         align-items: center;
         padding: .8rem 1.2rem;
         border-radius: 999px;
-        background: #572B1A;
-        color: #FBF1E1;
+        background: #0E1A2B;
+        color: #F5F9FD;
         font-size: 1.2rem;
         font-weight: 700;
     }
@@ -157,14 +157,14 @@
         margin-bottom: 1.8rem;
     }
     .product-detail-price-old {
-        color: rgba(58, 36, 28, 0.55);
+        color: rgba(28, 42, 58, 0.55);
         font-size: 2rem;
         font-weight: 700;
         text-decoration: line-through;
     }
     .product-detail-price-current {
-        color: #D05F32;
-        font-family: "Manrope", sans-serif;
+        color: #1673D1;
+        font-family: var(--ac-font-display);
         font-size: 4.2rem;
         font-weight: 800;
         line-height: 1;
@@ -174,8 +174,8 @@
         align-items: center;
         padding: .7rem 1rem;
         border-radius: 999px;
-        background: #FBF1E1;
-        color: #D05F32;
+        background: #F5F9FD;
+        color: #1673D1;
         font-size: 1.25rem;
         font-weight: 800;
     }
@@ -187,12 +187,12 @@
         margin-bottom: 1.6rem;
         padding: 1.4rem 1.6rem;
         border-radius: 2rem;
-        background: linear-gradient(90deg, #D05F32 0%, #AB4D29 100%);
+        background: linear-gradient(90deg, #1673D1 0%, #0F5FB0 100%);
         color: #FFFFFF;
     }
     .product-detail-offer strong {
         font-size: 1.8rem;
-        font-family: "Manrope", sans-serif;
+        font-family: var(--ac-font-display);
     }
     .product-detail-offer span {
         font-size: 1.35rem;
@@ -200,7 +200,7 @@
     }
     .product-detail-purchase {
         padding: 1.8rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 2.2rem;
         background: #FFFFFF;
     }
@@ -216,17 +216,17 @@
         height: 6.8rem;
         object-fit: cover;
         border-radius: 1.6rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
     }
     .product-detail-option-label {
         margin: 0 0 .4rem;
-        color: #572B1A;
+        color: #0E1A2B;
         font-size: 1.25rem;
         font-weight: 700;
     }
     .product-detail-option-value {
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
         font-weight: 600;
     }
@@ -239,10 +239,10 @@
     .product-detail-qty input {
         width: 100%;
         min-height: 5.2rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 1.6rem;
         background: #FFFFFF;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.7rem;
         font-weight: 700;
         text-align: center;
@@ -251,19 +251,19 @@
         width: 100%;
         min-height: 5.4rem;
         border: 0;
-        border-radius: 999px;
-        background: #D05F32;
+        border-radius: var(--ac-radius-s, 10px);
+        background: #1673D1;
         color: #FFFFFF;
         font-size: 1.7rem;
         font-weight: 800;
-        box-shadow: 0 18px 28px rgba(208, 95, 50, 0.18);
+        box-shadow: 0 18px 28px rgba(22, 115, 209, 0.18);
     }
     .product-detail-cart-btn:hover {
-        background: #AB4D29;
+        background: #0F5FB0;
     }
     .product-detail-shipping {
         margin-top: 1.4rem;
-        color: #D05F32;
+        color: #1673D1;
         font-size: 1.35rem;
         font-weight: 700;
     }
@@ -276,25 +276,25 @@
     .product-detail-wishlist-btn {
         min-height: 4.8rem;
         padding: 0 1.6rem;
-        border-radius: 999px;
+        border-radius: var(--ac-radius-s, 10px);
     }
     .product-detail-benefits {
         display: grid;
         gap: 1rem;
         margin-top: 2rem;
         padding-top: 2rem;
-        border-top: 1px solid #E7D4C3;
+        border-top: 1px solid #DCE4EE;
     }
     .product-detail-benefit {
         display: flex;
         gap: 1rem;
         align-items: start;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.4rem;
         line-height: 1.6;
     }
     .product-detail-benefit i {
-        color: #D05F32;
+        color: #1673D1;
         margin-top: .2rem;
     }
     .product-detail-meta {
@@ -302,26 +302,26 @@
         gap: .8rem;
         margin-top: 2rem;
         padding-top: 2rem;
-        border-top: 1px solid #E7D4C3;
-        color: #3A241C;
+        border-top: 1px solid #DCE4EE;
+        color: #0E1A2B;
         font-size: 1.35rem;
     }
     .product-detail-description {
         margin-top: 2.2rem;
         padding: 2.2rem;
-        border: 1px solid #E7D4C3;
+        border: 1px solid #DCE4EE;
         border-radius: 2.4rem;
         background: rgba(255, 255, 255, 0.76);
     }
     .product-detail-description h2 {
         margin: 0 0 1rem;
-        color: #572B1A;
-        font-family: "Manrope", sans-serif;
+        color: #0E1A2B;
+        font-family: var(--ac-font-display);
         font-size: 2.2rem;
     }
     .product-detail-description p {
         margin: 0;
-        color: #3A241C;
+        color: #0E1A2B;
         font-size: 1.45rem;
         line-height: 1.8;
     }

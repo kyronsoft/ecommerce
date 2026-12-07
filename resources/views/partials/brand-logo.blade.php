@@ -1,6 +1,11 @@
 @php
     $variant = $variant ?? 'header';
-    $brandLogo = config('marketplace.logo_url') ?: asset('wolmart/assets/images/la-tienda-de-mi-abue-logo.png');
+    $brandLogo = match ($variant) {
+        'footer' => config('marketplace.logo_footer_url'),
+        'email' => config('marketplace.logo_email_url'),
+        default => config('marketplace.logo_url'),
+    } ?: 'brand/logo-header.svg';
+    $brandLogo = \Illuminate\Support\Str::startsWith($brandLogo, ['http://', 'https://', '//', 'data:']) ? $brandLogo : asset($brandLogo);
 @endphp
 
 <span class="brand-logo-shell brand-logo-shell--{{ $variant }}">

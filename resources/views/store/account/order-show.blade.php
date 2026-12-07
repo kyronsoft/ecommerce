@@ -87,15 +87,15 @@
 </main>
 
 <style>
-    .account-order-status { display:inline-block; padding:.35rem .9rem; border-radius:999px; font-size:1.3rem; font-weight:600; background:#F3E7DB; color:#572B1A; }
-    .account-order-status--paid, .account-order-status--processing, .account-order-status--item-preparing { background:#FBEBD5; color:#8A4A12; }
+    .account-order-status { display:inline-block; padding:.35rem .9rem; border-radius:999px; font-size:1.3rem; font-weight:600; background:#DBE7F3; color:#0E1A2B; }
+    .account-order-status--paid, .account-order-status--processing, .account-order-status--item-preparing { background:#FBEBD5; color:#8A5A00; }
     .account-order-status--shipped, .account-order-status--item-shipped { background:#E3EEF9; color:#1D4E89; }
     .account-order-status--completed, .account-order-status--item-delivered { background:#E4F3E6; color:#1E6B2E; }
     .account-order-status--cancelled { background:#F9E0DE; color:#9B2C22; }
-    .account-order-note { font-size:1.2rem; color:#7B665C; margin-top:.3rem; }
-    .account-order-summary { border:1px solid #E7D4C3; border-radius:16px; padding:2rem; background:#FFF8F3; }
+    .account-order-note { font-size:1.2rem; color:#4A5A6D; margin-top:.3rem; }
+    .account-order-summary { border:1px solid #DCE4EE; border-radius:16px; padding:2rem; background:#F4F9FE; }
     .account-order-summary dl { display:grid; grid-template-columns:auto 1fr; gap:.8rem 1.6rem; margin:1.6rem 0 0; }
-    .account-order-summary dt { color:#7B665C; font-weight:600; }
+    .account-order-summary dt { color:#4A5A6D; font-weight:600; }
     .account-order-summary dd { margin:0; text-align:right; }
 </style>
 @endsection
