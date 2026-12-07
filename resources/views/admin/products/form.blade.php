@@ -98,14 +98,19 @@
                 <div class="admin-form-grid">
                     <div class="admin-field">
                         <label for="price">Precio</label>
-                        <input id="price" type="hidden" name="price" value="{{ (int) old('price', $product->price) }}">
+                        @php
+                            $priceValue = (int) old('price', $product->price);
+                        @endphp
+                        {{-- Vacío en productos nuevos: un "0" escrito hacía que al teclear quedara 450.000 en vez de 45.000. --}}
+                        <input id="price" type="hidden" name="price" value="{{ $priceValue > 0 ? $priceValue : '' }}">
                         <input
                             id="price_display"
                             type="text"
                             class="form-control js-money-display"
                             inputmode="numeric"
                             data-target="price"
-                            value="{{ number_format((float) old('price', $product->price), 0, ',', '.') }}"
+                            placeholder="0"
+                            value="{{ $priceValue > 0 ? number_format($priceValue, 0, ',', '.') : '' }}"
                             required
                         >
                         <small>Se visualiza en pesos colombianos sin centavos.</small>

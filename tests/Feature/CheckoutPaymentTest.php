@@ -40,7 +40,10 @@ class CheckoutPaymentTest extends TestCase
 
         $this->get(route('epayco.response', ['order_ref' => $order->number]))
             ->assertOk()
-            ->assertSee('Tu pago ha sido aprobado');
+            ->assertSee('Tu pago ha sido aprobado')
+            // Al volver del emulador solo llega order_ref: el detalle sale de lo que quedó guardado.
+            ->assertSee('DEMO-')
+            ->assertSee('Transacción aprobada (emulador de pagos)');
     }
 
     public function test_rejected_payment_cancels_order_without_touching_stock(): void

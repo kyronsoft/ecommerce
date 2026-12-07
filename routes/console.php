@@ -3,10 +3,32 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 
-Artisan::command('demo:reset', function () {
-    $this->call('migrate:fresh', ['--seed' => true]);
-    $this->info('Datos demo regenerados.');
-});
+Artisan::command('demo:reset {--force : No pedir confirmación}', function () {
+    if (app()->isProduction()) {
+        $this->error('demo:reset borra toda la base de datos y no se puede usar en producción.');
+
+        return 1;
+    }
+
+    if (! $this->option('force') && ! $this->confirm('Se borrará toda la base de datos "'.config('database.connections.'.config('database.default').'.database').'". ¿Continuar?')) {
+        return 1;
+    }
+
+    $this->call('migrate:fresh', ['--seed' => true, '--force' => true]);
+
+    $this->newLine();
+    $this->info('Datos demo listos.');
+    $this->table(['Rol', 'Acceso'], [
+        ['Superadmin', config('marketplace.admin_email').' en '.url('/admin/login')],
+        ['Cliente', \Database\Seeders\DemoCustomerSeeder::EMAIL.' en '.url('/ingresar')],
+    ]);
+    $this->line('Las contraseñas son las de ADMIN_DEFAULT_PASSWORD / DEMO_CUSTOMER_PASSWORD o las generadas arriba.');
+    $this->line('Pagos: '.(config('epayco.demo_mode') ? 'emulador activo.' : 'ePayco real (EPAYCO_DEMO_MODE=false).'));
+    $this->line('Correos: '.config('mail.default').' / cola: '.config('queue.default').(config('queue.default') === 'database' ? ' (ejecuta php artisan queue:work)' : ''));
+    $this->line('Guion paso a paso: docs/GUION_DEMO.md');
+
+    return 0;
+})->purpose('Borra la base y la vuelve a sembrar con los datos de la demo');
 
 Artisan::command('admin:ensure-default', function () {
     $this->call('db:seed', ['--class' => \Database\Seeders\AdminUserSeeder::class, '--force' => true]);

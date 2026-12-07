@@ -1,6 +1,6 @@
 @php
     $variant = $variant ?? 'header';
-    $brandLogo = 'https://latiendademiabue.atl1.cdn.digitaloceanspaces.com/images/la-tienda-de-mi-abue-logo.png';
+    $brandLogo = config('marketplace.logo_url') ?: asset('wolmart/assets/images/la-tienda-de-mi-abue-logo.png');
 @endphp
 
 <span class="brand-logo-shell brand-logo-shell--{{ $variant }}">

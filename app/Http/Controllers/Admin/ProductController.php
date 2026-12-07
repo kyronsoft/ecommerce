@@ -177,7 +177,8 @@ class ProductController extends Controller
                 'is_active' => true,
                 'is_featured' => false,
             ]),
-            'categories' => AdminPanelScope::scopeCategories(Category::query(), $adminStore, $isSuperAdmin)->orderBy('name')->get(),
+            // Las categorías son del marketplace: cualquier tienda puede publicar en cualquiera.
+            'categories' => Category::query()->orderBy('name')->get(),
             'stores' => $stores,
             'storeSkuMeta' => $this->storeSkuMeta($stores),
         ]);
@@ -227,7 +228,8 @@ class ProductController extends Controller
 
         return view('admin.products.form', [
             'product' => $product,
-            'categories' => AdminPanelScope::scopeCategories(Category::query(), $adminStore, $isSuperAdmin)->orderBy('name')->get(),
+            // Las categorías son del marketplace: cualquier tienda puede publicar en cualquiera.
+            'categories' => Category::query()->orderBy('name')->get(),
             'stores' => $stores,
             'storeSkuMeta' => $this->storeSkuMeta($stores, $product),
         ]);

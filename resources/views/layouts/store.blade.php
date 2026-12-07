@@ -786,7 +786,8 @@
     </style>
     @stack('styles')
 </head>
-<body class="home storefront-shell">
+{{-- Sin la clase "home": en Wolmart esa clase abre un popup de newsletter que esta tienda no tiene. --}}
+<body class="storefront-shell">
 <div class="page-wrapper">
     <header class="storefront-header">
         <div class="store-topbar">
@@ -1049,6 +1050,9 @@
 </div>
 <script src="{{ asset('wolmart/assets/vendor/jquery/jquery.min.js') }}"></script>
 <script src="{{ asset('wolmart/assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+<script src="{{ asset('wolmart/assets/vendor/magnific-popup/jquery.magnific-popup.min.js') }}"></script>
+{{-- main.js de Wolmart necesita este botón; sin él su inicialización se detiene con un error. --}}
+<a id="scroll-top" class="scroll-top" href="#top" title="Volver arriba" aria-label="Volver arriba" role="button"><i class="w-icon-angle-up" aria-hidden="true"></i></a>
 <script src="{{ asset('wolmart/assets/js/main.min.js') }}"></script>
 @stack('scripts')
 </body>
